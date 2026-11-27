@@ -15,6 +15,7 @@
 void G2D_Init(void);
 void G2D_dispose(void);
 int  G2D_flashCount(void);   /* campo publico iFlashCount */
+int *G2D_flashCountRef(void);  /* para escrita (TCBManajer zera o contador) */
 void G2D_viewport(int x, int y, int w, int h);
 void G2D_clear(void);
 void G2D_clearMatrix(void);

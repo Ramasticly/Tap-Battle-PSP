@@ -44,6 +44,8 @@ struct ObjReq {                    /* ObjReq.java */
 void TCB_Init(TCB *t);             /* valores iniciais do construtor Java */
 void ObjReq_Init(ObjReq *o);
 
+typedef struct smapInit { int unused; } smapInit;   /* stubs.h: SMAP (servico online) */
+
 typedef struct GlobalWork {        /* GlobalWork.java (campos Android removidos) */
     bool bAppPause, bBackKey, bBluetoothEnebled, bRenderStop, bResume, bThreadActive;
     int32_t build_version[6];
@@ -53,6 +55,7 @@ typedef struct GlobalWork {        /* GlobalWork.java (campos Android removidos)
     int32_t iScreenOffsetX, iScreenOffsetY, iScreenScalHeight, iScreenScalWidth, iScreenScalWidthMax;
     int32_t iScreenX, iScreenY, iSmapEnd;
     KeyData keyData;
+    smapInit _smapInit;
 } GlobalWork;
 
 void GlobalWork_New(GlobalWork *gw);   /* construtor */

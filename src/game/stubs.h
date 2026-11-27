@@ -44,7 +44,6 @@ bool Downloader_SetURL(Downloader *d, const char *url);
 bool Downloader_isDownload(Downloader *d);
 
 /* ---- smapInit ---- */
-typedef struct smapInit { int unused; } smapInit;
 bool smapInit_isEnd(smapInit *s);
 int32_t smapInit_getError(smapInit *s);
 void smapInit_Init(smapInit *s);

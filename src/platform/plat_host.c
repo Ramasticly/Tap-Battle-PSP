@@ -12,6 +12,9 @@ static const char *g_assets, *g_data;
 static int64_t g_t0;
 volatile int g_host_quit;
 
+/* O jogo vem do Java (GC): memoria nao liberada na saida e esperada; o ASan segue checando o resto. */
+const char *__asan_default_options(void) { return "detect_leaks=0"; }
+
 static int64_t now_ms(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);

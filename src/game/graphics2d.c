@@ -29,6 +29,7 @@ static struct {
 } S;
 
 int G2D_flashCount(void) { return S.flashCount; }
+int *G2D_flashCountRef(void) { return &S.flashCount; }
 
 void G2D_Init(void) {
     if (S.init) return;

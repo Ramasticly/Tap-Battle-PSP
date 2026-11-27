@@ -2,17 +2,32 @@
 # Build PC  (testes):     make -f Makefile.host
 TARGET = tapbattle
 
+# TCBM=gen (padrao): TCBManajer traduzido; TCBM=stub: cena de teste provisoria.
+TCBM ?= gen
+ifeq ($(TCBM),stub)
+TCBM_SRC = src/game/tcbm_stub.c
+else
+TCBM_SRC = src/game/tcbm/tcbm_gen.c src/game/tcbm/tcbm_rt.c src/game/tcbm/tcbm_glue.c
+endif
+
+# CHECKED=1: depuracao - todo acesso a array/objeto do codigo gerado e checado e vira excecao
+# "Java" (log com a linha), em vez de acesso invalido a memoria. Padrao 0 (desempenho).
+CHECKED ?= 0
+ifeq ($(CHECKED),1)
+CHECKED_FLAGS = -DTCBM_CHECKED_ALL
+endif
+
 SRC_COMMON = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c src/game/tcbm_stub.c
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c $(TCBM_SRC)
 SRC_PSP = src/platform/plat_psp.c src/platform/gfx_gu.c src/platform/input_psp.c src/platform/audio_psp.c
 
 OBJS = $(SRC_COMMON:.c=.o) $(SRC_PSP:.c=.o)
 
 INCDIR = src third_party
 # -fwrapv: overflow de int definido (igual ao Java). -fno-strict-aliasing: leitura de buffers.
-CFLAGS = -O2 -G0 -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing
+CFLAGS = -O2 -G0 -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing $(CHECKED_FLAGS)
 LIBS = -lpspgum -lpspgu -lpsprtc -lpspaudio -lpsppower -lm
 
 EXTRA_TARGETS = EBOOT.PBP

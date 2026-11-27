@@ -134,7 +134,9 @@ void Logue_texto(const char *s) { LOGI("Logue", "%s", s ? s : ""); }
 
 /* No Android grava o stack trace e mostra um dialogo "Erro fatal"; o laco de render para de chamar
  * Run enquanto deuerro for true. */
+const char *j_exc_what __attribute__((weak));
 void Logue_StackTrace(const char *what) {
     Logue_deuerro = true;
     Logue_texto(what);
+    if (j_exc_what) Logue_texto(j_exc_what);    /* motivo da excecao (jexc.h) */
 }
