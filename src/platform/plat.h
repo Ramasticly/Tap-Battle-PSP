@@ -42,6 +42,23 @@ const char *plat_path(const char *dir, const char *name);
  * nao faz nada (no PC use TB_SHOT). */
 void plat_debug_screenshot(void);
 
+/* Ciclo de vida (onPause/onResume do Android). PSP: suspensao/retomada pelo callback de energia.
+ * PC: TB_PAUSE="quadro_pausa:quadro_retomada" para testes. Chamar uma vez por quadro. */
+#define PLAT_EVENT_NONE 0
+#define PLAT_EVENT_PAUSE 1
+#define PLAT_EVENT_RESUME 2
+int plat_lifecycle_poll(void);
+
+/* Mutex simples (semaforo no PSP, pthread no PC). */
+typedef struct PlatMutex PlatMutex;
+PlatMutex *plat_mutex_create(void);
+void plat_mutex_lock(PlatMutex *m);
+void plat_mutex_unlock(PlatMutex *m);
+void plat_mutex_destroy(PlatMutex *m);
+
+/* Data local (para NewsData.checkDate): ano, mes (1-12), dia. */
+void plat_date(int *year, int *month, int *day);
+
 void plat_log(const char *tag, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 #define LOGI(tag, ...) plat_log(tag, __VA_ARGS__)
 

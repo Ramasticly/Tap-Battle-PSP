@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include <sys/stat.h>
+#include <pthread.h>
+#include <stdio.h>
 
 static const char *g_assets, *g_data;
 static int64_t g_t0;
@@ -33,6 +35,36 @@ void plat_sleep_ms(int ms) {
     nanosleep(&ts, NULL);
 }
 void plat_debug_screenshot(void) {}
+
+int plat_lifecycle_poll(void) {
+    static int frame, pause_at = -2, resume_at = -2;
+    if (pause_at == -2) {
+        const char *e = getenv("TB_PAUSE");
+        pause_at = resume_at = -1;
+        if (e) sscanf(e, "%d:%d", &pause_at, &resume_at);
+    }
+    int f = frame++;
+    if (f == pause_at) return PLAT_EVENT_PAUSE;
+    if (f == resume_at) return PLAT_EVENT_RESUME;
+    return PLAT_EVENT_NONE;
+}
+
+struct PlatMutex { pthread_mutex_t m; };
+PlatMutex *plat_mutex_create(void) {
+    PlatMutex *m = (PlatMutex *)malloc(sizeof *m);
+    if (m) pthread_mutex_init(&m->m, NULL);
+    return m;
+}
+void plat_mutex_lock(PlatMutex *m) { if (m) pthread_mutex_lock(&m->m); }
+void plat_mutex_unlock(PlatMutex *m) { if (m) pthread_mutex_unlock(&m->m); }
+void plat_mutex_destroy(PlatMutex *m) { if (m) { pthread_mutex_destroy(&m->m); free(m); } }
+
+void plat_date(int *year, int *month, int *day) {
+    time_t t = time(NULL);
+    struct tm lt;
+    localtime_r(&t, &lt);
+    *year = lt.tm_year + 1900; *month = lt.tm_mon + 1; *day = lt.tm_mday;
+}
 const char *plat_base_dir(void) { return "."; }
 const char *plat_assets_dir(void) { return g_assets; }
 const char *plat_data_dir(void) { return g_data; }

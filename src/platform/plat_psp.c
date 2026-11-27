@@ -4,8 +4,10 @@
 #include <pspkernel.h>
 #include <psprtc.h>
 #include <pspiofilemgr.h>
+#include <psppower.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static volatile int g_running = 1;
 static char g_base[256], g_assets[300], g_data[300];
@@ -13,10 +15,20 @@ static uint64_t g_tick0;
 static uint32_t g_tick_res;
 
 static int exit_cb(int a, int b, void *c) { (void)a; (void)b; (void)c; g_running = 0; return 0; }
+static volatile int g_event;     /* PLAT_EVENT_* pendente */
+static int power_cb(int unknown, int flags, void *arg) {
+    (void)unknown; (void)arg;
+    if (flags & PSP_POWER_CB_SUSPENDING) g_event = PLAT_EVENT_PAUSE;
+    else if (flags & PSP_POWER_CB_RESUME_COMPLETE) g_event = PLAT_EVENT_RESUME;
+    return 0;
+}
+
 static int cb_thread(SceSize args, void *argp) {
     (void)args; (void)argp;
     int cb = sceKernelCreateCallback("exit", exit_cb, NULL);
     sceKernelRegisterExitCallback(cb);
+    int pcb = sceKernelCreateCallback("power", power_cb, NULL);
+    scePowerRegisterCallback(-1, pcb);
     sceKernelSleepThreadCB();
     return 0;
 }
@@ -48,10 +60,32 @@ int64_t plat_millis(void) {
     return (int64_t)((t - g_tick0) * 1000ULL / g_tick_res);
 }
 void plat_sleep_ms(int ms) { if (ms > 0) sceKernelDelayThread((SceUInt)ms * 1000); }
+int plat_lifecycle_poll(void) {
+    int e = g_event;
+    g_event = PLAT_EVENT_NONE;
+    return e;
+}
+
 void plat_debug_screenshot(void) {
     /* Comando de depuracao do PPSSPP; numa PSP real o dispositivo nao existe e a chamada falha. */
     sceIoDevctl("kemulator:", 0x20, NULL, 0, NULL, 0);
 }
+struct PlatMutex { SceUID sema; };
+PlatMutex *plat_mutex_create(void) {
+    PlatMutex *m = (PlatMutex *)malloc(sizeof *m);
+    if (m) m->sema = sceKernelCreateSema("tbmutex", 0, 1, 1, NULL);
+    return m;
+}
+void plat_mutex_lock(PlatMutex *m) { if (m) sceKernelWaitSema(m->sema, 1, NULL); }
+void plat_mutex_unlock(PlatMutex *m) { if (m) sceKernelSignalSema(m->sema, 1); }
+void plat_mutex_destroy(PlatMutex *m) { if (m) { sceKernelDeleteSema(m->sema); free(m); } }
+
+void plat_date(int *year, int *month, int *day) {
+    ScePspDateTime dt;
+    sceRtcGetCurrentClockLocalTime(&dt);
+    *year = dt.year; *month = dt.month; *day = dt.day;
+}
+
 const char *plat_base_dir(void) { return g_base; }
 const char *plat_assets_dir(void) { return g_assets; }
 const char *plat_data_dir(void) { return g_data; }

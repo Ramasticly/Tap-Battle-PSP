@@ -42,8 +42,10 @@ Alvo: PSP-2000/3000/Go ou PPSSPP. O PSP-1000 não tem memória suficiente.
 
 1. Copie `EBOOT.PBP` para `ms0:/PSP/GAME/TCB/`.
 2. Coloque a saída do conversor em `ms0:/PSP/GAME/TCB/assets/`.
-3. Estado atual: visualizador de `.pac`. O nome do pacote vai em `assets/viewer.txt` (ex.: `common`).
-   X avança a página e O volta; o analógico move o cursor. O log fica em `data/log.txt`.
-4. No PPSSPP: crie `emushot.txt` na pasta do jogo com um número de quadro para gravar uma captura nele.
+3. Estado atual: cena de teste (botões virtuais, texto, efeitos `se_00..03`, voz e trilha `bgm_00.ogg`).
+   Com `assets/viewer.txt` (nome de um pacote, ex.: `common`), vira o visualizador de `.pac`, e cada
+   toque (X) avança a página. O log fica em `data/log.txt`.
+4. Opcional: imagens e som do XMB em `psp_package/` (`ICON0.PNG`, `PIC1.PNG`, `SND0.AT3`...) antes do `make`.
+5. No PPSSPP: crie `emushot.txt` na pasta do jogo com um número de quadro para gravar uma captura nele.
 
 Os dados do jogo **não** fazem parte do repositório.

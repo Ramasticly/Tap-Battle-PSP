@@ -46,7 +46,10 @@ dá para testar sem emulador. Ele é compilado com ASan/UBSan.
 3. [x] `Controller` (port fiel), entrada do PSP por toques sintéticos (`psp_input.c`, mapeamento
        provisório), `Utility` (arquivos, `save.bin`, `.pac` crus), `PrivGameData`, `StringTexture` com a
        fonte PGF do firmware (leitor próprio, `pgf.c`).
-4. [ ] `SoundEffect`: WAV dos personagens (PCM) e OGG de trilhas e efeitos.
+4. [x] `SoundEffect` sobre um mixer próprio (efeitos, 3 vozes, trilha OGG em streaming).
+4b. [x] Casca do jogo (`app.c`: onCreate/onDrawFrame/onPause/onResume), interface do TCBManajer
+       (`tcbm_iface.h`) com um provisório de teste (`tcbm_stub.c`), stubs offline (Bluetooth,
+       Downloader, smapInit, glview, NewsData, Logue), `AndroidGLTexture` e `offscreen` (sem FBO).
 5. [ ] Tradutor do `TCBManajer` (`tools/tcbm2c`), específico para os padrões deste código, com revisão
        manual de cada `GameN`.
 6. [x] Conversor de assets: `tools/converter` (ver o README de lá). Formato `.pac` PSP + `ptx`.
@@ -135,6 +138,35 @@ substituição em `assets/flash0/font/`.
 `-DHEADLESS=ON`), grava capturas (`SHOTS=segundos:arquivo,...`) e mostra o `log.txt`. Botões podem ser
 apertados com `--press=SEGUNDOS:MASCARA:DURACAO` (ex.: `0x4000` = X). `NAND` aponta para a pasta que
 contém `flash0/` (fontes do firmware).
+
+## Áudio (mixer)
+
+`src/platform/audio_mix.c` mistura tudo em 44.100 Hz estéreo s16:
+- 16 canais de efeito, com reamostragem linear de qualquer taxa;
+- 3 slots fixos de voz (os 3 AudioTrack do original);
+- a trilha OGG, decodificada em streaming com stb_vorbis e com loop sem lacuna.
+
+No PSP, uma thread (prioridade 0x12) envia blocos de 1.024 quadros com `sceAudioOutputPannedBlocking`.
+No PC, o mixer é puxado pelos testes (`tests/test_audio.c`), e `audio_host_dump` grava um WAV.
+
+`soundeffect.c` mantém a semântica do Java:
+- `stopSE` não corta o som;
+- a 4ª voz simultânea é ignorada;
+- `load` aceita `.wav` (do conversor) ou `.ogg`.
+
+Única diferença: `releaseAudio` para as vozes antes de liberar os dados. No Java, o GC as deixava
+terminar.
+
+## Casca do jogo
+
+- `app.c` reproduz `AndroidGLRender.onDrawFrame`: se `!bThreadActive`, faz `Dispose` e sai; com
+  `bAppPause`/`iPauseWait`, espera 3 quadros; senão chama `Run` (respeitando `bRenderStop` e
+  `Logue.deuerro`).
+- A suspensão do PSP (callback de energia) vira `onPause`/`onResume`. No PC, use
+  `TB_PAUSE=quadro:quadro`.
+- O TCBManajer é acessado só por `tcbm_iface.h`. Até a tradução, `tcbm_stub.c` mostra uma cena de
+  teste, com o layout de botões da batalha, textos, efeitos, voz e trilha. Com `assets/viewer.txt`,
+  vira o visualizador de `.pac`.
 
 ## Save
 

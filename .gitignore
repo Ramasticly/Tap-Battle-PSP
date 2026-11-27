@@ -11,3 +11,4 @@ data/
 *.pac
 __pycache__/
 tools/converter/target/
+psp_package/
