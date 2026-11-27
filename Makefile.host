@@ -1,0 +1,25 @@
+# Build PC para testes (sem emulador): rasterizador por software + entrada roteirizada.
+#   make -f Makefile.host
+#   TB_ASSETS=/caminho/assets TB_PAC=common TB_SHOT=out.ppm ./build/host/tapbattle_host
+CC ?= gcc
+OUT = build/host
+CFLAGS = -O1 -g -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing \
+	-Isrc -Ithird_party
+SANITIZE ?= -fsanitize=address,undefined
+SRC = src/main.c \
+	src/platform/plat_common.c src/platform/gfx_common.c \
+	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c \
+	src/platform/plat_host.c src/platform/gfx_soft.c src/platform/input_host.c
+OBJ = $(patsubst src/%.c,$(OUT)/%.o,$(SRC))
+
+$(OUT)/tapbattle_host: $(OBJ)
+	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ -lm
+
+$(OUT)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(SANITIZE) -c $< -o $@
+
+clean:
+	rm -rf $(OUT)
+.PHONY: clean

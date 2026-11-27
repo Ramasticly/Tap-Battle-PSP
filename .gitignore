@@ -1,0 +1,12 @@
+build/
+*.o
+*.elf
+*.prx
+*.PBP
+*.SFO
+PARAM.SFO
+*.ppm
+assets/
+data/
+*.pac
+__pycache__/

@@ -1,0 +1,124 @@
+/* main.c - ponto de entrada (PSP e PC).
+ *
+ * Enquanto o TCBManajer nao esta portado, o programa roda um VISUALIZADOR DE .PAC:
+ * carrega um pacote e desenha suas imagens em grade usando o Graphics2D portado.
+ * Serve para validar GameData + texturas + Graphics2D + projecao no PSP e no PC.
+ *   PSP: le assets/viewer.txt (nome do pac sem extensao, ex. "common"); X/O trocam a pagina.
+ *   PC:  TB_PAC=common TB_FRAMES=2 TB_SHOT=out.ppm ./tapbattle_host */
+#include "platform/plat.h"
+#include "platform/gfx.h"
+#include "platform/input.h"
+#include "game/structs.h"
+#include "game/graphics2d.h"
+#include "game/gamedata.h"
+#include "game/glrender.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifdef __PSP__
+#include <pspkernel.h>
+PSP_MODULE_INFO("TapBattle", PSP_MODULE_USER, 0, 1);
+PSP_MAIN_THREAD_ATTR(PSP_THREAD_ATTR_USER | PSP_THREAD_ATTR_VFPU);
+PSP_HEAP_SIZE_KB(-1024);
+void plat_set_base_from_argv0(const char *argv0);
+#endif
+
+static GlobalWork g_gw;
+
+static void viewer_name(char *out, size_t n) {
+#ifdef __PSP__
+    int32_t len;
+    uint8_t *b = plat_read_file(plat_path(plat_assets_dir(), "viewer.txt"), &len);
+    snprintf(out, n, "common");
+    if (b) {
+        int k = 0;
+        while (k < len && k < (int)n - 1 && b[k] > ' ') { out[k] = (char)b[k]; k++; }
+        out[k] = 0;
+        free(b);
+    }
+#else
+    const char *e = getenv("TB_PAC");
+    snprintf(out, n, "%s", e ? e : "common");
+#endif
+}
+
+/* Desenha as imagens do pacote em grade de celulas 96x80 (coordenadas logicas 480x320). */
+static void viewer_draw(GameData *gd, int page) {
+    const int cw = 96, ch = 80, cols = 5, rows = 4;
+    int first = page * cols * rows;
+    G2D_drawMode(G2D_DRAW_MODE_NORMAL);
+    G2D_clearMatrix();
+    /* mesmo deslocamento que o jogo usa: origem logica no canto superior esquerdo */
+    G2D_translate(g_gw.iScreenDrawOffsetX, -g_gw.iScreenDrawOffsetY, 0);
+    for (int i = 0; i < cols * rows; i++) {
+        int no = first + i;
+        int x = (i % cols) * cw, y = (i / cols) * ch;
+        G2D_setColor(40 + (i & 1) * 20, 40, 60, 255);
+        G2D_drawFillRect(x + 1, y + 1, cw - 2, ch - 2);
+        int id = GameData_getImage(gd, no);
+        if (!id) continue;
+        int w = GameData_getImageWidth(gd, no), h = GameData_getImageHeight(gd, no);
+        float s = (float)(cw - 4) / w;
+        if ((float)(ch - 4) / h < s) s = (float)(ch - 4) / h;
+        if (s > 1) s = 1;
+        G2D_drawTextureEx(id, x + 2, y + 2, 0, 0, w, h, 0.f, 0.f, 1.f, 1.f, 0, 0, s, s);
+    }
+    G2D_flash();
+}
+
+int main(int argc, char **argv) {
+#ifdef __PSP__
+    plat_set_base_from_argv0(argc > 0 ? argv[0] : NULL);
+#else
+    (void)argc; (void)argv;
+#endif
+    if (!plat_init()) return 1;
+    if (!gfx_init()) { plat_log("main", "gfx_init falhou"); return 1; }
+    input_init();
+    GlobalWork_New(&g_gw);
+    G2D_Init();
+    GLRender_InitScreen(&g_gw, GFX_SCREEN_W, GFX_SCREEN_H);
+    LOGI("main", "tela logica %dx%d escala %.3f", g_gw.iScreenScalWidth, g_gw.iScreenScalHeight, g_gw.fScreenScale);
+
+    char name[64];
+    viewer_name(name, sizeof name);
+    GameData gd;
+    GameData_New(&gd);
+    bool ok = GameData_InitFile(&gd, &g_gw, name, -1, 0);
+    LOGI("main", "pac %s: %s, %d imagens, sprite=%s", name, ok ? "ok" : "falhou", (int)gd.imageCount,
+         gd.sprite ? "sim" : "nao");
+
+#ifndef __PSP__
+    const char *fe = getenv("TB_FRAMES");
+    int max_frames = fe ? atoi(fe) : 1;
+    const char *shot = getenv("TB_SHOT");
+    const char *pe = getenv("TB_PAGE");
+    int page = pe ? atoi(pe) : 0;
+#else
+    int page = 0;
+#endif
+    InputState in;
+    memset(&in, 0, sizeof in);
+    int frame = 0;
+    while (plat_running()) {
+        input_poll(&in);
+        if (in.pressed & IN_CROSS) page++;
+        if ((in.pressed & IN_CIRCLE) && page > 0) page--;
+        gfx_begin_frame();
+        G2D_clear();
+        viewer_draw(&gd, page);
+        gfx_end_frame();
+        frame++;
+#ifndef __PSP__
+        if (frame >= max_frames) {
+            if (shot) gfx_save_screenshot(shot);
+            break;
+        }
+#endif
+    }
+    GameData_Dispose(&gd, &g_gw);
+    gfx_shutdown();
+    plat_shutdown();
+    return 0;
+}

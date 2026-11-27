@@ -1,0 +1,43 @@
+/* plat.h - servicos basicos de plataforma (arquivos, tempo, log).
+ * Implementado em plat_psp.c (PSP) e plat_host.c (PC, para testes). */
+#ifndef PLAT_H
+#define PLAT_H
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+
+/* Inicializa a plataforma. Retorna false em falha fatal. */
+bool plat_init(void);
+void plat_shutdown(void);
+
+/* true enquanto o jogo deve continuar rodando (HOME -> sair no PSP). */
+bool plat_running(void);
+
+/* Milissegundos desde o boot (equivalente a System.currentTimeMillis para medir intervalos). */
+int64_t plat_millis(void);
+void plat_sleep_ms(int ms);
+
+/* Diretorios:
+ *   assets -> dados somente leitura (equivale a context.getAssets())
+ *   data   -> dados graváveis (equivale a context.getFilesDir()) */
+const char *plat_assets_dir(void);
+const char *plat_data_dir(void);
+
+/* Le um arquivo inteiro. Retorna buffer alocado com malloc (o chamador libera) ou NULL.
+ * *out_size recebe o tamanho. */
+uint8_t *plat_read_file(const char *path, int32_t *out_size);
+/* Le parte de um arquivo (offset/size). NULL se o arquivo nao existe. */
+uint8_t *plat_read_file_part(const char *path, int32_t offset, int32_t size, int32_t *out_size);
+bool plat_write_file(const char *path, const uint8_t *data, int32_t size);
+/* Escreve 'size' bytes em 'offset' sem truncar (RandomAccessFile "rw"). */
+bool plat_write_file_at(const char *path, const uint8_t *data, int32_t size, int32_t offset);
+bool plat_file_exists(const char *path);
+bool plat_delete_file(const char *path);
+
+/* Monta "<dir>/<name>" num buffer estatico rotativo. */
+const char *plat_path(const char *dir, const char *name);
+
+void plat_log(const char *tag, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+#define LOGI(tag, ...) plat_log(tag, __VA_ARGS__)
+
+#endif
