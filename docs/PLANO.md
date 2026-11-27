@@ -50,8 +50,9 @@ dá para testar sem emulador. Ele é compilado com ASan/UBSan.
 4b. [x] Casca do jogo (`app.c`: onCreate/onDrawFrame/onPause/onResume), interface do TCBManajer
        (`tcbm_iface.h`) com um provisório de teste (`tcbm_stub.c`), stubs offline (Bluetooth,
        Downloader, smapInit, glview, NewsData, Logue), `AndroidGLTexture` e `offscreen` (sem FBO).
-5. [ ] Tradutor do `TCBManajer` (`tools/tcbm2c`), específico para os padrões deste código, com revisão
-       manual de cada `GameN`.
+5. [~] Tradutor do `TCBManajer` (`tools/tcbm2c`): fases A–D concluídas (tradução completa, compila
+       sem avisos no PC e no PSP, revisão estática). Faltam as fases E (rodar com os assets reais) e
+       F (desempenho).
 6. [x] Conversor de assets: `tools/converter` (ver o README de lá). Formato `.pac` PSP + `ptx`.
 7. [ ] Testes no PPSSPP e em hardware real; desempenho e memória (~24 MB úteis no PSP-1000).
 
@@ -167,6 +168,41 @@ terminar.
 - O TCBManajer é acessado só por `tcbm_iface.h`. Até a tradução, `tcbm_stub.c` mostra uma cena de
   teste, com o layout de botões da batalha, textos, efeitos, voz e trilha. Com `assets/viewer.txt`,
   vira o visualizador de `.pac`.
+
+## TCBManajer traduzido (`tools/tcbm2c`)
+
+- **Por que não o tradutor do colega:** o `TCBManajer.java` dele é outro mod. Só 159 dos nossos 253
+  métodos são idênticos, e são os pequenos (12% do código). O tradutor dele deixa construções
+  desconhecidas como `J2C_TODO`, que lê 0 sem avisar (274 restantes), e descarta os `try/catch`
+  (244 descartados).
+- **Como funciona o nosso:** lê `original/java/TCBManajer.java` com o `javalang` (com uma correção
+  própria para operadores dentro de parênteses) e gera `src/game/tcbm/tcbm_gen.c`/`.h`. Construção
+  desconhecida = erro com a linha do Java, e o código não é gravado. Correções vão no tradutor, em
+  `api_map.py` ou em `overrides/`, nunca no C gerado.
+  Regenerar: `python3 tools/tcbm2c/tcbm2c.py [--report r.txt]`.
+  Testes: `python3 tools/tcbm2c/test_tcbm2c.py`.
+- **Semântica do Java:**
+  - divisão e resto (`JDIV`/`JMOD`, só com divisor variável);
+  - deslocamentos `& 31`;
+  - float→int saturado;
+  - literais int acima de `0x7FFFFFFF`;
+  - `try/catch` com `setjmp`/`longjmp`. Dentro do `try`, os acessos são checados. Nos métodos com
+    `try`, locais e parâmetros são `volatile`.
+- **Depuração:** cada comando gerado tem `/* J<linha> */`. `CHECKED=1` checa todo acesso a array e a
+  objeto (padrão no PC). A exceção sai no log com a linha do `tcbm_gen.c`, por exemplo
+  `NullPointerException em tcbm_gen.c:48861` → `/* J29999 */`.
+- **`AutoCardTask`:** a thread vira chamada síncrona de `run()`. O jogo só consulta `isEnd()` depois.
+- **Revisão estática (fase D):**
+  - 1 `Thread.sleep` (15 ms, uma vez, no `Init`);
+  - nenhuma espera por outra thread;
+  - 303 alocações, das quais 249 no inicializador estático e no construtor; o resto em
+    carregamentos e no parse online;
+  - 41 concatenações, em nomes de arquivo, parse online e textos;
+  - `SetLoad` faz `Dispose` antes de reaproveitar o `GameData`.
+  - Strings não são liberadas (sem GC): `GetString`/`SetString` deixam alguns bytes por texto. Medir
+    com os assets.
+- **Por que o port do colega rodava a 2 fps:** o provável não é a lógica, e sim a camada gráfica que
+  emulava GL (vértices na CPU, cópia por draw, conversão de textura) e a falta de liberação de memória.
 
 ## Save
 
