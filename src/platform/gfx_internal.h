@@ -14,8 +14,16 @@ typedef struct GfxTex {
     int sw, sh;          /* tamanho armazenado (pode ser reduzido para <= 512) */
     int pw, ph;          /* potencia de 2 >= sw/sh */
     float us, vs;        /* escala de UV: sw/pw, sh/ph */
-    uint32_t *pixels;    /* ABGR8888, pw*ph, alinhado em 16 bytes */
+    int fmt;             /* GFX_FMT_* */
+    bool swizzled;       /* layout de blocos 16 bytes x 8 linhas do GU */
+    void *pixels;        /* pw*ph texels no formato fmt, alinhado em 16 bytes */
+    size_t size;         /* bytes em pixels */
+    uint32_t *clut;      /* paleta ABGR8888 (CLUT8: 256, CLUT4: 16), alinhada em 16 bytes */
+    int clut_colors;
 } GfxTex;
+
+/* Le o texel (x,y) em ABGR, considerando formato, paleta e swizzle (usado pelo backend PC). */
+uint32_t gfx_tex_texel(const GfxTex *t, int x, int y);
 
 typedef struct { float m[16]; } GfxMat;   /* coluna-maior, como o GL */
 

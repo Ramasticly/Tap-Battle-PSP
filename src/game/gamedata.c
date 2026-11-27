@@ -7,6 +7,7 @@
 #include <stdio.h>
 
 #define T_PNG 0x706e6700
+#define T_PTX 0x70747800   /* textura PSP (conversor de assets) */
 #define T_ACT 0x61637400
 #define T_BIN 0x62696e00
 #define T_CNV 0x636e7600
@@ -29,7 +30,8 @@ bool SpriteData_Init(SpriteData *s, GlobalWork *gw, int32_t off, const uint8_t *
         int32_t dpos = off + ((count << 4) + 2) + rd_s32(src + pos);
         pos += 8;
         if (dpos < 0 || size < 0 || dpos + size > len) return false;   /* Java: excecao -> false */
-        if (src[pos] == 'p' && src[pos + 1] == 'n' && src[pos + 2] == 'g') {
+        if (src[pos] == 'p' && ((src[pos + 1] == 'n' && src[pos + 2] == 'g') ||
+                                (src[pos + 1] == 't' && src[pos + 2] == 'x'))) {
             int id = Texture_loadEncoded(src + dpos, size, true);
             if (!id) return false;
             if (s->imageCount < GAMEDATA_IMG_MAX) s->image[s->imageCount++] = id;
@@ -112,6 +114,7 @@ static bool decodeData(GameData *g, GlobalWork *gw, const uint8_t *src, int32_t 
     (void)len;
     switch (type) {
     case T_PNG:
+    case T_PTX:
         if (!(filter & 1) && g->imageCount < GAMEDATA_IMG_MAX)
             g->image[g->imageCount++] = Texture_loadEncoded(src + pos, size, true);  /* falha => id 0, como no Java */
         break;

@@ -16,7 +16,8 @@ static int g_cur_src = -1, g_cur_dst = -1;
 void *gfx_backend_alloc(size_t size) { return memalign(16, size); }
 void gfx_backend_free(void *p) { free(p); }
 void gfx_backend_tex_changed(GfxTex *t) {
-    sceKernelDcacheWritebackRange(t->pixels, (unsigned)t->pw * t->ph * 4);
+    sceKernelDcacheWritebackRange(t->pixels, (unsigned)t->size);
+    if (t->clut) sceKernelDcacheWritebackRange(t->clut, (unsigned)t->clut_colors * 4);
     if (g_cur_tex >= 0 && &g_tex[g_cur_tex] == t) g_cur_tex = -1;   /* forca re-bind */
 }
 
@@ -94,7 +95,12 @@ static void apply_state(void) {
         if (g_bound_tex) {
             GfxTex *t = &g_tex[g_bound_tex];
             sceGuEnable(GU_TEXTURE_2D);
-            sceGuTexMode(GU_PSM_8888, 0, 0, 0);
+            int psm = t->fmt == GFX_FMT_CLUT8 ? GU_PSM_T8 : t->fmt == GFX_FMT_CLUT4 ? GU_PSM_T4 : GU_PSM_8888;
+            if (t->clut) {
+                sceGuClutMode(GU_PSM_8888, 0, 0xFF, 0);
+                sceGuClutLoad(t->clut_colors / 8, t->clut);   /* blocos de 8 cores */
+            }
+            sceGuTexMode(psm, 0, 0, t->swizzled ? 1 : 0);
             sceGuTexImage(0, t->pw, t->ph, t->pw, t->pixels);
             sceGuTexFilter(t->linear ? GU_LINEAR : GU_NEAREST, t->linear ? GU_LINEAR : GU_NEAREST);
             sceGuTexWrap(GU_CLAMP, GU_CLAMP);

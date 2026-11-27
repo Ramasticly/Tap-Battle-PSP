@@ -39,7 +39,7 @@ static void sample(const GfxTex *t, float u, float v, float o[4]) {
         int x = (int)floorf(u * t->pw), y = (int)floorf(v * t->ph);
         x = clampi(x, 0, t->pw - 1);
         y = clampi(y, 0, t->ph - 1);
-        unpack(t->pixels[y * t->pw + x], o);
+        unpack(gfx_tex_texel(t, x, y), o);
         return;
     }
     int x0 = (int)floorf(fx), y0 = (int)floorf(fy);
@@ -51,7 +51,7 @@ static void sample(const GfxTex *t, float u, float v, float o[4]) {
             x = clampi(x, 0, t->pw - 1);
             y = clampi(y, 0, t->ph - 1);
             float w = (i ? ax : 1 - ax) * (j ? ay : 1 - ay), p[4];
-            unpack(t->pixels[y * t->pw + x], p);
+            unpack(gfx_tex_texel(t, x, y), p);
             for (int k = 0; k < 4; k++) acc[k] += p[k] * w;
         }
     memcpy(o, acc, sizeof acc);

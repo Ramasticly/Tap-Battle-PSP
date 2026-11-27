@@ -9,12 +9,23 @@ SANITIZE ?= -fsanitize=address,undefined
 SRC = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c \
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c \
 	src/platform/plat_host.c src/platform/gfx_soft.c src/platform/input_host.c
 OBJ = $(patsubst src/%.c,$(OUT)/%.o,$(SRC))
 
 $(OUT)/tapbattle_host: $(OBJ)
 	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ -lm
+
+# Testes do runtime (tests/test_runtime.c): tudo menos main.c
+TEST_OBJ = $(filter-out $(OUT)/main.o,$(OBJ)) $(OUT)/tests/test_runtime.o
+$(OUT)/test_runtime: $(TEST_OBJ)
+	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ -lm
+
+$(OUT)/tests/%.o: tests/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(SANITIZE) -c $< -o $@
+
+all: $(OUT)/tapbattle_host $(OUT)/test_runtime
 
 $(OUT)/%.o: src/%.c
 	@mkdir -p $(dir $@)
@@ -22,4 +33,4 @@ $(OUT)/%.o: src/%.c
 
 clean:
 	rm -rf $(OUT)
-.PHONY: clean
+.PHONY: clean all

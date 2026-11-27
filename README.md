@@ -17,10 +17,22 @@ make -f Makefile.host
 TB_ASSETS=/caminho/assets TB_PAC=common TB_SHOT=out.ppm ./build/host/tapbattle_host
 ```
 
+Testes do runtime no PC: `make -f Makefile.host all`, depois
+`TB_ASSETS=<saida do conversor> TB_DATA=<pasta vazia> ./build/host/test_runtime`.
+
+## Assets
+
+Converta os assets com o conversor Java ([tools/converter](tools/converter/README.md)):
+
+```sh
+cd tools/converter && mvn -q package
+java -jar target/tb-converter.jar --in "Tap Battle/assets" --out psp_assets
+```
+
 ## Executar no PSP
 
 1. Copie `EBOOT.PBP` para `ms0:/PSP/GAME/TCB/`.
-2. Coloque os `.pac` em `ms0:/PSP/GAME/TCB/assets/`.
+2. Coloque a saída do conversor em `ms0:/PSP/GAME/TCB/assets/`.
 3. Estado atual: visualizador de `.pac`. O nome do pacote vai em `assets/viewer.txt` (ex.: `common`).
    X avança a página e O volta. O log fica em `data/log.txt`.
 

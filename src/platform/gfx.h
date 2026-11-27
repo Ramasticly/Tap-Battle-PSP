@@ -12,6 +12,7 @@
 #define GFX_H
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 #define GFX_SCREEN_W 480
 #define GFX_SCREEN_H 272
@@ -47,6 +48,14 @@ void gfx_blend(int src, int dst);
 
 /* Texturas: ids inteiros como no GL (0 = nenhuma). */
 int  gfx_tex_create_rgba(int w, int h, const uint8_t *rgba, bool linear);
+/* Formatos de textura prontos (PTX1, gerados pelo conversor de assets). */
+#define GFX_FMT_8888  0
+#define GFX_FMT_CLUT8 1
+#define GFX_FMT_CLUT4 2
+/* Cria textura a partir de dados ja no layout do GU (copiados). w/h = tamanho original (UV),
+ * sw/sh = tamanho armazenado, pw/ph = buffer (potencia de 2). clut = paleta ABGR (ou NULL). */
+int  gfx_tex_create_raw(int w, int h, int sw, int sh, int pw, int ph, int fmt, bool swizzled,
+                        const void *pixels, size_t size, const uint32_t *clut, int clut_colors, bool linear);
 void gfx_tex_delete(int id);
 void gfx_tex_bind(int id);           /* 0 = sem textura */
 /* Atualiza todos os pixels de uma textura ja criada com o mesmo tamanho (texSubImage2D). */

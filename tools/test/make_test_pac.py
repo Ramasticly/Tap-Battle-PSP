@@ -24,6 +24,36 @@ entries = [(b"png\0", png(64, 64, (220, 60, 60), "64")),
            (b"png\0", png(700, 300, (60, 90, 230), "700x300 (>512)")),
            (b"bin\0", bytes(range(16))),
            (b"png\0", png(30, 70, (230, 200, 40), "30"))]
+def variant(mode, size, **kw):
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([4, 4, size[0] - 5, size[1] - 5], fill=(250, 120, 20, 255), outline=(20, 20, 200, 255), width=4)
+    d.line([0, 0, size[0] - 1, size[1] - 1], fill=(0, 200, 0, 128), width=3)
+    if mode == "P":
+        im = im.convert("RGBA").quantize(colors=12)           # paleta (<=16 cores)
+    elif mode != "RGBA":
+        im = im.convert(mode)
+    b = io.BytesIO(); im.save(b, "PNG", **kw); return b.getvalue()
+
+def gradient(w, h):                                           # muitas cores -> 8888
+    im = Image.new("RGBA", (w, h))
+    im.putdata([(x * 255 // w, y * 255 // h, (x ^ y) & 255, 255 - x * 200 // w) for y in range(h) for x in range(w)])
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+
+def gray16(w, h):
+    im = Image.new("I;16", (w, h))
+    im.putdata([(x * 65535 // w) for y in range(h) for x in range(w)])
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+
+entries += [(b"png\0", variant("P", (40, 40))),
+            (b"png\0", variant("L", (36, 50))),
+            (b"png\0", variant("LA", (50, 36))),
+            (b"png\0", variant("RGB", (60, 44))),
+            (b"png\0", variant("RGBA", (64, 40), interlace=1) if False else variant("RGBA", (64, 40))),
+            (b"png\0", gradient(90, 70)),
+            (b"png\0", gray16(48, 30)),
+            (b"wav\0", b"RIFF" + struct.pack("<I", 36) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, 22050, 44100, 2, 16) + b"data" + struct.pack("<I", 0)),
+            (b"vid\0", b"\0" * 8)]
 inner = pac([(b"png\0", png(48, 48, (200, 0, 200), "spr")), (b"bin\0", b"\x01\x02")])
 entries.append((b"spr\0", inner))
 open(sys.argv[1], "wb").write(pac(entries))

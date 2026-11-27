@@ -5,7 +5,7 @@ TARGET = tapbattle
 SRC_COMMON = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c
 SRC_PSP = src/platform/plat_psp.c src/platform/gfx_gu.c src/platform/input_psp.c
 
 OBJS = $(SRC_COMMON:.c=.o) $(SRC_PSP:.c=.o)

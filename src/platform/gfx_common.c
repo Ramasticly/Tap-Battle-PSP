@@ -67,7 +67,8 @@ static int pow2(int v) { int p = 8; while (p < v) p <<= 1; return p; }
 
 /* Converte RGBA (bytes R,G,B,A) para ABGR uint32 e reduz por media de caixa se passar de 512. */
 static void fill_pixels(GfxTex *t, const uint8_t *rgba) {
-    memset(t->pixels, 0, (size_t)t->pw * t->ph * 4);
+    uint32_t *px = (uint32_t *)t->pixels;
+    memset(px, 0, (size_t)t->pw * t->ph * 4);
     for (int y = 0; y < t->sh; y++) {
         int y0 = y * t->h / t->sh, y1 = (y + 1) * t->h / t->sh;
         if (y1 <= y0) y1 = y0 + 1;
@@ -80,7 +81,7 @@ static void fill_pixels(GfxTex *t, const uint8_t *rgba) {
                     const uint8_t *p = rgba + ((size_t)yy * t->w + xx) * 4;
                     r += p[0]; g += p[1]; b += p[2]; a += p[3]; n++;
                 }
-            t->pixels[(size_t)y * t->pw + x] =
+            px[(size_t)y * t->pw + x] =
                 (a / n) << 24 | (b / n) << 16 | (g / n) << 8 | (r / n);
         }
     }
@@ -99,7 +100,9 @@ int gfx_tex_create_rgba(int w, int h, const uint8_t *rgba, bool linear) {
         t->pw = pow2(t->sw); t->ph = pow2(t->sh);
         t->us = (float)t->sw / t->pw; t->vs = (float)t->sh / t->ph;
         t->linear = linear;
-        t->pixels = (uint32_t *)gfx_backend_alloc((size_t)t->pw * t->ph * 4);
+        t->fmt = GFX_FMT_8888;
+        t->size = (size_t)t->pw * t->ph * 4;
+        t->pixels = gfx_backend_alloc(t->size);
         if (!t->pixels) return 0;
         t->used = true;
         fill_pixels(t, rgba);
@@ -109,12 +112,69 @@ int gfx_tex_create_rgba(int w, int h, const uint8_t *rgba, bool linear) {
 }
 
 void gfx_tex_update_rgba(int id, const uint8_t *rgba) {
-    if (id > 0 && id < GFX_MAX_TEX && g_tex[id].used && rgba) fill_pixels(&g_tex[id], rgba);
+    if (id > 0 && id < GFX_MAX_TEX && g_tex[id].used && rgba &&
+        g_tex[id].fmt == GFX_FMT_8888 && !g_tex[id].swizzled)
+        fill_pixels(&g_tex[id], rgba);
+}
+
+static bool is_pow2(int v) { return v > 0 && (v & (v - 1)) == 0; }
+
+int gfx_tex_create_raw(int w, int h, int sw, int sh, int pw, int ph, int fmt, bool swizzled,
+                       const void *pixels, size_t size, const uint32_t *clut, int clut_colors, bool linear) {
+    int bits = fmt == GFX_FMT_8888 ? 32 : fmt == GFX_FMT_CLUT8 ? 8 : fmt == GFX_FMT_CLUT4 ? 4 : 0;
+    if (!bits || w <= 0 || h <= 0 || sw <= 0 || sh <= 0 || sw > pw || sh > ph ||
+        pw > GFX_TEX_MAX || ph > GFX_TEX_MAX || !is_pow2(pw) || !is_pow2(ph) || !pixels)
+        return 0;
+    size_t need = (size_t)pw * ph * bits / 8;
+    if (size < need) return 0;
+    if (swizzled && (((size_t)pw * bits / 8) % 16 != 0 || ph % 8 != 0)) return 0;
+    int want_colors = fmt == GFX_FMT_CLUT8 ? 256 : fmt == GFX_FMT_CLUT4 ? 16 : 0;
+    if (want_colors && (!clut || clut_colors < want_colors)) return 0;
+    for (int id = 1; id < GFX_MAX_TEX; id++) {
+        GfxTex *t = &g_tex[id];
+        if (t->used) continue;
+        memset(t, 0, sizeof *t);
+        t->w = w; t->h = h; t->sw = sw; t->sh = sh; t->pw = pw; t->ph = ph;
+        t->us = (float)sw / pw; t->vs = (float)sh / ph;
+        t->fmt = fmt; t->swizzled = swizzled; t->linear = linear;
+        t->size = need;
+        t->pixels = gfx_backend_alloc(need);
+        if (!t->pixels) return 0;
+        memcpy(t->pixels, pixels, need);
+        if (want_colors) {
+            t->clut = (uint32_t *)gfx_backend_alloc((size_t)want_colors * 4);
+            if (!t->clut) { gfx_backend_free(t->pixels); return 0; }
+            memcpy(t->clut, clut, (size_t)want_colors * 4);
+            t->clut_colors = want_colors;
+        }
+        t->used = true;
+        gfx_backend_tex_changed(t);
+        return id;
+    }
+    return 0;
+}
+
+uint32_t gfx_tex_texel(const GfxTex *t, int x, int y) {
+    int bits = t->fmt == GFX_FMT_8888 ? 32 : t->fmt == GFX_FMT_CLUT8 ? 8 : 4;
+    size_t row = (size_t)t->pw * bits / 8;
+    size_t xb = (size_t)x * bits / 8;            /* byte da coluna dentro da linha */
+    size_t off;
+    if (t->swizzled)
+        off = (size_t)(y / 8) * row * 8 + (xb / 16) * 128 + (size_t)(y % 8) * 16 + (xb % 16);
+    else
+        off = (size_t)y * row + xb;
+    const uint8_t *p = (const uint8_t *)t->pixels + off;
+    switch (t->fmt) {
+    case GFX_FMT_CLUT8: return t->clut[*p];
+    case GFX_FMT_CLUT4: return t->clut[(x & 1) ? (*p >> 4) : (*p & 15)];
+    default: return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+    }
 }
 
 void gfx_tex_delete(int id) {
     if (id <= 0 || id >= GFX_MAX_TEX || !g_tex[id].used) return;
     gfx_backend_free(g_tex[id].pixels);
+    gfx_backend_free(g_tex[id].clut);
     memset(&g_tex[id], 0, sizeof g_tex[id]);
     if (g_bound_tex == id) g_bound_tex = 0;
 }

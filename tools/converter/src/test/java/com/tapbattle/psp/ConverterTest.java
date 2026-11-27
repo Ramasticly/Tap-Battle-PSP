@@ -1,0 +1,250 @@
+package com.tapbattle.psp;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.zue.gd.util.PacExtractor;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+import javax.imageio.IIOImage;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageWriteParam;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class ConverterTest {
+
+    // ---------- helpers ----------
+
+    static BufferedImage image(int w, int h, int colors, long seed) {
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Random r = new Random(seed);
+        int[] pal = new int[colors];
+        for (int i = 0; i < colors; i++) pal[i] = r.nextInt();
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) img.setRGB(x, y, pal[r.nextInt(colors)]);
+        return img;
+    }
+
+    static byte[] png(BufferedImage img, boolean interlaced) throws Exception {
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        ImageWriter wr = ImageIO.getImageWritersByFormatName("png").next();
+        try (ImageOutputStream io = ImageIO.createImageOutputStream(bo)) {
+            wr.setOutput(io);
+            ImageWriteParam p = wr.getDefaultWriteParam();
+            if (interlaced) p.setProgressiveMode(ImageWriteParam.MODE_DEFAULT);
+            else p.setProgressiveMode(ImageWriteParam.MODE_DISABLED);
+            wr.write(null, new IIOImage(img, null, null), p);
+        }
+        wr.dispose();
+        return bo.toByteArray();
+    }
+
+    static byte[] rgbaOf(BufferedImage img) {
+        int w = img.getWidth(), h = img.getHeight();
+        byte[] o = new byte[w * h * 4];
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                int c = img.getRGB(x, y), p = (y * w + x) * 4;
+                o[p] = (byte) (c >> 16); o[p + 1] = (byte) (c >> 8); o[p + 2] = (byte) c; o[p + 3] = (byte) (c >>> 24);
+            }
+        return o;
+    }
+
+    /** Le um texel do PTX como o runtime (gfx_common.c:gfx_tex_texel). Retorna ABGR. */
+    static int texel(byte[] ptx, int x, int y) {
+        int pw = PacCodec.u16(ptx, 12), fmt = ptx[16], swz = ptx[17];
+        int clutOff = PacCodec.s32(ptx, 24);
+        int bits = fmt == 0 ? 32 : fmt == 1 ? 8 : 4;
+        int row = pw * bits / 8, xb = x * bits / 8;
+        int off = swz != 0 ? (y / 8) * row * 8 + (xb / 16) * 128 + (y % 8) * 16 + (xb % 16) : y * row + xb;
+        off += TextureEncoder.HEADER;
+        int b = ptx[off] & 0xFF;
+        switch (fmt) {
+            case 1: return PacCodec.s32(ptx, clutOff + b * 4);
+            case 2: return PacCodec.s32(ptx, clutOff + ((x & 1) != 0 ? b >> 4 : b & 15) * 4);
+            default: return PacCodec.s32(ptx, off);
+        }
+    }
+
+    static int abgr(byte[] rgba, int i) {
+        return (rgba[i * 4 + 3] & 0xFF) << 24 | (rgba[i * 4 + 2] & 0xFF) << 16 | (rgba[i * 4 + 1] & 0xFF) << 8 | (rgba[i * 4] & 0xFF);
+    }
+
+    static byte[] resource(String name) throws Exception {
+        try (InputStream in = ConverterTest.class.getResourceAsStream("/" + name)) {
+            assertNotNull(in, name);
+            return in.readAllBytes();
+        }
+    }
+
+    // ---------- PacCodec ----------
+
+    @Test
+    void pacRoundTripIsByteExact() {
+        List<PacCodec.Entry> es = new ArrayList<>();
+        es.add(new PacCodec.Entry(PacCodec.TYPE_BIN, new byte[]{1, 2, 3}));
+        es.add(new PacCodec.Entry(PacCodec.TYPE_DAC, new byte[0]));
+        es.add(new PacCodec.Entry(PacCodec.TYPE_ACT, new byte[]{9}, 0x1234));
+        byte[] pac = PacCodec.write(es);
+        assertEquals(2 + 3 * 16 + 4, pac.length);
+        assertArrayEquals(pac, PacCodec.write(PacCodec.read(pac)));
+    }
+
+    @Test
+    void pacRejectsTruncatedEntry() {
+        byte[] pac = PacCodec.write(List.of(new PacCodec.Entry(PacCodec.TYPE_BIN, new byte[10])));
+        assertThrows(IllegalArgumentException.class, () -> PacCodec.read(Arrays.copyOf(pac, pac.length - 1)));
+    }
+
+    // ---------- PngDecoder ----------
+
+    @Test
+    void pngDecoderMatchesImageIoIncludingInterlaced() throws Exception {
+        BufferedImage img = image(37, 23, 300, 7);
+        for (boolean il : new boolean[]{false, true}) {
+            PngDecoder.Image d = PngDecoder.decode(png(img, il));
+            assertEquals(37, d.w);
+            assertEquals(23, d.h);
+            assertArrayEquals(rgbaOf(img), d.rgba, "interlaced=" + il);
+        }
+    }
+
+    // ---------- TextureEncoder ----------
+
+    @Test
+    void swizzleIsReversible() {
+        byte[] in = new byte[64 * 16];
+        new Random(1).nextBytes(in);
+        assertArrayEquals(in, TextureEncoder.unswizzle(TextureEncoder.swizzle(in, 64, 16), 64, 16));
+    }
+
+    @Test
+    void formatChoiceIsLosslessAndTexelsMatch() {
+        int[][] cases = {{20, 12, 10}, {33, 17, 200}, {50, 40, 2000}};   // w, h, cores
+        int[] expectFmt = {TextureEncoder.FMT_CLUT4, TextureEncoder.FMT_CLUT8, TextureEncoder.FMT_8888};
+        for (int k = 0; k < cases.length; k++) {
+            BufferedImage img = image(cases[k][0], cases[k][1], cases[k][2], k);
+            byte[] rgba = rgbaOf(img);
+            TextureEncoder.Result r = TextureEncoder.encode(img.getWidth(), img.getHeight(), rgba);
+            if (cases[k][2] <= 16) assertTrue(r.fmt == TextureEncoder.FMT_CLUT4 || r.fmt == TextureEncoder.FMT_CLUT8);
+            else assertEquals(expectFmt[k], r.fmt);
+            for (int y = 0; y < r.sh; y++)
+                for (int x = 0; x < r.sw; x++)
+                    assertEquals(abgr(rgba, y * r.w + x), texel(r.blob, x, y), "caso " + k + " (" + x + "," + y + ")");
+            // preenchimento transparente
+            if (r.pw > r.sw) assertEquals(0, texel(r.blob, r.sw, 0));
+            if (r.ph > r.sh) assertEquals(0, texel(r.blob, 0, r.sh));
+            assertEquals(0, r.blob.length % 16, "blob alinhado");
+        }
+    }
+
+    @Test
+    void largeImagesAreBoxDownscaledTo512() {
+        int w = 1030, h = 40;
+        byte[] rgba = new byte[w * h * 4];
+        for (int i = 0; i < w * h; i++) { rgba[i * 4] = (byte) (i % w); rgba[i * 4 + 3] = (byte) 255; }
+        TextureEncoder.Result r = TextureEncoder.encode(w, h, rgba);
+        assertEquals(512, r.sw);
+        assertEquals(40, r.sh);
+        assertEquals(1030, r.w);
+        // pixel 0 do resultado = media dos pixels 0..1 da origem (1030/512 -> caixas de 2 ou 3)
+        int[] down = TextureEncoder.downscale(w, h, rgba, 512, 40);
+        assertEquals(down[0], texel(r.blob, 0, 0));
+        assertEquals(down[511], texel(r.blob, 511, 0));
+    }
+
+    // ---------- Audio ----------
+
+    @Test
+    void oggDecodesToPcmWav() throws Exception {
+        byte[] wav = AudioConverter.oggToWav(resource("se_00.ogg"));
+        AudioConverter.WavInfo wi = AudioConverter.wavInfo(wav);
+        assertNotNull(wi);
+        assertEquals(1, wi.format);
+        assertEquals(1, wi.channels);
+        assertEquals(22050, wi.rate);
+        assertEquals(16, wi.bits);
+        assertEquals(44, wi.dataOffset);
+        int samples = wi.dataSize / 2;
+        assertTrue(samples > 22050 * 0.45 && samples < 22050 * 0.6, "duracao ~0,5 s: " + samples);
+        int peak = 0;
+        for (int i = 0; i < samples; i++) peak = Math.max(peak, Math.abs((short) PacCodec.u16(wav, 44 + i * 2)));
+        assertTrue(peak > 3000, "sinal audivel, pico " + peak);
+
+        AudioConverter.WavInfo st = AudioConverter.wavInfo(AudioConverter.oggToWav(resource("se_stereo.ogg")));
+        assertEquals(2, st.channels);
+        assertEquals(44100, st.rate);
+    }
+
+    // ---------- Pac / pasta de pack ----------
+
+    static byte[] samplePac() throws Exception { return samplePac(true); }
+
+    static byte[] samplePac(boolean withSpr) throws Exception {
+        List<PacCodec.Entry> es = new ArrayList<>();
+        es.add(new PacCodec.Entry(PacCodec.TYPE_PNG, png(image(30, 20, 8, 1), false)));
+        es.add(new PacCodec.Entry(PacCodec.TYPE_PNG, png(image(64, 64, 5000, 2), false)));
+        es.add(new PacCodec.Entry(PacCodec.TYPE_WAV, AudioConverter.pcm16ToWav(new byte[200], 22050, 1)));
+        List<PacCodec.Entry> spr = List.of(
+                new PacCodec.Entry(PacCodec.TYPE_PNG, png(image(16, 16, 3, 3), false)),
+                new PacCodec.Entry(PacCodec.TYPE_BIN, new byte[]{1, 0, 0, 0}));
+        if (withSpr) es.add(new PacCodec.Entry(PacCodec.TYPE_SPR, PacCodec.write(spr)));
+        es.add(new PacCodec.Entry(PacCodec.TYPE_WEB, new byte[4]));
+        return PacCodec.write(es);
+    }
+
+    @Test
+    void pacConversionKeepsContainerAndReplacesImages() throws Exception {
+        Report rep = new Report();
+        byte[] out = new PacConverter(rep).convert("t", samplePac());
+        List<PacCodec.Entry> es = PacCodec.read(out);
+        assertEquals(4, es.size(), "web removido");
+        assertEquals(PacCodec.TYPE_PTX, es.get(0).type);
+        assertEquals(TextureEncoder.FMT_CLUT4, es.get(0).data[16]);
+        assertEquals(TextureEncoder.FMT_8888, es.get(1).data[16]);
+        assertEquals(PacCodec.TYPE_WAV, es.get(2).type);
+        List<PacCodec.Entry> spr = PacCodec.read(es.get(3).data);
+        assertEquals(PacCodec.TYPE_PTX, spr.get(0).type);
+        assertArrayEquals(new byte[]{1, 0, 0, 0}, spr.get(1).data);
+        assertEquals(1, rep.warnings().size(), rep.render());
+        assertFalse(rep.hasErrors());
+    }
+
+    @Test
+    void extractedPackFolderConvertsLikeThePac(@TempDir Path tmp) throws Exception {
+        // sem spr: o bin de sprite sintetico nao segue o formato real que o SprExtractor espera
+        byte[] pac = samplePac(false);
+        // sem Extras: a pasta extraida e o .pac devem gerar o mesmo resultado
+        List<PacCodec.Entry> noWeb = new ArrayList<>(PacCodec.read(pac));
+        noWeb.removeIf(e -> e.type == PacCodec.TYPE_WEB);
+        pac = PacCodec.write(noWeb);
+        File assets = tmp.resolve("assets").toFile();
+        assertTrue(assets.mkdirs());
+        Files.write(new File(assets, "test.pac").toPath(), pac);
+        PacExtractor.extract(assets.getAbsolutePath(), "test.pac");
+        assertTrue(new File(assets, "test").isDirectory(), "PacExtractor criou a pasta");
+
+        File outA = tmp.resolve("a").toFile(), outB = tmp.resolve("b").toFile();
+        PspConverter ca = new PspConverter(outA);
+        assertTrue(outA.mkdirs());
+        ca.convertPacFile(new File(assets, "test.pac"));
+        PspConverter cb = new PspConverter(outB);
+        assertTrue(outB.mkdirs());
+        cb.convertPackFolder(new File(assets, "test"));
+        assertFalse(cb.report().hasErrors(), cb.report().render());
+
+        byte[] a = Files.readAllBytes(new File(outA, "test.pac").toPath());
+        byte[] b = Files.readAllBytes(new File(outB, "test.pac").toPath());
+        assertArrayEquals(a, b, "pasta extraida e .pac geram o mesmo .pac PSP");
+    }
+}
