@@ -43,9 +43,9 @@ dá para testar sem emulador. Ele é compilado com ASan/UBSan.
 1. [x] Plataforma: arquivos, tempo, log, gfx (sceGu + software), entrada bruta.
 2. [x] `Graphics2D`, `GameData`/`SpriteData` (leitura de `.pac`), `KeyData`, `GameTimer`, `TCB`, `ObjReq`,
        `GlobalWork`, `InitScreen`.
-3. [ ] `Controller` + mapeamento dos botões do PSP; `Utility` (parte de arquivos e `save.bin` já
-       feita); `PrivGameData`; `StringTexture`
-       (texto em tempo de execução: intraFont ou stb_truetype).
+3. [x] `Controller` (port fiel), entrada do PSP por toques sintéticos (`psp_input.c`, mapeamento
+       provisório), `Utility` (arquivos, `save.bin`, `.pac` crus), `PrivGameData`, `StringTexture` com a
+       fonte PGF do firmware (leitor próprio, `pgf.c`).
 4. [ ] `SoundEffect`: WAV dos personagens (PCM) e OGG de trilhas e efeitos.
 5. [ ] Tradutor do `TCBManajer` (`tools/tcbm2c`), específico para os padrões deste código, com revisão
        manual de cada `GameN`.
@@ -105,6 +105,36 @@ Para regenerar: `java tools/sjis/GenSjisTable.java src/game/sjis_table.c tests/s
   stb_vorbis no PSP, para as trilhas `bgm_NN.ogg`.
 - **Depuração no PPSSPP:** `emushot.txt` na pasta do jogo com um número de quadro → o PPSSPP grava
   uma captura nesse quadro (`plat_debug_screenshot`, devctl `kemulator:` 0x20).
+
+## Entrada (toques sintéticos)
+
+O jogo só entende toques (`KeyData`) e um gamepad virtual desenhado na tela (`Controller.AddPad`).
+Em vez de mudar a lógica, `psp_input.c` gera toques sintéticos:
+
+| PSP | Toque gerado |
+|---|---|
+| Analógico | Move o cursor (desenhado por cima do jogo) |
+| X | Toque no cursor (segurar = arrastar) |
+| O, Quadrado, Triângulo, L, R | Centro dos botões virtuais tipo 4/5/6/7, na ordem do `AddPad` |
+| Direcional | Stick virtual (tipo 1/2); se não houver, gesto de deslizar de 80 px na área tipo 3 |
+| START | Tecla "voltar" do Android (`gw.bBackKey`) |
+
+O mapeamento é provisório e deve ser ajustado jogando.
+
+## Texto (StringTexture)
+
+`pgf.c` lê a fonte PGF do firmware (`flash0:/font/jpn0.pgf`) e decodifica os glifos na CPU.
+`stringtexture.c` os compõe num buffer RGBA premultiplicado de 512×512, enviado como textura no
+`flash()`. As métricas da linha (`top`/`bottom`) imitam a Roboto, a fonte padrão do Android, para o
+layout bater com o original. No PC, `TB_FONT=<jpn0.pgf>`: o código-fonte do PPSSPP traz uma fonte de
+substituição em `assets/flash0/font/`.
+
+## Testes no PPSSPP (headless)
+
+`tools/psp/run_headless.sh` roda o EBOOT no `PPSSPPHeadless` (compilado do código-fonte do PPSSPP com
+`-DHEADLESS=ON`), grava capturas (`SHOTS=segundos:arquivo,...`) e mostra o `log.txt`. Botões podem ser
+apertados com `--press=SEGUNDOS:MASCARA:DURACAO` (ex.: `0x4000` = X). `NAND` aponta para a pasta que
+contém `flash0/` (fontes do firmware).
 
 ## Save
 

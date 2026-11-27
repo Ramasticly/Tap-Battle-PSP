@@ -20,6 +20,12 @@ TB_ASSETS=/caminho/assets TB_PAC=common TB_SHOT=out.ppm ./build/host/tapbattle_h
 Testes do runtime no PC: `make -f Makefile.host all`, depois
 `TB_ASSETS=<saida do conversor> TB_DATA=<pasta vazia> ./build/host/test_runtime`.
 
+Teste no PPSSPP sem janela (ver `docs/PLANO.md`):
+
+```sh
+PPSSPP=/caminho/PPSSPPHeadless NAND=/caminho/ppsspp/assets ASSETS=psp_assets tools/psp/run_headless.sh
+```
+
 ## Assets
 
 Converta os assets com o conversor Java ([tools/converter](tools/converter/README.md)):
@@ -37,7 +43,7 @@ Alvo: PSP-2000/3000/Go ou PPSSPP. O PSP-1000 não tem memória suficiente.
 1. Copie `EBOOT.PBP` para `ms0:/PSP/GAME/TCB/`.
 2. Coloque a saída do conversor em `ms0:/PSP/GAME/TCB/assets/`.
 3. Estado atual: visualizador de `.pac`. O nome do pacote vai em `assets/viewer.txt` (ex.: `common`).
-   X avança a página e O volta. O log fica em `data/log.txt`.
+   X avança a página e O volta; o analógico move o cursor. O log fica em `data/log.txt`.
 4. No PPSSPP: crie `emushot.txt` na pasta do jogo com um número de quadro para gravar uma captura nele.
 
 Os dados do jogo **não** fazem parte do repositório.
