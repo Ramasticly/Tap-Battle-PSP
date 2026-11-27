@@ -5,7 +5,7 @@ TARGET = tapbattle
 SRC_COMMON = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c
 SRC_PSP = src/platform/plat_psp.c src/platform/gfx_gu.c src/platform/input_psp.c
 
 OBJS = $(SRC_COMMON:.c=.o) $(SRC_PSP:.c=.o)
@@ -18,6 +18,13 @@ LIBS = -lpspgum -lpspgu -lpsprtc -lm
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = Tap Battle PSP
 BUILD_PRX = 1
+# Alvo: PSP-2000/3000/Go e PPSSPP (52 MB). O SDK atual grava MEMSIZE=2 no PARAM.SFO, que o PPSSPP
+# ignora (so aceita 1): sem isto o heap fica em ~18 MB.
+PSP_LARGE_MEMORY = 1
+# psp-fixup-imports fica ligado (padrao do build.mak); sem ele o PPSSPP 1.20.4 da "Invalid instruction".
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
+
+# Regenerar PARAM.SFO sempre: um PARAM.SFO antigo na pasta mantinha o MEMSIZE errado.
+.PHONY: PARAM.SFO

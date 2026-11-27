@@ -39,6 +39,20 @@ static int load_ptx(const uint8_t *d, int32_t size, bool linear) {
     return id;
 }
 
+/* Android: BitmapFactory gera Bitmap premultiplicado e GLUtils.texImage2D envia assim; o jogo
+ * depende disso (drawMode 3 = GL_ONE, GL_ONE_MINUS_SRC_ALPHA). Formula do Skia (SkMulDiv255Round),
+ * a mesma de TextureEncoder.java no conversor. */
+static void premultiply_rgba(uint8_t *p, size_t pixels) {
+    for (size_t i = 0; i < pixels; i++, p += 4) {
+        unsigned a = p[3];
+        if (a == 255) continue;
+        for (int k = 0; k < 3; k++) {
+            unsigned t = p[k] * a + 128;
+            p[k] = (uint8_t)((t + (t >> 8)) >> 8);
+        }
+    }
+}
+
 int Texture_loadEncoded(const uint8_t *data, int32_t size, bool linear) {
     if (!data || size <= 0) return 0;
     if (size >= 4 && data[0] == 'P' && data[1] == 'T' && data[2] == 'X' && data[3] == '1')
@@ -46,6 +60,7 @@ int Texture_loadEncoded(const uint8_t *data, int32_t size, bool linear) {
     int w, h, n;
     uint8_t *px = stbi_load_from_memory(data, size, &w, &h, &n, 4);
     if (!px) { LOGI("Texture", "falha ao decodificar imagem (%d bytes)", (int)size); return 0; }
+    premultiply_rgba(px, (size_t)w * h);
     int id = gfx_tex_create_rgba(w, h, px, linear);
     stbi_image_free(px);
     return id;

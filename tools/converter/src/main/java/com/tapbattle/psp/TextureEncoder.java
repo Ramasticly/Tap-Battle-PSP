@@ -59,10 +59,14 @@ public final class TextureEncoder {
         return encode(img.w, img.h, img.rgba);
     }
 
-    /** rgba: R,G,B,A por pixel. */
+    /**
+     * rgba: R,G,B,A por pixel, alfa "reto" (como sai do PNG). A textura gerada e PREMULTIPLICADA,
+     * como no Android (BitmapFactory -> Bitmap premultiplicado -> GLUtils.texImage2D): o jogo
+     * depende disso (drawMode 3 = GL_ONE, GL_ONE_MINUS_SRC_ALPHA).
+     */
     public static Result encode(int w, int h, byte[] rgba) {
         int sw = Math.min(w, MAX), sh = Math.min(h, MAX);
-        int[] abgr = downscale(w, h, rgba, sw, sh);
+        int[] abgr = downscale(w, h, premultiply(rgba), sw, sh);
 
         // Paleta exata?
         Map<Integer, Integer> pal = new HashMap<>();
@@ -140,6 +144,23 @@ public final class TextureEncoder {
             for (int c : table) PacCodec.le32(o, c);
         }
         return new Result(o.toByteArray(), w, h, sw, sh, pw, ph, fmt, fmt == FMT_8888 ? 0 : pal.size());
+    }
+
+    /** c * a / 255 arredondado, igual ao SkMulDiv255Round do Skia (Bitmap premultiplicado). */
+    static int mulDiv255Round(int c, int a) {
+        int t = c * a + 128;
+        return (t + (t >> 8)) >> 8;
+    }
+
+    /** Copia premultiplicada de um buffer RGBA (mesma formula de texture.c:premultiply_rgba). */
+    static byte[] premultiply(byte[] rgba) {
+        byte[] o = rgba.clone();
+        for (int i = 0; i + 3 < o.length; i += 4) {
+            int a = o[i + 3] & 0xFF;
+            if (a == 255) continue;
+            for (int k = 0; k < 3; k++) o[i + k] = (byte) mulDiv255Round(o[i + k] & 0xFF, a);
+        }
+        return o;
     }
 
     /** Media de caixa com aritmetica inteira, igual a gfx_common.c:fill_pixels. Retorna ABGR. */

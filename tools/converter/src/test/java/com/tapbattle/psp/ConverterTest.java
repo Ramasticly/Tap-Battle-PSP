@@ -136,16 +136,37 @@ class ConverterTest {
             BufferedImage img = image(cases[k][0], cases[k][1], cases[k][2], k);
             byte[] rgba = rgbaOf(img);
             TextureEncoder.Result r = TextureEncoder.encode(img.getWidth(), img.getHeight(), rgba);
+            byte[] pm = TextureEncoder.premultiply(rgba);   // a textura sai premultiplicada
             if (cases[k][2] <= 16) assertTrue(r.fmt == TextureEncoder.FMT_CLUT4 || r.fmt == TextureEncoder.FMT_CLUT8);
             else assertEquals(expectFmt[k], r.fmt);
             for (int y = 0; y < r.sh; y++)
                 for (int x = 0; x < r.sw; x++)
-                    assertEquals(abgr(rgba, y * r.w + x), texel(r.blob, x, y), "caso " + k + " (" + x + "," + y + ")");
+                    assertEquals(abgr(pm, y * r.w + x), texel(r.blob, x, y), "caso " + k + " (" + x + "," + y + ")");
             // preenchimento transparente
             if (r.pw > r.sw) assertEquals(0, texel(r.blob, r.sw, 0));
             if (r.ph > r.sh) assertEquals(0, texel(r.blob, 0, r.sh));
             assertEquals(0, r.blob.length % 16, "blob alinhado");
         }
+    }
+
+    @Test
+    void texturesArePremultipliedLikeAndroid() {
+        // Skia SkMulDiv255Round
+        assertEquals(0, TextureEncoder.mulDiv255Round(200, 0));
+        assertEquals(255, TextureEncoder.mulDiv255Round(255, 255));
+        assertEquals(100, TextureEncoder.mulDiv255Round(200, 128));   // 200*128/255 = 100,39
+        assertEquals(64, TextureEncoder.mulDiv255Round(128, 128));    // 64,25
+        for (int c = 0; c < 256; c++)
+            for (int a = 0; a < 256; a++)
+                assertEquals(Math.round(c * a / 255.0), TextureEncoder.mulDiv255Round(c, a), c + "*" + a);
+        // transparente colorido -> RGB 0; semi-transparente -> RGB * a
+        byte[] rgba = {(byte) 255, (byte) 200, 50, 0, (byte) 200, 100, 10, (byte) 128, 1, 2, 3, (byte) 255, 0, 0, 0, 0};
+        TextureEncoder.Result r = TextureEncoder.encode(4, 1, rgba);
+        assertEquals(0, texel(r.blob, 0, 0));
+        assertEquals(0x80 << 24 | 5 << 16 | 50 << 8 | 100, texel(r.blob, 1, 0));
+        assertEquals(0xFF << 24 | 3 << 16 | 2 << 8 | 1, texel(r.blob, 2, 0));
+        // pixels transparentes coloridos diferentes viram a mesma cor (0) -> menos cores na paleta
+        assertEquals(3, r.colors);
     }
 
     @Test

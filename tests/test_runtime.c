@@ -7,6 +7,9 @@
 #include "game/gamedata.h"
 #include "game/texture.h"
 #include "game/jrt.h"
+#include "game/jstring.h"
+#include "sjis_vectors.h"
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -70,6 +73,25 @@ int main(void) {
     uint8_t bad[40] = { 'P', 'T', 'X', '1', 10, 0, 10, 0, 10, 0, 10, 0, 16, 0, 16, 0, 0, 1 };
     bad[20] = 0xFF; bad[21] = 0xFF;   /* tamanho dos dados maior que o bloco */
     CHECK(Texture_loadEncoded(bad, sizeof bad, true) == 0);
+
+    /* new String(bytes, charset): resultado identico ao do Java (vetores gerados pelo Java) */
+    int sj_fail = 0;
+    for (int i = 0; i < SJIS_VECTOR_COUNT; i++) {
+        const SjisVector *v = &g_sjis_vectors[i];
+        char *u = JStr_fromBytes((const int8_t *)v->in, 0, v->len, v->charset);
+        if (!u || strcmp(u, v->utf8) != 0) {
+            if (sj_fail++ < 5) printf("FALHOU vetor %d (%s, %d bytes): '%s' != '%s'\n", i, v->charset, v->len, u ? u : "(null)", v->utf8);
+        }
+        free(u);
+    }
+    CHECK(sj_fail == 0);
+    {   /* offset/len e charset desconhecido */
+        int8_t abc[] = { 'x', 'A', 'B', 'C', 'y' };
+        char *u = JStr_fromBytes(abc, 1, 3, "Shift_JIS");
+        CHECK(u && strcmp(u, "ABC") == 0);
+        free(u);
+        CHECK(JStr_fromBytes(abc, 0, 5, "EUC-JP") == NULL);
+    }
 
     printf(fails ? "%d falha(s)\n" : "OK: todos os testes passaram\n", fails);
     return fails ? 1 : 0;

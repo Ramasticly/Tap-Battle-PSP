@@ -40,6 +40,14 @@ def gradient(w, h):                                           # muitas cores -> 
     im.putdata([(x * 255 // w, y * 255 // h, (x ^ y) & 255, 255 - x * 200 // w) for y in range(h) for x in range(w)])
     b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
 
+def halo(w, h):
+    """Transparente com RGB branco + borda semi-transparente: com alfa "reto" vira halo claro."""
+    im = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([8, 8, w - 9, h - 9], fill=(255, 40, 40, 255))
+    d.ellipse([4, 4, w - 5, h - 5], outline=(255, 255, 255, 96), width=4)
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+
 def gray16(w, h):
     im = Image.new("I;16", (w, h))
     im.putdata([(x * 65535 // w) for y in range(h) for x in range(w)])
@@ -52,6 +60,7 @@ entries += [(b"png\0", variant("P", (40, 40))),
             (b"png\0", variant("RGBA", (64, 40), interlace=1) if False else variant("RGBA", (64, 40))),
             (b"png\0", gradient(90, 70)),
             (b"png\0", gray16(48, 30)),
+            (b"png\0", halo(64, 48)),
             (b"wav\0", b"RIFF" + struct.pack("<I", 36) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, 22050, 44100, 2, 16) + b"data" + struct.pack("<I", 0)),
             (b"vid\0", b"\0" * 8)]
 inner = pac([(b"png\0", png(48, 48, (200, 0, 200), "spr")), (b"bin\0", b"\x01\x02")])

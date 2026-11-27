@@ -32,6 +32,8 @@ void plat_sleep_ms(int ms) {
     struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000L };
     nanosleep(&ts, NULL);
 }
+void plat_debug_screenshot(void) {}
+const char *plat_base_dir(void) { return "."; }
 const char *plat_assets_dir(void) { return g_assets; }
 const char *plat_data_dir(void) { return g_data; }
 #endif

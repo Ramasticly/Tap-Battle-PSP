@@ -47,7 +47,12 @@ static void viewer_name(char *out, size_t n) {
 static void viewer_draw(GameData *gd, int page) {
     const int cw = 96, ch = 80, cols = 5, rows = 4;
     int first = page * cols * rows;
-    G2D_drawMode(G2D_DRAW_MODE_NORMAL);
+    int mode = G2D_DRAW_MODE_NORMAL;
+#ifndef __PSP__
+    const char *dm = getenv("TB_DRAWMODE");   /* testes: 0 normal, 1 aditivo, 3 premultiplicado */
+    if (dm) mode = atoi(dm);
+#endif
+    G2D_drawMode(mode);
     G2D_clearMatrix();
     /* mesmo deslocamento que o jogo usa: origem logica no canto superior esquerdo */
     G2D_translate(g_gw.iScreenDrawOffsetX, -g_gw.iScreenDrawOffsetY, 0);
@@ -97,6 +102,18 @@ int main(int argc, char **argv) {
     int page = pe ? atoi(pe) : 0;
 #else
     int page = 0;
+    /* Depuracao no PPSSPP: emushot.txt na pasta do jogo com o numero do quadro a capturar. */
+    int shot_frame = -1;
+    {
+        int32_t len;
+        uint8_t *b = plat_read_file(plat_path(plat_base_dir(), "emushot.txt"), &len);
+        if (b) {
+            char tmp[16] = {0};
+            memcpy(tmp, b, len < 15 ? (size_t)len : 15);
+            shot_frame = atoi(tmp);
+            free(b);
+        }
+    }
 #endif
     InputState in;
     memset(&in, 0, sizeof in);
@@ -109,6 +126,9 @@ int main(int argc, char **argv) {
         G2D_clear();
         viewer_draw(&gd, page);
         gfx_end_frame();
+#ifdef __PSP__
+        if (frame == shot_frame) plat_debug_screenshot();
+#endif
         frame++;
 #ifndef __PSP__
         if (frame >= max_frames) {

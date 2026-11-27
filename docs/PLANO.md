@@ -17,6 +17,8 @@ O código-fonte de referência está em `original/java/`: 32 arquivos (~38 mil l
 | Linguagem | C (gnu99), compilado com `-fwrapv -fno-strict-aliasing`, para manter a aritmética do Java. |
 | Resolução | Altura lógica 320 reduzida para 272 (escala 0,85); largura lógica 564; área de jogo 480×320 centralizada. Feito pela matriz de projeção, igual ao Android. |
 | Controles (provisório) | Botões e analógico do PSP alimentam o gamepad virtual do `Controller` (`AddPad`); cursor no analógico só nos menus. |
+| Hardware alvo | PSP-2000/3000/Go e PPSSPP (52 MB, `PSP_LARGE_MEMORY = 1`). O PSP-1000 (24 MB) não é suportado: o port do colega já passava de 37 MB só até a tela de título. |
+| Texto | Fonte japonesa do firmware (`flash0:/font/jpn0.pgf`) com a intraFont, que já vem no SDK do pspdev. |
 | Escopo v1 | Apenas os modos originais offline. Bluetooth, lobby online, compras e SMAP viram stubs. |
 | Assets | Um **conversor** offline (`tools/converter`, Java) transforma `.pac` e pastas de pack extraídas em `.pac` PSP, com o mesmo contêiner e as imagens trocadas por texturas `ptx`. Ele reaproveita a biblioteca do Compiler sem alterações. O runtime ainda aceita PNG (stb_image), para testes. |
 | Arrays Java | Ponteiros C com o comprimento num cabeçalho (`jrt.h`, `JLEN`). Sem GC: quem aloca libera. |
@@ -71,6 +73,38 @@ O `TCBManajer` também lê `.pac` crus (`GetResData2`, `readDataRaw` + `Utility.
   esses arquivos.
 - **Efeitos** (`se_NN.ogg`, `SoundPool`): o conversor decodifica para WAV PCM16.
 - **Trilhas** (`bgm_NN.ogg`, `MediaPlayer`): continuam em OGG, tocadas em streaming com stb_vorbis.
+
+## Texturas: alfa premultiplicado
+
+No Android, `BitmapFactory` gera Bitmap **premultiplicado** e `GLUtils.texImage2D` envia assim para o GL.
+O jogo depende disso: o `drawMode 3` usa `GL_ONE, GL_ONE_MINUS_SRC_ALPHA`; com alfa "reto", pixels
+transparentes que têm RGB diferente de zero ficam claros. O conversor (`TextureEncoder.premultiply`) e o
+caminho PNG do runtime (`texture.c:premultiply_rgba`) premultiplicam com a fórmula do Skia
+(`SkMulDiv255Round`). O `StringTexture` também vai precisar gerar a textura premultiplicada.
+
+## Textos (Shift_JIS)
+
+Os textos vêm de `new String(bytes, "Shift_JIS")`. O `gub()` dá `utf-8` só para o idioma 2.
+`JStr_fromBytes` (`src/game/jstring.c`) converte para UTF-8 com uma tabela gerada a partir do charset do
+próprio Java (`tools/sjis/GenSjisTable.java`, que também gera `tests/sjis_vectors.h`). O resultado é o
+mesmo do jogo original, inclusive para bytes inválidos. O `Shift_JIS` do Java é só JIS X 0208 (39 bytes
+líderes, sem as extensões NEC/IBM do `windows-31j`).
+
+Para regenerar: `java tools/sjis/GenSjisTable.java src/game/sjis_table.c tests/sjis_vectors.h`.
+
+## Notas para as próximas etapas (lições do port do colega)
+
+- **Tradutor do TCBManajer:** literais `char` não-ASCII (ex. `'\ua000'`) precisam virar número; o
+  unário dentro de parênteses (`(short)(-y)`, `(i++)`) precisa ser preservado.
+- **Fluxo offline:** o caso 60 vai para o 61 ("baixar dados iniciais") quando `ConfigData[12533] == 0`.
+  O `save.bin` enviado já tem 1 nesse byte (vai direto para o 82). Mesmo assim, no port, o 61 deve ser
+  tratado como concluído (marcar 1, salvar e seguir), como o caso 99 faz depois do download.
+- **StringTexture:** textura de 512×512 premultiplicada. No PSP, desenhar com intraFont dentro de uma
+  textura em VRAM (render-to-texture do GU). No PC, fonte bitmap só para testes.
+- **Áudio:** o SDK do pspdev tem `libvorbisidec` (Tremor, aritmética inteira), mais rápida que o
+  stb_vorbis no PSP, para as trilhas `bgm_NN.ogg`.
+- **Depuração no PPSSPP:** `emushot.txt` na pasta do jogo com um número de quadro → o PPSSPP grava
+  uma captura nesse quadro (`plat_debug_screenshot`, devctl `kemulator:` 0x20).
 
 ## Save
 

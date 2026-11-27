@@ -48,6 +48,11 @@ int64_t plat_millis(void) {
     return (int64_t)((t - g_tick0) * 1000ULL / g_tick_res);
 }
 void plat_sleep_ms(int ms) { if (ms > 0) sceKernelDelayThread((SceUInt)ms * 1000); }
+void plat_debug_screenshot(void) {
+    /* Comando de depuracao do PPSSPP; numa PSP real o dispositivo nao existe e a chamada falha. */
+    sceIoDevctl("kemulator:", 0x20, NULL, 0, NULL, 0);
+}
+const char *plat_base_dir(void) { return g_base; }
 const char *plat_assets_dir(void) { return g_assets; }
 const char *plat_data_dir(void) { return g_data; }
 #endif

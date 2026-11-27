@@ -20,6 +20,7 @@ void plat_sleep_ms(int ms);
 /* Diretorios:
  *   assets -> dados somente leitura (equivale a context.getAssets())
  *   data   -> dados graváveis (equivale a context.getFilesDir()) */
+const char *plat_base_dir(void);     /* pasta do EBOOT (PSP) ou diretorio atual (PC) */
 const char *plat_assets_dir(void);
 const char *plat_data_dir(void);
 
@@ -36,6 +37,10 @@ bool plat_delete_file(const char *path);
 
 /* Monta "<dir>/<name>" num buffer estatico rotativo. */
 const char *plat_path(const char *dir, const char *name);
+
+/* Depuracao: pede ao PPSSPP uma captura de tela (devctl "kemulator:" 0x20). Numa PSP real e no PC
+ * nao faz nada (no PC use TB_SHOT). */
+void plat_debug_screenshot(void);
 
 void plat_log(const char *tag, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 #define LOGI(tag, ...) plat_log(tag, __VA_ARGS__)
