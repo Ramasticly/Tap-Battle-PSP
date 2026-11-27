@@ -9,7 +9,7 @@ SANITIZE ?= -fsanitize=address,undefined
 SRC = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c \
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c \
 	src/platform/plat_host.c src/platform/gfx_soft.c src/platform/input_host.c
 OBJ = $(patsubst src/%.c,$(OUT)/%.o,$(SRC))
 
@@ -25,7 +25,13 @@ $(OUT)/tests/%.o: tests/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -Itests $(SANITIZE) -c $< -o $@
 
-all: $(OUT)/tapbattle_host $(OUT)/test_runtime
+$(OUT)/test_input: $(filter-out $(OUT)/main.o,$(OBJ)) $(OUT)/tests/test_input.o
+	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ -lm
+
+$(OUT)/test_text: $(filter-out $(OUT)/main.o,$(OBJ)) $(OUT)/tests/test_text.o
+	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ -lm
+
+all: $(OUT)/tapbattle_host $(OUT)/test_runtime $(OUT)/test_input $(OUT)/test_text
 
 $(OUT)/%.o: src/%.c
 	@mkdir -p $(dir $@)

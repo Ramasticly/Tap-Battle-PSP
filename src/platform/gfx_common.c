@@ -68,6 +68,18 @@ static int pow2(int v) { int p = 8; while (p < v) p <<= 1; return p; }
 /* Converte RGBA (bytes R,G,B,A) para ABGR uint32 e reduz por media de caixa se passar de 512. */
 static void fill_pixels(GfxTex *t, const uint8_t *rgba) {
     uint32_t *px = (uint32_t *)t->pixels;
+    if (t->sw == t->w && t->sh == t->h) {          /* sem reducao: copia direta (StringTexture) */
+        for (int y = 0; y < t->h; y++) {
+            const uint8_t *s = rgba + (size_t)y * t->w * 4;
+            uint32_t *d = px + (size_t)y * t->pw;
+            for (int x = 0; x < t->w; x++, s += 4)
+                d[x] = (uint32_t)s[3] << 24 | (uint32_t)s[2] << 16 | (uint32_t)s[1] << 8 | s[0];
+            if (t->pw > t->w) memset(d + t->w, 0, (size_t)(t->pw - t->w) * 4);
+        }
+        if (t->ph > t->h) memset(px + (size_t)t->h * t->pw, 0, (size_t)(t->ph - t->h) * t->pw * 4);
+        gfx_backend_tex_changed(t);
+        return;
+    }
     memset(px, 0, (size_t)t->pw * t->ph * 4);
     for (int y = 0; y < t->sh; y++) {
         int y0 = y * t->h / t->sh, y1 = (y + 1) * t->h / t->sh;

@@ -12,6 +12,8 @@
 #include "game/graphics2d.h"
 #include "game/gamedata.h"
 #include "game/glrender.h"
+#include "game/stringtexture.h"
+#include "game/psp_input.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -84,7 +86,22 @@ int main(int argc, char **argv) {
     GlobalWork_New(&g_gw);
     G2D_Init();
     GLRender_InitScreen(&g_gw, GFX_SCREEN_W, GFX_SCREEN_H);
-    LOGI("main", "tela logica %dx%d escala %.3f", g_gw.iScreenScalWidth, g_gw.iScreenScalHeight, g_gw.fScreenScale);
+    LOGI("main", "tela logica %dx%d escala %.3f", (int)g_gw.iScreenScalWidth, (int)g_gw.iScreenScalHeight, g_gw.fScreenScale);
+
+    /* Fonte do firmware para o StringTexture (no PC: TB_FONT=<jpn0.pgf>) */
+#ifdef __PSP__
+    const char *font_path = "flash0:/font/jpn0.pgf";
+#else
+    const char *font_path = getenv("TB_FONT");
+#endif
+    PgfFont *font = font_path ? pgf_load(font_path) : NULL;
+    LOGI("main", "fonte %s: %s", font_path ? font_path : "(nenhuma)", font ? "ok" : "falhou");
+    StringTexture_SetFont(font);
+    StringTexture st;
+    StringTexture_New(&st);
+    StringTexture_flash(&st);
+    PspInput pin;
+    PspInput_Init(&pin);
 
     char name[64];
     viewer_name(name, sizeof name);
@@ -122,9 +139,30 @@ int main(int argc, char **argv) {
         input_poll(&in);
         if (in.pressed & IN_CROSS) page++;
         if ((in.pressed & IN_CIRCLE) && page > 0) page--;
+        PspInput_Update(&pin, &in, &g_gw, NULL);
         gfx_begin_frame();
         G2D_clear();
         viewer_draw(&gd, page);
+        /* legenda com o StringTexture (texto japones pela fonte do firmware) */
+        {
+            char cap[128];
+            snprintf(cap, sizeof cap, "%s.pac  ページ %d  画像 %d", name, page + 1, (int)gd.imageCount);
+            StringTexture_clear(&st);
+            RectF r;
+            if (StringTexture_drawString(&st, cap, 14, 255, 255, 255, 255, &r)) {
+                StringTexture_flash(&st);
+                int w = (int)(r.right - r.left), h = (int)(r.bottom - r.top);
+                G2D_drawMode(G2D_DRAW_MODE_NORMAL_ADD);
+                G2D_setColor(0, 0, 0, 180);
+                G2D_drawFillRect(0, 300, 480, 20);
+                G2D_setColorGl(255, 255, 255, 255);
+                G2D_drawTextureRect(StringTexture_GetImage(&st), 6, 300, w, h, r.left / 512.f, r.top / 512.f,
+                                    w / 512.f, h / 512.f);
+                G2D_flash();
+                G2D_setColorGl(255, 255, 255, 255);
+            }
+        }
+        PspInput_DrawCursor(&pin, &g_gw);
         gfx_end_frame();
 #ifdef __PSP__
         if (frame == shot_frame) plat_debug_screenshot();
@@ -138,6 +176,8 @@ int main(int argc, char **argv) {
 #endif
     }
     GameData_Dispose(&gd, &g_gw);
+    StringTexture_Dispose(&st);
+    pgf_free(font);
     gfx_shutdown();
     plat_shutdown();
     return 0;

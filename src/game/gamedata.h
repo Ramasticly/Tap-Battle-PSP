@@ -42,6 +42,8 @@ typedef struct GameData {
 } GameData;
 
 void GameData_New(GameData *g);
+/* PrivGameData.newGameDataInstance(): com GlobalH.isPriv = false devolve um GameData comum. */
+GameData *PrivGameData_newGameDataInstance(void);
 bool GameData_InitFile(GameData *g, GlobalWork *gw, const char *name, int cnvType, int loadFilter);
 bool GameData_InitBytes(GameData *g, GlobalWork *gw, const uint8_t *src, int32_t len, int cnvType, int loadFilter);
 void GameData_Dispose(GameData *g, GlobalWork *gw);

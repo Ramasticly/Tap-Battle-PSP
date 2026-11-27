@@ -68,6 +68,12 @@ int32_t SpriteData_getImageHeight(SpriteData *s, int no) {
 
 void GameData_New(GameData *g) { memset(g, 0, sizeof *g); }
 
+GameData *PrivGameData_newGameDataInstance(void) {
+    GameData *g = (GameData *)malloc(sizeof(GameData));
+    if (g) GameData_New(g);
+    return g;
+}
+
 bool GameData_InitFile(GameData *g, GlobalWork *gw, const char *name, int cnvType, int loadFilter) {
     snprintf(g->NAME, sizeof g->NAME, "%s", name ? name : "");
     GameData_Dispose(g, gw);

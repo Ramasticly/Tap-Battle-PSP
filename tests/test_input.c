@@ -1,0 +1,112 @@
+/* test_input.c - Controller.java portado + toques sinteticos do PSP (psp_input.c).
+ * Reproduz o laco do jogo: PspInput_Update -> Controller_SetKey -> KeyData_ClearBegin. */
+#include "platform/plat.h"
+#include "game/controller.h"
+#include "game/psp_input.h"
+#include "game/structs.h"
+#include <stdio.h>
+#include <string.h>
+
+static int fails;
+#define CHECK(c) do { if (!(c)) { printf("FALHOU %s:%d: %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
+
+static GlobalWork gw;
+static Controller ctl;
+static PspInput pin;
+static InputState in;
+
+static void frame(uint32_t buttons) {
+    uint32_t old = in.buttons;
+    in.buttons = buttons;
+    in.pressed = buttons & ~old;
+    in.released = old & ~buttons;
+    PspInput_Update(&pin, &in, &gw, &ctl);
+    Controller_SetKey(&ctl, &gw.keyData);
+    KeyData_ClearBegin(&gw.keyData);     /* TCBManajer.processInput */
+}
+
+static void reset(void) {
+    GlobalWork_New(&gw);
+    Controller_New(&ctl);
+    PspInput_Init(&pin);
+    memset(&in, 0, sizeof in);
+}
+
+int main(void) {
+    plat_init();
+
+    /* --- botoes tipo 4 (como no TCBManajer linha 25902+) --- */
+    reset();
+    int stick = Controller_AddPad(&ctl, 90, 237, 230, 0, 1, 0);
+    int b1 = Controller_AddPad(&ctl, 430, 268, 48, 0, 4, 16640);
+    int b2 = Controller_AddPad(&ctl, 340, 268, 48, 0, 4, 1048576);
+    frame(IN_CIRCLE);
+    CHECK(Controller_GetKey(&ctl, b1, 0) == 16640);      /* acabou de apertar */
+    CHECK(Controller_GetKey(&ctl, b1, 2) == 16640);      /* segurando */
+    CHECK(Controller_GetKey(&ctl, b2, 2) == 0);
+    frame(IN_CIRCLE);
+    CHECK(Controller_GetKey(&ctl, b1, 0) == 0);
+    CHECK(Controller_GetKey(&ctl, b1, 2) == 16640);
+    CHECK(Controller_GetKeepFrame(&ctl, b1) == 2);
+    frame(0);
+    CHECK(Controller_GetKey(&ctl, b1, 1) == 16640);      /* soltou */
+    CHECK(Controller_GetKey(&ctl, b1, 2) == 0);
+    frame(IN_SQUARE);
+    CHECK(Controller_GetKey(&ctl, b2, 0) == 1048576);    /* segundo botao virtual = Quadrado */
+    frame(0);
+
+    /* --- stick tipo 1: bits 1=cima 2=baixo 4=esquerda 8=direita --- */
+    frame(IN_LEFT);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == 4);
+    CHECK(Controller_GetKey(&ctl, stick, 0) == 4);
+    frame(IN_RIGHT);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == 8);
+    frame(IN_UP);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == 1);
+    frame(IN_DOWN);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == 2);
+    frame(IN_UP | IN_RIGHT);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == (1 | 8));
+    frame(0);
+    CHECK(Controller_GetKey(&ctl, stick, 2) == 0);
+
+    /* --- gesto tipo 3 (area de batalha, TCBManajer linha 12485) --- */
+    reset();
+    int sw = Controller_AddPad(&ctl, 100, 0, 280, 320, 3, 0);
+    int got = 0, speed = 0;
+    frame(IN_RIGHT);
+    for (int f = 0; f < 10; f++) {
+        frame(f == 0 ? IN_RIGHT : 0);
+        if (Controller_GetKey(&ctl, sw, 2)) { got = Controller_GetKey(&ctl, sw, 2); speed = Controller_GetSpeed(&ctl, sw); }
+    }
+    CHECK(got == 4);                 /* deslizar para a direita */
+    CHECK(speed > 50);
+    got = 0;
+    frame(IN_UP);
+    for (int f = 0; f < 10; f++) {
+        frame(0);
+        if (Controller_GetKey(&ctl, sw, 2)) got = Controller_GetKey(&ctl, sw, 2);
+    }
+    CHECK(got == 2);                 /* para cima: Y diminui -> direcao 1 -> bit 2 */
+
+    /* --- toque no cursor: TapType 0 depois de 200 ms, na posicao do cursor --- */
+    reset();
+    in.lx = 127;                     /* empurra o cursor para a direita */
+    for (int f = 0; f < 10; f++) frame(0);
+    in.lx = 0;
+    int cx = pin.cx;
+    CHECK(cx > 240);
+    frame(IN_CROSS);
+    frame(0);
+    plat_sleep_ms(220);
+    frame(0);
+    CHECK(Controller_GetTapType(&ctl) == 0);
+    CHECK(Controller_GetTapX(&ctl) == cx && Controller_GetTapY(&ctl) == 160);
+
+    /* --- START = tecla voltar --- */
+    frame(IN_START);
+    CHECK(gw.bBackKey);
+
+    printf(fails ? "%d falha(s)\n" : "OK: todos os testes de entrada passaram\n", fails);
+    return fails ? 1 : 0;
+}
