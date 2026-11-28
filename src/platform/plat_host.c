@@ -68,13 +68,11 @@ void plat_mutex_lock(PlatMutex *m) { if (m) pthread_mutex_lock(&m->m); }
 void plat_mutex_unlock(PlatMutex *m) { if (m) pthread_mutex_unlock(&m->m); }
 void plat_mutex_destroy(PlatMutex *m) { if (m) { pthread_mutex_destroy(&m->m); free(m); } }
 
-/* No PC nao ha limite real: devolve o negativo do que o malloc tem em uso (para acompanhar o
- * crescimento no log: quanto mais negativo, mais memoria o jogo segura). */
 size_t __sanitizer_get_current_allocated_bytes(void) __attribute__((weak));   /* ASan */
-int64_t plat_free_mem(void) {
-    if (__sanitizer_get_current_allocated_bytes) return -(int64_t)__sanitizer_get_current_allocated_bytes();
+int64_t plat_heap_used(void) {
+    if (__sanitizer_get_current_allocated_bytes) return (int64_t)__sanitizer_get_current_allocated_bytes();
     struct mallinfo2 mi = mallinfo2();
-    return -(int64_t)mi.uordblks;
+    return (int64_t)mi.uordblks;
 }
 
 void plat_date(int *year, int *month, int *day) {

@@ -53,9 +53,7 @@ EXT_STATIC_FIELDS = {
 }
 
 FIXED_ARRAYS = {
-    ('TCB', '_work'): 24,
-    ('ObjReq', 'LinkData'): 13, ('ObjReq', 'OptData'): 4, ('ObjReq', 'Work'): 7, ('ObjReq', 'hit'): 50,
-    ('ObjReq', 'iSpriteStatus'): 24, ('ObjReq', 'lnk'): 13,
+    # (TCB/ObjReq: arrays Java de verdade em structs.c, porque o jogo copia referencias deles)
     ('GlobalWork', 'build_version'): 6,
     ('KeyData', 'X'): 10, ('KeyData', 'Y'): 10, ('KeyData', 'ID'): 10, ('KeyData', 'BeginTouch'): 10,
 }

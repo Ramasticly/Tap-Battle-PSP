@@ -1465,7 +1465,7 @@ void TCBManajer_AddTicket(TCBManajer *self, GlobalWork * var1, int32_t var2) {
 void TCBManajer_AttackEnd(TCBManajer *self, GlobalWork * var1) {
     (void)self;
     /* J945 */
-    int32_t var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J946 */
     TCBManajer_CmdClear(self, var1, var2);
     /* J947 */
@@ -2797,29 +2797,29 @@ void TCBManajer_CREATE_STRING(TCBManajer *self, GlobalWork * var1, int32_t var2,
             /* J1765 */
             TCB * var22 = TCBManajer__TaskMake(self, var1, 805, var3);
             /* J1766 */
-            JAXN(JNX(var22)->_work, 0, 24) = var4;
+            JAX(JNX(var22)->_work, 0) = var4;
             /* J1767 */
-            JAXN(JNX(var22)->_work, 1, 24) = (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 8) + (JAX(JNX(self->pGameData)->piGameDataXSize, 8) * 0)) + var18)) + var5);
+            JAX(JNX(var22)->_work, 1) = (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 8) + (JAX(JNX(self->pGameData)->piGameDataXSize, 8) * 0)) + var18)) + var5);
             /* J1768 */
-            JAXN(JNX(var22)->_work, 2, 24) = var6;
+            JAX(JNX(var22)->_work, 2) = var6;
             /* J1769 */
-            JAXN(JNX(var22)->_work, 3, 24) = var7;
+            JAX(JNX(var22)->_work, 3) = var7;
             /* J1770 */
-            JAXN(JNX(var22)->_work, 4, 24) = var17;
+            JAX(JNX(var22)->_work, 4) = var17;
             /* J1771 */
-            JAXN(JNX(var22)->_work, 5, 24) = var9;
+            JAX(JNX(var22)->_work, 5) = var9;
             /* J1772 */
-            JAXN(JNX(var22)->_work, 6, 24) = var10;
+            JAX(JNX(var22)->_work, 6) = var10;
             /* J1773 */
-            JAXN(JNX(var22)->_work, 7, 24) = var11;
+            JAX(JNX(var22)->_work, 7) = var11;
             /* J1774 */
-            JAXN(JNX(var22)->_work, 8, 24) = var12;
+            JAX(JNX(var22)->_work, 8) = var12;
             /* J1775 */
-            JAXN(JNX(var22)->_work, 9, 24) = var13;
+            JAX(JNX(var22)->_work, 9) = var13;
             /* J1776 */
-            JAXN(JNX(var22)->_work, 10, 24) = var14;
+            JAX(JNX(var22)->_work, 10) = var14;
             /* J1777 */
-            JAXN(JNX(var22)->_work, 11, 24) = var15;
+            JAX(JNX(var22)->_work, 11) = var15;
         }
         /* J1780 */
         var17 += JSHL32(var16, 16);
@@ -3267,13 +3267,13 @@ int32_t TCBManajer_CheckObjHit(TCBManajer *self, GlobalWork * global, ObjReq * a
     /* J2096 */
     for (int32_t i = 0; i < JNX(attacker)->iHitNum; ++i) {
         /* J2097 */
-        int32_t attackerFlag = JAXN(JNX(attacker)->hit, ((i * 5) + 0), 50);
+        int32_t attackerFlag = JAX(JNX(attacker)->hit, ((i * 5) + 0));
         /* J2100 */
         if (attackerFlag == 2) {
             /* J2103 */
             for (int32_t j = 0; j < JNX(target)->iHitNum; ++j) {
                 /* J2104 */
-                int32_t targetFlag = JAXN(JNX(target)->hit, ((j * 5) + 0), 50);
+                int32_t targetFlag = JAX(JNX(target)->hit, ((j * 5) + 0));
                 /* J2109 */
                 if (!clashMode) {
                     /* J2110 */
@@ -3295,26 +3295,26 @@ int32_t TCBManajer_CheckObjHit(TCBManajer *self, GlobalWork * global, ObjReq * a
                 /* J2119 */
                 if (((attFlip & 16)) != 0) {
                     /* J2120 */
-                    attRight = ((JSHR32(JNX(attacker)->x, 16)) - JAXN(JNX(attacker)->hit, ((i * 5) + 1), 50));
+                    attRight = ((JSHR32(JNX(attacker)->x, 16)) - JAX(JNX(attacker)->hit, ((i * 5) + 1)));
                     /* J2121 */
-                    attLeft = (attRight - JAXN(JNX(attacker)->hit, ((i * 5) + 3), 50));
+                    attLeft = (attRight - JAX(JNX(attacker)->hit, ((i * 5) + 3)));
                 } else {
                     /* J2123 */
-                    attLeft = ((JSHR32(JNX(attacker)->x, 16)) + JAXN(JNX(attacker)->hit, ((i * 5) + 1), 50));
+                    attLeft = ((JSHR32(JNX(attacker)->x, 16)) + JAX(JNX(attacker)->hit, ((i * 5) + 1)));
                     /* J2124 */
-                    attRight = (attLeft + JAXN(JNX(attacker)->hit, ((i * 5) + 3), 50));
+                    attRight = (attLeft + JAX(JNX(attacker)->hit, ((i * 5) + 3)));
                 }
                 /* J2127 */
                 if (((attFlip & 32)) != 0) {
                     /* J2128 */
-                    attBottom = ((JSHR32(JNX(attacker)->y, 16)) - JAXN(JNX(attacker)->hit, ((i * 5) + 2), 50));
+                    attBottom = ((JSHR32(JNX(attacker)->y, 16)) - JAX(JNX(attacker)->hit, ((i * 5) + 2)));
                     /* J2129 */
-                    attTop = (attBottom - JAXN(JNX(attacker)->hit, ((i * 5) + 4), 50));
+                    attTop = (attBottom - JAX(JNX(attacker)->hit, ((i * 5) + 4)));
                 } else {
                     /* J2131 */
-                    attTop = ((JSHR32(JNX(attacker)->y, 16)) + JAXN(JNX(attacker)->hit, ((i * 5) + 2), 50));
+                    attTop = ((JSHR32(JNX(attacker)->y, 16)) + JAX(JNX(attacker)->hit, ((i * 5) + 2)));
                     /* J2132 */
-                    attBottom = (attTop + JAXN(JNX(attacker)->hit, ((i * 5) + 4), 50));
+                    attBottom = (attTop + JAX(JNX(attacker)->hit, ((i * 5) + 4)));
                 }
                 /* J2136 */
                 int32_t tarFlip = ((JNX(target)->wActFlag & 48) ^ (JNX(target)->wObjFlag & 48));
@@ -3326,26 +3326,26 @@ int32_t TCBManajer_CheckObjHit(TCBManajer *self, GlobalWork * global, ObjReq * a
                 /* J2139 */
                 if (((tarFlip & 16)) != 0) {
                     /* J2140 */
-                    tarRight = ((JSHR32(JNX(target)->x, 16)) - JAXN(JNX(target)->hit, ((j * 5) + 1), 50));
+                    tarRight = ((JSHR32(JNX(target)->x, 16)) - JAX(JNX(target)->hit, ((j * 5) + 1)));
                     /* J2141 */
-                    tarLeft = (tarRight - JAXN(JNX(target)->hit, ((j * 5) + 3), 50));
+                    tarLeft = (tarRight - JAX(JNX(target)->hit, ((j * 5) + 3)));
                 } else {
                     /* J2143 */
-                    tarLeft = ((JSHR32(JNX(target)->x, 16)) + JAXN(JNX(target)->hit, ((j * 5) + 1), 50));
+                    tarLeft = ((JSHR32(JNX(target)->x, 16)) + JAX(JNX(target)->hit, ((j * 5) + 1)));
                     /* J2144 */
-                    tarRight = (tarLeft + JAXN(JNX(target)->hit, ((j * 5) + 3), 50));
+                    tarRight = (tarLeft + JAX(JNX(target)->hit, ((j * 5) + 3)));
                 }
                 /* J2147 */
                 if (((tarFlip & 32)) != 0) {
                     /* J2148 */
-                    tarBottom = ((JSHR32(JNX(target)->y, 16)) - JAXN(JNX(target)->hit, ((j * 5) + 2), 50));
+                    tarBottom = ((JSHR32(JNX(target)->y, 16)) - JAX(JNX(target)->hit, ((j * 5) + 2)));
                     /* J2149 */
-                    tarTop = (tarBottom - JAXN(JNX(target)->hit, ((j * 5) + 4), 50));
+                    tarTop = (tarBottom - JAX(JNX(target)->hit, ((j * 5) + 4)));
                 } else {
                     /* J2151 */
-                    tarTop = ((JSHR32(JNX(target)->y, 16)) + JAXN(JNX(target)->hit, ((j * 5) + 2), 50));
+                    tarTop = ((JSHR32(JNX(target)->y, 16)) + JAX(JNX(target)->hit, ((j * 5) + 2)));
                     /* J2152 */
-                    tarBottom = (tarTop + JAXN(JNX(target)->hit, ((j * 5) + 4), 50));
+                    tarBottom = (tarTop + JAX(JNX(target)->hit, ((j * 5) + 4)));
                 }
                 /* J2156 */
                 if ((((attLeft < tarRight) && (tarLeft < attRight)) && (attTop < tarBottom)) && (tarTop < attBottom)) {
@@ -3368,7 +3368,7 @@ int32_t TCBManajer_CheckObjHit(TCBManajer *self, GlobalWork * global, ObjReq * a
 void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
     (void)self;
     /* J2175 */
-    int32_t var9 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var9 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J2176 */
     int32_t var10 = (1 - var9);
     /* J2177 */
@@ -3479,23 +3479,23 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                 /* J2242 */
                 if (var2 != 0) {
                     /* J2243 */
-                    JAXN(JNX(var14)->_work, 6, 24) = 2;
+                    JAX(JNX(var14)->_work, 6) = 2;
                 } else if (var5 < 8) {
                     /* J2245 */
                     if (var5 >= 6) {
                         /* J2246 */
-                        JAXN(JNX(var14)->_work, 6, 24) = 5;
+                        JAX(JNX(var14)->_work, 6) = 5;
                         /* J2247 */
                         var2 = ((var5 + 78) - 6);
                     } else {
                         /* J2249 */
-                        JAXN(JNX(var14)->_work, 6, 24) = 2;
+                        JAX(JNX(var14)->_work, 6) = 2;
                         /* J2250 */
                         var2 = ((var5 + 10) - 1);
                     }
                 } else {
                     /* J2253 */
-                    JAXN(JNX(var14)->_work, 6, 24) = 5;
+                    JAX(JNX(var14)->_work, 6) = 5;
                     /* J2254 */
                     var2 = ((var5 + 70) - 8);
                 }
@@ -3512,11 +3512,11 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                 /* J2264 */
                 JAX(var13, 0) = (var15 + var2);
                 /* J2265 */
-                JAXN(JNX(var14)->_work, 3, 24) = var4;
+                JAX(JNX(var14)->_work, 3) = var4;
                 /* J2266 */
-                JAXN(JNX(var14)->_work, 4, 24) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
+                JAX(JNX(var14)->_work, 4) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
                 /* J2267 */
-                JAXN(JNX(var14)->_work, 5, 24) = (JNX(TCBM_objExec)->wObjFlag & 16);
+                JAX(JNX(var14)->_work, 5) = (JNX(TCBM_objExec)->wObjFlag & 16);
             }
             /* J2270 */
             var17 = TCBM_objExec;
@@ -3528,7 +3528,7 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
         /* J2276 */
         for (var2 = 0; var3 < JNX(TCBM_objExec)->iHitNum; var2 += 5) {
             /* J2277 */
-            var5 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 0), 50);
+            var5 = JAX(JNX(TCBM_objExec)->hit, (var2 + 0));
             /* J2278 */
             int32_t var16;
             /* J2279 */
@@ -3538,21 +3538,21 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                 /* J2281 */
                 if (((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) {
                     /* J2282 */
-                    var4 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                    var4 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                 } else {
                     /* J2284 */
-                    var4 = (-JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50));
+                    var4 = (-JAX(JNX(TCBM_objExec)->hit, (var2 + 1)));
                 }
                 /* J2287 */
                 TCBM_iActionZoomX = (var16 + (JSHL32(var4, 16)));
                 /* J2288 */
-                TCBM_iActionZoomY = (JNX(TCBM_objExec)->y + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50), 16)));
+                TCBM_iActionZoomY = (JNX(TCBM_objExec)->y + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var2 + 2)), 16)));
                 /* J2289 */
-                TCBM_iActionZoomW = JAXN(JNX(TCBM_objExec)->hit, (var2 + 3), 50);
+                TCBM_iActionZoomW = JAX(JNX(TCBM_objExec)->hit, (var2 + 3));
                 /* J2290 */
-                TCBM_iActionZoomH = JAXN(JNX(TCBM_objExec)->hit, (var2 + 3), 50);
+                TCBM_iActionZoomH = JAX(JNX(TCBM_objExec)->hit, (var2 + 3));
                 /* J2291 */
-                TCBM_iActionZoomFrame = JAXN(JNX(TCBM_objExec)->hit, (var2 + 4), 50);
+                TCBM_iActionZoomFrame = JAX(JNX(TCBM_objExec)->hit, (var2 + 4));
             }
             /* J2294 */
             if (var5 == 31) {
@@ -3561,21 +3561,21 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                 /* J2296 */
                 if (((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) {
                     /* J2297 */
-                    var4 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                    var4 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                 } else {
                     /* J2299 */
-                    var4 = (-JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50));
+                    var4 = (-JAX(JNX(TCBM_objExec)->hit, (var2 + 1)));
                 }
                 /* J2302 */
                 TCBM_iActionZoomX = (var16 + (JSHL32(var4, 16)));
                 /* J2303 */
-                TCBM_iActionZoomY = (JNX(TCBM_objExec)->y + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50), 16)));
+                TCBM_iActionZoomY = (JNX(TCBM_objExec)->y + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var2 + 2)), 16)));
                 /* J2304 */
-                TCBM_iActionZoomW = JAXN(JNX(TCBM_objExec)->hit, (var2 + 3), 50);
+                TCBM_iActionZoomW = JAX(JNX(TCBM_objExec)->hit, (var2 + 3));
                 /* J2305 */
-                TCBM_iActionZoomH = JAXN(JNX(TCBM_objExec)->hit, (var2 + 3), 50);
+                TCBM_iActionZoomH = JAX(JNX(TCBM_objExec)->hit, (var2 + 3));
                 /* J2306 */
-                TCBM_iActionZoomFrame = JAXN(JNX(TCBM_objExec)->hit, (var2 + 4), 50);
+                TCBM_iActionZoomFrame = JAX(JNX(TCBM_objExec)->hit, (var2 + 4));
             }
             /* J2309 */
             if (var5 == 27) {
@@ -3632,54 +3632,54 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                     /* J2346 */
                     TCB * var19 = TCBManajer__TaskMake(self, var1, 996, 13729);
                     /* J2347 */
-                    JAXN(JNX(var19)->_work, 0, 24) = var9;
+                    JAX(JNX(var19)->_work, 0) = var9;
                     /* J2348 */
-                    JAXN(JNX(var19)->_work, 1, 24) = JAXN(JNX(TCBM_objExec)->hit, (var2 + 3), 50);
+                    JAX(JNX(var19)->_work, 1) = JAX(JNX(TCBM_objExec)->hit, (var2 + 3));
                     /* J2349 */
-                    JAXN(JNX(var19)->_work, 2, 24) = JNX(JNX(TCBM_tcbNow)->obj)->ano;
+                    JAX(JNX(var19)->_work, 2) = JNX(JNX(TCBM_tcbNow)->obj)->ano;
                     /* J2350 */
-                    JAXN(JNX(var19)->_work, 3, 24) = JNX(JNX(TCBM_tcbNow)->obj)->pat;
+                    JAX(JNX(var19)->_work, 3) = JNX(JNX(TCBM_tcbNow)->obj)->pat;
                     /* J2351 */
-                    JAXN(JNX(var19)->_work, 4, 24) = 0;
+                    JAX(JNX(var19)->_work, 4) = 0;
                     /* J2352 */
                     int32_t * var18 = JNX(var19)->_work;
                     /* J2353 */
                     if (((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) {
                         /* J2354 */
-                        var4 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                        var4 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                     } else {
                         /* J2356 */
-                        var4 = (-JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50));
+                        var4 = (-JAX(JNX(TCBM_objExec)->hit, (var2 + 1)));
                     }
                     /* J2359 */
                     JAX(var18, 5) = ((JSHL32(var4, 16)) + var6);
                     /* J2360 */
-                    JAXN(JNX(var19)->_work, 6, 24) = (((JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50), 16)) + var11) + var8);
+                    JAX(JNX(var19)->_work, 6) = (((JSHL32(JAX(JNX(TCBM_objExec)->hit, (var2 + 2)), 16)) + var11) + var8);
                     /* J2361 */
                     var18 = JNX(var19)->_work;
                     /* J2362 */
                     if (((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) {
                         /* J2363 */
-                        var4 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                        var4 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                     } else {
                         /* J2365 */
-                        var4 = (-JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50));
+                        var4 = (-JAX(JNX(TCBM_objExec)->hit, (var2 + 1)));
                     }
                     /* J2368 */
                     JAX(var18, 7) = JSHL32(var4, 16);
                     /* J2369 */
-                    JAXN(JNX(var19)->_work, 8, 24) = JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50), 16);
+                    JAX(JNX(var19)->_work, 8) = JSHL32(JAX(JNX(TCBM_objExec)->hit, (var2 + 2)), 16);
                     /* J2370 */
-                    JAXN(JNX(var19)->_work, 9, 24) = (JNX(TCBM_objExec)->wObjFlag & 16);
+                    JAX(JNX(var19)->_work, 9) = (JNX(TCBM_objExec)->wObjFlag & 16);
                     /* J2371 */
-                    JAXN(JNX(var19)->_work, 10, 24) = TCBM_iBackXPos;
+                    JAX(JNX(var19)->_work, 10) = TCBM_iBackXPos;
                     /* J2372 */
-                    JAXN(JNX(var19)->_work, 11, 24) = TCBM_iBackYPos;
+                    JAX(JNX(var19)->_work, 11) = TCBM_iBackYPos;
                     /* J2373 */
                     JNX(var19)->ptr = TCBM_tcbNow;
                 } else if (var5 == 34) {
                     /* J2375 */
-                    TCBManajer_LIFE_ADD(self, var1, var9, JAXN(JNX(TCBM_objExec)->OptData, 0, 4));
+                    TCBManajer_LIFE_ADD(self, var1, var9, JAX(JNX(TCBM_objExec)->OptData, 0));
                 } else if (var5 == 39) {
                     /* J2377 */
                     if (JAX(TCBM_Life, var10) > 0) {
@@ -3703,15 +3703,15 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                         /* J2388 */
                         if (((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) {
                             /* J2389 */
-                            var4 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                            var4 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                         } else {
                             /* J2391 */
-                            var4 = (-JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50));
+                            var4 = (-JAX(JNX(TCBM_objExec)->hit, (var2 + 1)));
                         }
                         /* J2394 */
                         JAX(var13, var10) = (var5 + (JSHL32(var4, 16)));
                         /* J2395 */
-                        JAX(TCBM_PlayerYPos, var10) = (JAX(TCBM_PlayerYPos, var9) + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50), 16)));
+                        JAX(TCBM_PlayerYPos, var10) = (JAX(TCBM_PlayerYPos, var9) + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var2 + 2)), 16)));
                     } else {
                         /* J2397 */
                         var17 = TCBM_objExec;
@@ -3730,7 +3730,7 @@ void TCBManajer_CheckOptFlag(TCBManajer *self, GlobalWork * var1) {
                     TCBM_iBackShake = 12;
                 }
                 /* J2409 */
-                JAXN(JNX(TCBM_objExec)->hit, (var2 + 0), 50) = (-1);
+                JAX(JNX(TCBM_objExec)->hit, (var2 + 0)) = (-1);
             }
             L2_label149_brk: ;
             /* J2412 */
@@ -4335,7 +4335,7 @@ void TCBManajer_CmdClear(TCBManajer *self, GlobalWork * var1, int32_t var2) {
 bool TCBManajer_CommonNormal(TCBManajer *self, GlobalWork * var1, bool var2, bool var3, bool var4, bool var5, bool var6) {
     (void)self;
     /* J2810 */
-    int32_t var10 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var10 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J2811 */
     int32_t var11 = (1 - var10);
     /* J2812 */
@@ -5169,13 +5169,13 @@ void TCBManajer_CreateCamera(TCBManajer *self, GlobalWork * var1) {
     /* J3333 */
     TCBManajer__TaskMake(self, var1, 28, 12544);
     /* J3334 */
-    JAXN(JNX(TCBManajer__TaskMake(self, var1, 30, 12545))->_work, 10, 24) = 9;
+    JAX(JNX(TCBManajer__TaskMake(self, var1, 30, 12545))->_work, 10) = 9;
     /* J3335 */
     TCB * var2 = TCBManajer__TaskMake(self, var1, 26, 12545);
     /* J3336 */
-    JAXN(JNX(var2)->_work, 10, 24) = 299;
+    JAX(JNX(var2)->_work, 10) = 299;
     /* J3337 */
-    JAXN(JNX(var2)->_work, 11, 24) = 0;
+    JAX(JNX(var2)->_work, 11) = 0;
 }
 
 bool TCBManajer_CreateFramebuffer(TCBManajer *self, GlobalWork * var1, int32_t var2, int32_t var3) {
@@ -5217,22 +5217,22 @@ void TCBManajer_CreateGamepad(TCBManajer *self, GlobalWork * var1, int32_t var2)
         /* J3362 */
         var4 = TCBManajer__TaskMake(self, var1, 37, 12660);
         /* J3363 */
-        JAXN(JNX(var4)->_work, 0, 24) = 12288;
+        JAX(JNX(var4)->_work, 0) = 12288;
         /* J3364 */
-        JAXN(JNX(var4)->_work, 1, 24) = var2;
+        JAX(JNX(var4)->_work, 1) = var2;
     } else {
         /* J3366 */
         TCB * var3 = TCBManajer__TaskMake(self, var1, 37, 12660);
         /* J3367 */
-        JAXN(JNX(var3)->_work, 0, 24) = 12288;
+        JAX(JNX(var3)->_work, 0) = 12288;
         /* J3368 */
-        JAXN(JNX(var3)->_work, 1, 24) = var2;
+        JAX(JNX(var3)->_work, 1) = var2;
         /* J3369 */
         var4 = TCBManajer__TaskMake(self, var1, 32, 12657);
         /* J3370 */
-        JAXN(JNX(var4)->_work, 2, 24) = var2;
+        JAX(JNX(var4)->_work, 2) = var2;
         /* J3371 */
-        JAXN(JNX(var4)->_work, 3, 24) = (1 - var2);
+        JAX(JNX(var4)->_work, 3) = (1 - var2);
     }
 }
 
@@ -5241,33 +5241,33 @@ TCB * TCBManajer_CreatePanel(TCBManajer *self, GlobalWork * var1, int32_t var2, 
     /* J3377 */
     TCB * var17 = TCBManajer__TaskMake(self, var1, 805, var2);
     /* J3378 */
-    JAXN(JNX(var17)->_work, 0, 24) = var3;
+    JAX(JNX(var17)->_work, 0) = var3;
     /* J3379 */
-    JAXN(JNX(var17)->_work, 1, 24) = var4;
+    JAX(JNX(var17)->_work, 1) = var4;
     /* J3380 */
-    JAXN(JNX(var17)->_work, 2, 24) = var5;
+    JAX(JNX(var17)->_work, 2) = var5;
     /* J3381 */
-    JAXN(JNX(var17)->_work, 3, 24) = var6;
+    JAX(JNX(var17)->_work, 3) = var6;
     /* J3382 */
-    JAXN(JNX(var17)->_work, 4, 24) = var7;
+    JAX(JNX(var17)->_work, 4) = var7;
     /* J3383 */
-    JAXN(JNX(var17)->_work, 5, 24) = var8;
+    JAX(JNX(var17)->_work, 5) = var8;
     /* J3384 */
-    JAXN(JNX(var17)->_work, 6, 24) = var9;
+    JAX(JNX(var17)->_work, 6) = var9;
     /* J3385 */
-    JAXN(JNX(var17)->_work, 7, 24) = var10;
+    JAX(JNX(var17)->_work, 7) = var10;
     /* J3386 */
-    JAXN(JNX(var17)->_work, 8, 24) = var11;
+    JAX(JNX(var17)->_work, 8) = var11;
     /* J3387 */
-    JAXN(JNX(var17)->_work, 9, 24) = var12;
+    JAX(JNX(var17)->_work, 9) = var12;
     /* J3388 */
-    JAXN(JNX(var17)->_work, 10, 24) = var13;
+    JAX(JNX(var17)->_work, 10) = var13;
     /* J3389 */
-    JAXN(JNX(var17)->_work, 11, 24) = var14;
+    JAX(JNX(var17)->_work, 11) = var14;
     /* J3390 */
-    JAXN(JNX(var17)->_work, 12, 24) = var15;
+    JAX(JNX(var17)->_work, 12) = var15;
     /* J3391 */
-    JAXN(JNX(var17)->_work, 13, 24) = var16;
+    JAX(JNX(var17)->_work, 13) = var16;
     /* J3392 */
     return var17;
 }
@@ -5277,33 +5277,33 @@ TCB * TCBManajer_CreatePanelSingle(TCBManajer *self, GlobalWork * var1, int32_t 
     /* J3396 */
     TCB * var9 = TCBManajer__TaskMake(self, var1, 805, var2);
     /* J3397 */
-    JAXN(JNX(var9)->_work, 0, 24) = var3;
+    JAX(JNX(var9)->_work, 0) = var3;
     /* J3398 */
-    JAXN(JNX(var9)->_work, 1, 24) = var4;
+    JAX(JNX(var9)->_work, 1) = var4;
     /* J3399 */
-    JAXN(JNX(var9)->_work, 2, 24) = var5;
+    JAX(JNX(var9)->_work, 2) = var5;
     /* J3400 */
-    JAXN(JNX(var9)->_work, 3, 24) = var6;
+    JAX(JNX(var9)->_work, 3) = var6;
     /* J3401 */
-    JAXN(JNX(var9)->_work, 4, 24) = JSHL32(var7, 16);
+    JAX(JNX(var9)->_work, 4) = JSHL32(var7, 16);
     /* J3402 */
-    JAXN(JNX(var9)->_work, 5, 24) = JSHL32(var8, 16);
+    JAX(JNX(var9)->_work, 5) = JSHL32(var8, 16);
     /* J3403 */
-    JAXN(JNX(var9)->_work, 6, 24) = 0;
+    JAX(JNX(var9)->_work, 6) = 0;
     /* J3404 */
-    JAXN(JNX(var9)->_work, 7, 24) = 0;
+    JAX(JNX(var9)->_work, 7) = 0;
     /* J3405 */
-    JAXN(JNX(var9)->_work, 8, 24) = 0;
+    JAX(JNX(var9)->_work, 8) = 0;
     /* J3406 */
-    JAXN(JNX(var9)->_work, 9, 24) = 0;
+    JAX(JNX(var9)->_work, 9) = 0;
     /* J3407 */
-    JAXN(JNX(var9)->_work, 10, 24) = 0;
+    JAX(JNX(var9)->_work, 10) = 0;
     /* J3408 */
-    JAXN(JNX(var9)->_work, 11, 24) = 0;
+    JAX(JNX(var9)->_work, 11) = 0;
     /* J3409 */
-    JAXN(JNX(var9)->_work, 12, 24) = 0;
+    JAX(JNX(var9)->_work, 12) = 0;
     /* J3410 */
-    JAXN(JNX(var9)->_work, 13, 24) = 0;
+    JAX(JNX(var9)->_work, 13) = 0;
     /* J3411 */
     return var9;
 }
@@ -5315,13 +5315,13 @@ void TCBManajer_CreatePlayer(TCBManajer *self, GlobalWork * var1, int32_t var2) 
     /* J3416 */
     TCB * var4 = TCBManajer__TaskMake(self, var1, 863, ((var2 + 1) + 13568));
     /* J3417 */
-    JAXN(JNX(var4)->_work, 0, 24) = var2;
+    JAX(JNX(var4)->_work, 0) = var2;
     /* J3418 */
     JAX(TCBM_tcbPlayer, var2) = var4;
     /* J3419 */
-    JAXN(JNX(TCBManajer__TaskMake(self, var1, 936, (var2 + 13696)))->_work, 0, 24) = var2;
+    JAX(JNX(TCBManajer__TaskMake(self, var1, 936, (var2 + 13696)))->_work, 0) = var2;
     /* J3420 */
-    JAXN(JNX(TCBManajer__TaskMake(self, var1, 939, (var2 + 13696)))->_work, 0, 24) = var2;
+    JAX(JNX(TCBManajer__TaskMake(self, var1, 939, (var2 + 13696)))->_work, 0) = var2;
     /* J3421 */
     JAX(TCBM_iTCBReqNum, var2) = 0;
     /* J3422 */
@@ -5363,9 +5363,9 @@ void TCBManajer_CreatePlayer(TCBManajer *self, GlobalWork * var1, int32_t var2) 
             var4 = TCBManajer__TaskMake(self, var1, 976, ((var2 + 13696) + 2));
         }
         /* J3444 */
-        JAXN(JNX(var4)->_work, 0, 24) = var2;
+        JAX(JNX(var4)->_work, 0) = var2;
         /* J3445 */
-        JAXN(JNX(var4)->_work, 1, 24) = var3;
+        JAX(JNX(var4)->_work, 1) = var3;
         /* J3446 */
         JAX(JAX(TCBM_tcbAura, var2), var3) = var4;
         /* J3447 */
@@ -5376,9 +5376,9 @@ void TCBManajer_CreatePlayer(TCBManajer *self, GlobalWork * var1, int32_t var2) 
         /* J3451 */
         var4 = TCBManajer__TaskMake(self, var1, 978, (var2 + 13696));
         /* J3452 */
-        JAXN(JNX(var4)->_work, 0, 24) = var2;
+        JAX(JNX(var4)->_work, 0) = var2;
         /* J3453 */
-        JAXN(JNX(var4)->_work, 1, 24) = var3;
+        JAX(JNX(var4)->_work, 1) = var3;
         /* J3454 */
         JAX(JAX(TCBM_BubbleAction, var2), var3) = 0;
     }
@@ -5389,25 +5389,25 @@ void TCBManajer_CreateValueObject(TCBManajer *self, GlobalWork * var1, int32_t v
     /* J3460 */
     TCB * var11 = TCBManajer__TaskMake(self, var1, 829, var2);
     /* J3461 */
-    JAXN(JNX(var11)->_work, 0, 24) = JSHL32(var3, 16);
+    JAX(JNX(var11)->_work, 0) = JSHL32(var3, 16);
     /* J3462 */
-    JAXN(JNX(var11)->_work, 1, 24) = JSHL32(var4, 16);
+    JAX(JNX(var11)->_work, 1) = JSHL32(var4, 16);
     /* J3463 */
-    JAXN(JNX(var11)->_work, 2, 24) = var5;
+    JAX(JNX(var11)->_work, 2) = var5;
     /* J3464 */
-    JAXN(JNX(var11)->_work, 3, 24) = var6;
+    JAX(JNX(var11)->_work, 3) = var6;
     /* J3465 */
-    JAXN(JNX(var11)->_work, 4, 24) = JSHL32(var7, 16);
+    JAX(JNX(var11)->_work, 4) = JSHL32(var7, 16);
     /* J3466 */
-    JAXN(JNX(var11)->_work, 5, 24) = var8;
+    JAX(JNX(var11)->_work, 5) = var8;
     /* J3467 */
-    JAXN(JNX(var11)->_work, 6, 24) = var9;
+    JAX(JNX(var11)->_work, 6) = var9;
     /* J3468 */
-    JAXN(JNX(var11)->_work, 7, 24) = var10;
+    JAX(JNX(var11)->_work, 7) = var10;
     /* J3469 */
-    JAXN(JNX(var11)->_work, 8, 24) = 5;
+    JAX(JNX(var11)->_work, 8) = 5;
     /* J3470 */
-    JAXN(JNX(var11)->_work, 9, 24) = 0;
+    JAX(JNX(var11)->_work, 9) = 0;
 }
 
 void TCBManajer_CreateValueObjectB(TCBManajer *self, GlobalWork * var1, int32_t var2, int32_t var3, int32_t var4, int32_t var5, int32_t var6, int32_t var7, int32_t var8, int32_t var9, int32_t var10, int32_t var11, int32_t var12) {
@@ -5415,25 +5415,25 @@ void TCBManajer_CreateValueObjectB(TCBManajer *self, GlobalWork * var1, int32_t 
     /* J3474 */
     TCB * var13 = TCBManajer__TaskMake(self, var1, 829, var2);
     /* J3475 */
-    JAXN(JNX(var13)->_work, 0, 24) = JSHL32(var3, 16);
+    JAX(JNX(var13)->_work, 0) = JSHL32(var3, 16);
     /* J3476 */
-    JAXN(JNX(var13)->_work, 1, 24) = JSHL32(var4, 16);
+    JAX(JNX(var13)->_work, 1) = JSHL32(var4, 16);
     /* J3477 */
-    JAXN(JNX(var13)->_work, 2, 24) = var5;
+    JAX(JNX(var13)->_work, 2) = var5;
     /* J3478 */
-    JAXN(JNX(var13)->_work, 3, 24) = var6;
+    JAX(JNX(var13)->_work, 3) = var6;
     /* J3479 */
-    JAXN(JNX(var13)->_work, 4, 24) = JSHL32(var7, 16);
+    JAX(JNX(var13)->_work, 4) = JSHL32(var7, 16);
     /* J3480 */
-    JAXN(JNX(var13)->_work, 5, 24) = var8;
+    JAX(JNX(var13)->_work, 5) = var8;
     /* J3481 */
-    JAXN(JNX(var13)->_work, 6, 24) = var9;
+    JAX(JNX(var13)->_work, 6) = var9;
     /* J3482 */
-    JAXN(JNX(var13)->_work, 7, 24) = var10;
+    JAX(JNX(var13)->_work, 7) = var10;
     /* J3483 */
-    JAXN(JNX(var13)->_work, 8, 24) = var11;
+    JAX(JNX(var13)->_work, 8) = var11;
     /* J3484 */
-    JAXN(JNX(var13)->_work, 9, 24) = var12;
+    JAX(JNX(var13)->_work, 9) = var12;
 }
 
 void TCBManajer_CreateWipeInOut(TCBManajer *self, GlobalWork * var1, int32_t var2) {
@@ -5448,7 +5448,7 @@ void TCBManajer_CreateWipeInOut(TCBManajer *self, GlobalWork * var1, int32_t var
     /* J3493 */
     TCBM_iFade = var3;
     /* J3494 */
-    JAXN(JNX(TCBManajer__TaskMake(self, var1, 831, 57344))->_work, 0, 24) = var2;
+    JAX(JNX(TCBManajer__TaskMake(self, var1, 831, 57344))->_work, 0) = var2;
     /* J3495 */
     TCBM_iFadeR = 0;
     /* J3496 */
@@ -6327,7 +6327,7 @@ bool TCBManajer_DamageChange(TCBManajer *self, GlobalWork * var1, int32_t var2, 
             JAX(TCBM_Life, var3) = 1;
         }
         /* J4043 */
-        TCBManajer__SetObj(self, var1, (130 - (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 4)));
+        TCBManajer__SetObj(self, var1, (130 - (JAX(JNX(TCBM_tcbNow)->_work, 0) * 4)));
         /* J4044 */
         JAX(TCBM_SpecialKind, var3) = 0;
         /* J4045 */
@@ -6371,13 +6371,13 @@ bool TCBManajer_DamageChange(TCBManajer *self, GlobalWork * var1, int32_t var2, 
             /* J4066 */
             TCB * var35 = TCBManajer__TaskMake(self, var1, 965, 13598);
             /* J4067 */
-            JAXN(JNX(var35)->_work, 0, 24) = var9;
+            JAX(JNX(var35)->_work, 0) = var9;
             /* J4068 */
-            JAXN(JNX(var35)->_work, 3, 24) = (TCBM_iBackXPos + TCBM_iHitXPos);
+            JAX(JNX(var35)->_work, 3) = (TCBM_iBackXPos + TCBM_iHitXPos);
             /* J4069 */
-            JAXN(JNX(var35)->_work, 4, 24) = (TCBM_iBackYPos + TCBM_iHitYPos);
+            JAX(JNX(var35)->_work, 4) = (TCBM_iBackYPos + TCBM_iHitYPos);
             /* J4070 */
-            JAXN(JNX(var35)->_work, 5, 24) = var29;
+            JAX(JNX(var35)->_work, 5) = var29;
             /* J4071 */
             if ((var9 != 0) && (var9 != 1)) {
                 /* J4072 */
@@ -6403,15 +6403,15 @@ bool TCBManajer_DamageChange(TCBManajer *self, GlobalWork * var1, int32_t var2, 
                         /* J4084 */
                         var35 = TCBManajer__TaskMake(self, var1, 837, ((var2 * 2) + 13808));
                         /* J4085 */
-                        JAXN(JNX(var35)->_work, 0, 24) = var2;
+                        JAX(JNX(var35)->_work, 0) = var2;
                         /* J4086 */
-                        JAXN(JNX(var35)->_work, 1, 24) = 0;
+                        JAX(JNX(var35)->_work, 1) = 0;
                         /* J4087 */
                         var35 = TCBManajer__TaskMake(self, var1, 837, ((var2 * 2) + 13808));
                         /* J4088 */
-                        JAXN(JNX(var35)->_work, 0, 24) = var2;
+                        JAX(JNX(var35)->_work, 0) = var2;
                         /* J4089 */
-                        JAXN(JNX(var35)->_work, 1, 24) = 1;
+                        JAX(JNX(var35)->_work, 1) = 1;
                     }
                 }
                 /* J4093 */
@@ -6432,7 +6432,7 @@ bool TCBManajer_DamageChange(TCBManajer *self, GlobalWork * var1, int32_t var2, 
 void TCBManajer_DamageEnd(TCBManajer *self, GlobalWork * var1) {
     (void)self;
     /* J4106 */
-    int32_t var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J4107 */
     JAX(TCBM_PlayerAttack, var2) = 0;
     /* J4108 */
@@ -7056,12 +7056,12 @@ void TCBManajer_DrawExec(TCBManajer *self, GlobalWork * volatile var1) {
                                     /* J4490 */
                                     (void)G2D_drawMode(0);
                                     /* J4491 */
-                                    (void)G2D_drawTextureRect(var6, (var3 + var21), (var7 + var4), JAXN(JNX(var22)->Work, 2, 7), JAXN(JNX(var22)->Work, 3, 7), (((float)JAXN(JNX(var22)->Work, 0, 7)) / ((float)AndroidGLTexture_GetWidth(JNX(self->imageTexture)))), (((float)JAXN(JNX(var22)->Work, 1, 7)) / ((float)AndroidGLTexture_GetHeight(JNX(self->imageTexture)))), (((float)JAXN(JNX(var22)->Work, 2, 7)) / ((float)AndroidGLTexture_GetWidth(JNX(self->imageTexture)))), (((float)JAXN(JNX(var22)->Work, 3, 7)) / ((float)AndroidGLTexture_GetHeight(JNX(self->imageTexture)))));
+                                    (void)G2D_drawTextureRect(var6, (var3 + var21), (var7 + var4), JAX(JNX(var22)->Work, 2), JAX(JNX(var22)->Work, 3), (((float)JAX(JNX(var22)->Work, 0)) / ((float)AndroidGLTexture_GetWidth(JNX(self->imageTexture)))), (((float)JAX(JNX(var22)->Work, 1)) / ((float)AndroidGLTexture_GetHeight(JNX(self->imageTexture)))), (((float)JAX(JNX(var22)->Work, 2)) / ((float)AndroidGLTexture_GetWidth(JNX(self->imageTexture)))), (((float)JAX(JNX(var22)->Work, 3)) / ((float)AndroidGLTexture_GetHeight(JNX(self->imageTexture)))));
                                 }
                             }
                         } else if (((JNX(var22)->acttype & 131072)) != 0) {
                             /* J4495 */
-                            var21 = JAXN(JNX(var22)->Work, 4, 7);
+                            var21 = JAX(JNX(var22)->Work, 4);
                             /* J4496 */
                             var7 = StringTexture_GetImage(JNX(JAX(self->stringTexture, var21)));
                             /* J4497 */
@@ -7087,7 +7087,7 @@ void TCBManajer_DrawExec(TCBManajer *self, GlobalWork * volatile var1) {
                                 /* J4509 */
                                 (void)G2D_setColorGl(255, 255, 255, JNX(var22)->iGlobalAlpha);
                                 /* J4510 */
-                                (void)G2D_drawTextureRect(var7, (var3 + var6), (var4 + var10), JAXN(JNX(var22)->Work, 2, 7), JAXN(JNX(var22)->Work, 3, 7), (((float)JAXN(JNX(var22)->Work, 0, 7)) / ((float)StringTexture_GetWidth(JNX(JAX(self->stringTexture, var21))))), (((float)JAXN(JNX(var22)->Work, 1, 7)) / ((float)StringTexture_GetHeight(JNX(JAX(self->stringTexture, var21))))), (((float)JAXN(JNX(var22)->Work, 2, 7)) / ((float)StringTexture_GetWidth(JNX(JAX(self->stringTexture, var21))))), (((float)JAXN(JNX(var22)->Work, 3, 7)) / ((float)StringTexture_GetHeight(JNX(JAX(self->stringTexture, var21))))));
+                                (void)G2D_drawTextureRect(var7, (var3 + var6), (var4 + var10), JAX(JNX(var22)->Work, 2), JAX(JNX(var22)->Work, 3), (((float)JAX(JNX(var22)->Work, 0)) / ((float)StringTexture_GetWidth(JNX(JAX(self->stringTexture, var21))))), (((float)JAX(JNX(var22)->Work, 1)) / ((float)StringTexture_GetHeight(JNX(JAX(self->stringTexture, var21))))), (((float)JAX(JNX(var22)->Work, 2)) / ((float)StringTexture_GetWidth(JNX(JAX(self->stringTexture, var21))))), (((float)JAX(JNX(var22)->Work, 3)) / ((float)StringTexture_GetHeight(JNX(JAX(self->stringTexture, var21))))));
                                 /* J4511 */
                                 (void)G2D_setColorGl(255, 255, 255, 255);
                             }
@@ -7097,9 +7097,9 @@ void TCBManajer_DrawExec(TCBManajer *self, GlobalWork * volatile var1) {
                                 /* J4515 */
                                 (void)G2D_clearMatrix();
                                 /* J4516 */
-                                if (JAXN(JNX(var22)->Work, 6, 7) != 0) {
+                                if (JAX(JNX(var22)->Work, 6) != 0) {
                                     /* J4517 */
-                                    (void)G2D_setMatrix(JF2I(((JNX(var1)->fScreenGameScale * ((float)JAXN(JNX(var22)->Work, 3, 7))))), JF2I(((JNX(var1)->fScreenGameScale * ((float)JAXN(JNX(var22)->Work, 4, 7))))), JF2I(((JNX(var1)->fScreenGameScale * ((float)JAXN(JNX(var22)->Work, 5, 7))))), JAXN(JNX(var22)->Work, 0, 7), JAXN(JNX(var22)->Work, 1, 7), JAXN(JNX(var22)->Work, 2, 7));
+                                    (void)G2D_setMatrix(JF2I(((JNX(var1)->fScreenGameScale * ((float)JAX(JNX(var22)->Work, 3))))), JF2I(((JNX(var1)->fScreenGameScale * ((float)JAX(JNX(var22)->Work, 4))))), JF2I(((JNX(var1)->fScreenGameScale * ((float)JAX(JNX(var22)->Work, 5))))), JAX(JNX(var22)->Work, 0), JAX(JNX(var22)->Work, 1), JAX(JNX(var22)->Work, 2));
                                 }
                             } else {
                                 /* J4520 */
@@ -7299,7 +7299,7 @@ void TCBManajer_DrawExec(TCBManajer *self, GlobalWork * volatile var1) {
 void TCBManajer_DrawSprite(TCBManajer *self, GlobalWork * var1, ObjReq * var2, int32_t var3, int32_t var4, int32_t var5, int32_t var6, int32_t var7) {
     (void)self;
     /* J4643 */
-    if (JAXN(JNX(var2)->iSpriteStatus, 2, 24) > 0) {
+    if (JAX(JNX(var2)->iSpriteStatus, 2) > 0) {
         /* J4644 */
         var5 = (JNX(var2)->acttype & (-1044481));
         /* J4645 */
@@ -7336,13 +7336,13 @@ void TCBManajer_DrawSprite(TCBManajer *self, GlobalWork * var1, ObjReq * var2, i
                 /* J4662 */
                 var6 = var5;
                 /* J4663 */
-                if (JAXN(JNX(var2)->Work, 3, 7) > 0) {
+                if (JAX(JNX(var2)->Work, 3) > 0) {
                     /* J4664 */
                     var6 = var5;
                     /* J4665 */
-                    if (JAXN(JNX(var2)->Work, 3, 7) != 100) {
+                    if (JAX(JNX(var2)->Work, 3) != 100) {
                         /* J4666 */
-                        var6 = (var5 * JAXN(JNX(var2)->Work, 3, 7));
+                        var6 = (var5 * JAX(JNX(var2)->Work, 3));
                     }
                 }
                 /* J4670 */
@@ -7366,18 +7366,18 @@ void TCBManajer_DrawSprite(TCBManajer *self, GlobalWork * var1, ObjReq * var2, i
                 /* J4681 */
                 if ((((JNX(var2)->wObjFlag & 2)) == 0) || ((var5 >= var7) && (var5 <= var8))) {
                     /* J4682 */
-                    var3 = JAXN(JNX(var2)->iSpriteStatus, 20, 24);
+                    var3 = JAX(JNX(var2)->iSpriteStatus, 20);
                     /* J4684 */
-                    for (var6 = 0; var6 < JAXN(JNX(var2)->iSpriteStatus, 3, 24); ++var6) {
+                    for (var6 = 0; var6 < JAX(JNX(var2)->iSpriteStatus, 3); ++var6) {
                         /* J4685 */
                         int32_t var11 = (JAX(var13, (var3 + 34)) & 255);
                         /* J4686 */
                         if (var11 == 0) {
                             /* J4687 */
-                            var3 += JAXN(JNX(var2)->iSpriteStatus, 21, 24);
+                            var3 += JAX(JNX(var2)->iSpriteStatus, 21);
                         } else if (((int16_t)(((JAX(var13, (var3 + 0)) & 255) | JSHL32(((JAX(var13, ((var3 + 0) + 1)) & 255)), 8)))) < 0) {
                             /* J4689 */
-                            var3 += JAXN(JNX(var2)->iSpriteStatus, 21, 24);
+                            var3 += JAX(JNX(var2)->iSpriteStatus, 21);
                         } else {
                             /* J4691 */
                             int32_t var12 = SpriteData_getImage(JNX(var14), ((int16_t)(((JAX(var13, (var3 + 0)) & 255) | JSHL32(((JAX(var13, ((var3 + 0) + 1)) & 255)), 8)))));
@@ -7470,10 +7470,10 @@ void TCBManajer_DrawSprite(TCBManajer *self, GlobalWork * var1, ObjReq * var2, i
                                 /* J4739 */
                                 (void)G2D_drawTextureQuad(var12, TCBM___vertex, TCBM___coord);
                                 /* J4740 */
-                                var3 += JAXN(JNX(var2)->iSpriteStatus, 21, 24);
+                                var3 += JAX(JNX(var2)->iSpriteStatus, 21);
                             } else {
                                 /* J4742 */
-                                var3 += JAXN(JNX(var2)->iSpriteStatus, 21, 24);
+                                var3 += JAX(JNX(var2)->iSpriteStatus, 21);
                             }
                         }
                     }
@@ -7499,23 +7499,23 @@ void TCBManajer_DrawText(TCBManajer *self, GlobalWork * var1, int32_t var2, int3
         /* J4761 */
         TCB * var13 = TCBManajer__TaskMake(self, var1, 34, var3);
         /* J4762 */
-        JAXN(JNX(var13)->_work, 0, 24) = var4;
+        JAX(JNX(var13)->_work, 0) = var4;
         /* J4763 */
-        JAXN(JNX(var13)->_work, 1, 24) = var6;
+        JAX(JNX(var13)->_work, 1) = var6;
         /* J4764 */
-        JAXN(JNX(var13)->_work, 2, 24) = var7;
+        JAX(JNX(var13)->_work, 2) = var7;
         /* J4765 */
-        JAXN(JNX(var13)->_work, 3, 24) = JF2I(((var14)->left));
+        JAX(JNX(var13)->_work, 3) = JF2I(((var14)->left));
         /* J4766 */
-        JAXN(JNX(var13)->_work, 4, 24) = JF2I(((var14)->top));
+        JAX(JNX(var13)->_work, 4) = JF2I(((var14)->top));
         /* J4767 */
-        JAXN(JNX(var13)->_work, 5, 24) = JF2I(JRectF_width(JNX(var14)));
+        JAX(JNX(var13)->_work, 5) = JF2I(JRectF_width(JNX(var14)));
         /* J4768 */
-        JAXN(JNX(var13)->_work, 6, 24) = JF2I(JRectF_height(JNX(var14)));
+        JAX(JNX(var13)->_work, 6) = JF2I(JRectF_height(JNX(var14)));
         /* J4769 */
-        JAXN(JNX(var13)->_work, 7, 24) = var12;
+        JAX(JNX(var13)->_work, 7) = var12;
         /* J4770 */
-        JAXN(JNX(var13)->_work, 8, 24) = var2;
+        JAX(JNX(var13)->_work, 8) = var2;
     }
 }
 
@@ -8007,7 +8007,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5066 */
         TCBM_iPlayBGMNo = (-1);
         /* J5067 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J5068 */
         JNX(TCBM_tcbNow)->md = 686;
         /* J5069 */
@@ -8029,14 +8029,14 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5079 */
         JNX(TCBM_tcbNow)->lp = 0;
         /* J5080 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J5081 */
         break;
     case 687: ;
         /* J5083 */
         TCBManajer__TKilx(self, var1, 24576, 24576);
         /* J5084 */
-        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24576, 5, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 12288, 0, 0, 0);
+        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24576, 5, JAX(JNX(TCBM_tcbNow)->_work, 10), 12288, 0, 0, 0);
         /* J5085 */
         JNX(TCBM_tcbNow)->md = 688;
         /* J5086 */
@@ -8045,7 +8045,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 688: ;
         /* J5089 */
-        if ((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) || (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 2))) && ((TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0)) || ((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesStatus, 0) != 0))))) {
+        if ((((JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) || (JAX(JNX(TCBM_tcbNow)->_work, 10) == 2))) && ((TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0)) || ((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesStatus, 0) != 0))))) {
             /* J5090 */
             JNX(TCBM_tcbNow)->md = 689;
             /* J5091 */
@@ -8062,7 +8062,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 689: ;
         /* J5100 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 4) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 4) {
             /* J5101 */
             TCBManajer__TKilx(self, var1, 24576, 24576);
             /* J5102 */
@@ -8131,9 +8131,9 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5138 */
         TCB * var10 = TCBManajer__TaskMake(self, var1, 808, 24576);
         /* J5139 */
-        JAXN(JNX(var10)->_work, 0, 24) = 6;
+        JAX(JNX(var10)->_work, 0) = 6;
         /* J5140 */
-        JAXN(JNX(var10)->_work, 1, 24) = 12288;
+        JAX(JNX(var10)->_work, 1) = 12288;
         /* J5141 */
         JNX(TCBM_tcbNow)->md = 692;
         /* J5142 */
@@ -8178,19 +8178,19 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5166 */
         JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 39, 24576);
         /* J5167 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0, 24) = 5;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0) = 5;
         /* J5168 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = 0;
         /* J5169 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 12288;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 12288;
         /* J5170 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 0;
         /* J5171 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 0;
         /* J5172 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5) = 0;
         /* J5173 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6) = 1;
         /* J5174 */
         JNX(TCBM_tcbNow)->md = 694;
         /* J5175 */
@@ -8203,25 +8203,25 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5179 */
         if ((!TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) && (((JAX(TCBM_TouchesXPos, 0) <= 0) || (JAX(TCBM_TouchesStatus, 0) == 0)))) {
             /* J5180 */
-            if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18, 24) != 0) {
+            if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18) != 0) {
                 /* J5181 */
                 TCBManajer__TKilx(self, var1, 24576, 24576);
                 /* J5182 */
                 JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 39, 24576);
                 /* J5183 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0, 24) = 5;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0) = 5;
                 /* J5184 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = 0;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = 0;
                 /* J5185 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 12288;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 12288;
                 /* J5186 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 1;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 1;
                 /* J5187 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 0;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 0;
                 /* J5188 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5, 24) = 0;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5) = 0;
                 /* J5189 */
-                JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6, 24) = 1;
+                JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6) = 1;
                 /* J5190 */
                 JNX(TCBM_tcbNow)->md = 695;
                 /* J5191 */
@@ -8242,25 +8242,25 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(TCBM_tcbNow)->md = 697;
             /* J5201 */
             JNX(TCBM_tcbNow)->lp = 0;
-        } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18, 24) != 0) {
+        } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18) != 0) {
             /* J5203 */
             TCBManajer__TKilx(self, var1, 24576, 24576);
             /* J5204 */
             JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 39, 24576);
             /* J5205 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0) = 1;
             /* J5206 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = 0;
             /* J5207 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 12288;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 12288;
             /* J5208 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 0;
             /* J5209 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 0;
             /* J5210 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5) = 0;
             /* J5211 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6) = 1;
             /* J5212 */
             JNX(TCBM_tcbNow)->md = 696;
             /* J5213 */
@@ -8272,7 +8272,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5217 */
         if ((!TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) && (((JAX(TCBM_TouchesXPos, 0) <= 0) || (JAX(TCBM_TouchesStatus, 0) == 0)))) {
             /* J5218 */
-            if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18, 24) != 0) {
+            if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18) != 0) {
                 /* J5219 */
                 JNX(TCBM_tcbNow)->md = 697;
                 /* J5220 */
@@ -8294,19 +8294,19 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5230 */
         JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 39, 24576);
         /* J5231 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0) = 1;
         /* J5232 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = 0;
         /* J5233 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 12288;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 12288;
         /* J5234 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 1;
         /* J5235 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 0;
         /* J5236 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5) = 0;
         /* J5237 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6) = 1;
         /* J5238 */
         TCBManajer_GdtBGM(self, var1, 1);
         /* J5239 */
@@ -8343,19 +8343,19 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5257 */
         JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 39, 24577);
         /* J5258 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 0) = 1;
         /* J5259 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = 0;
         /* J5260 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 12288;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 12288;
         /* J5261 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 2;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 2;
         /* J5262 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 0;
         /* J5263 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5, 24) = 0;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 5) = 0;
         /* J5264 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6, 24) = 1;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 6) = 1;
         /* J5265 */
         JNX(TCBM_tcbNow)->md = 701;
         /* J5266 */
@@ -8364,7 +8364,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 701: ;
         /* J5269 */
-        if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18, 24) != 0) {
+        if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 3))->obj)->iSpriteStatus, 18) != 0) {
             /* J5270 */
             TCBManajer_CreateWipeInOut(self, var1, 1);
             /* J5271 */
@@ -8388,7 +8388,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 703: ;
         /* J5283 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J5284 */
         TCBManajer__TKilx(self, var1, 24676, (24676 + 20));
         /* J5285 */
@@ -8409,11 +8409,11 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 704: ;
         /* J5294 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J5295 */
         if (TCBManajer_CheckBack(self, var1, 10000, 10000, JAX(TCBM_TouchesStatus, 0))) {
             /* J5296 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J5297 */
             TCBM_iReqSENo = 0;
             /* J5298 */
@@ -8434,7 +8434,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J5307 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J5308 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J5309 */
                     JNX(TCBM_tcbNow)->md = 705;
                     /* J5310 */
@@ -8447,11 +8447,11 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J5318 */
-        if (var4 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+        if (var4 != JAX(JNX(TCBM_tcbNow)->_work, 14)) {
             /* J5319 */
             TCBManajer__TKilx(self, var1, 24676, 24676);
             /* J5320 */
-            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (12338 + 3), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (12338 + 3), 0, 0, 0);
         }
         /* J5322 */
         break;
@@ -8462,7 +8462,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 706: ;
         /* J5327 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J5328 */
             TCBManajer__TKilx(self, var1, 24676, (24676 + 20));
             /* J5329 */
@@ -8513,13 +8513,13 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 711: ;
         /* J5356 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5357 */
         if (((((TCBM_iEventStatus & 1795)) == 0) && (JAX(TCBM_Life, 0) > 0)) && (JAX(TCBM_Life, 1) > 0)) {
             /* J5358 */
             if (JAX(TCBM_TouchesStatus, var2) == 1) {
                 /* J5359 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 1;
                 /* J5360 */
                 TCBManajer__SetAct(self, var1, 5, 0);
                 /* J5361 */
@@ -8534,13 +8534,13 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer__SetXY(self, var1, JSHL32(JAX(TCBM_TouchesXPos, var2), 16), JSHL32(JAX(TCBM_TouchesYPos, var2), 16));
             }
             /* J5368 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 1) != 0) {
                 /* J5369 */
                 TCBManajer__ActReq(self, var1);
                 /* J5370 */
                 if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
                     /* J5371 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                     /* J5372 */
                     TCBManajer__SetAct(self, var1, 5, 0);
                     /* J5373 */
@@ -8987,7 +8987,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J5640 */
             TCBM_iMarkVisible = 0;
             /* J5641 */
-            JAXN(JNX(TCBManajer__TaskMake(self, var1, 938, (var2 + 13696)))->_work, 0, 24) = var2;
+            JAX(JNX(TCBManajer__TaskMake(self, var1, 938, (var2 + 13696)))->_work, 0) = var2;
         }
         /* J5644 */
         TCBManajer_CreateWipeInOut(self, var1, 2);
@@ -9113,13 +9113,13 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5717 */
         TCB * var13 = TCBManajer__TaskMake(self, var1, 946, (var3 + 13056));
         /* J5718 */
-        JAXN(JNX(var13)->_work, 0, 24) = var3;
+        JAX(JNX(var13)->_work, 0) = var3;
         /* J5719 */
-        JAXN(JNX(var13)->_work, 1, 24) = var4;
+        JAX(JNX(var13)->_work, 1) = var4;
         /* J5720 */
-        JAXN(JNX(var13)->_work, 2, 24) = 0;
+        JAX(JNX(var13)->_work, 2) = 0;
         /* J5721 */
-        JAXN(JNX(var13)->_work, 3, 24) = 0;
+        JAX(JNX(var13)->_work, 3) = 0;
         /* J5722 */
         if ((TCBM_iPlayMode != 3) && (TCBM_iPlayMode != 8)) {
             /* J5723 */
@@ -9131,17 +9131,17 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var13 = TCBManajer__TaskMake(self, var1, 946, (var4 + 13056));
         }
         /* J5729 */
-        JAXN(JNX(var13)->_work, 0, 24) = var4;
+        JAX(JNX(var13)->_work, 0) = var4;
         /* J5730 */
-        JAXN(JNX(var13)->_work, 1, 24) = var3;
+        JAX(JNX(var13)->_work, 1) = var3;
         /* J5731 */
-        JAXN(JNX(var13)->_work, 2, 24) = 0;
+        JAX(JNX(var13)->_work, 2) = 0;
         /* J5732 */
-        JAXN(JNX(var13)->_work, 3, 24) = 0;
+        JAX(JNX(var13)->_work, 3) = 0;
         /* J5733 */
         if (JAX(TCBM_iControlType, TCBM_iPlayerNo) == 2) {
             /* J5734 */
-            for (var2 = 0; var2 < 1; JAXN(JNX(TCBManajer__TaskMake(self, var1, 710, 13056))->_work, 0, 24) = (var2++)) {
+            for (var2 = 0; var2 < 1; JAX(JNX(TCBManajer__TaskMake(self, var1, 710, 13056))->_work, 0) = (var2++)) {
             }
         }
         /* J5738 */
@@ -9261,7 +9261,7 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5807 */
         TCBManajer__TKilx(self, var1, 20480, 20482);
         /* J5808 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J5809 */
         JAX(TCBM_bAIStart, 0) = true;
         /* J5810 */
@@ -9325,11 +9325,11 @@ void TCBManajer_Game1(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J5841 */
                     var10002 = (JAX(var8, 1)++);
                     /* J5842 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) >= 100) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) >= 100) {
                         /* J5843 */
                         --TCBM_iTimer;
                         /* J5844 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
                     }
                 }
                 /* J5848 */
@@ -9407,7 +9407,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 428: ;
         /* J5893 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5894 */
         TCBManajer__ActReq(self, var1);
         /* J5895 */
@@ -9432,7 +9432,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 432: ;
         /* J5907 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5908 */
         TCBManajer__SetObjFlag(self, var1, JNX(TCBM_tcbNow)->obj, 1, false);
         /* J5909 */
@@ -9454,19 +9454,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5919 */
         var16 = TCBManajer__TaskMake(self, var1, 974, (TCBM_iPushTarget + 13632));
         /* J5920 */
-        JAXN(JNX(var16)->_work, 0, 24) = TCBM_iPushTarget;
+        JAX(JNX(var16)->_work, 0) = TCBM_iPushTarget;
         /* J5921 */
-        JAXN(JNX(var16)->_work, 1, 24) = (JNX(JNX(JAX(TCBM_tcbPlayer, TCBM_iPushTarget))->obj)->wObjFlag & 16);
+        JAX(JNX(var16)->_work, 1) = (JNX(JNX(JAX(TCBM_tcbPlayer, TCBM_iPushTarget))->obj)->wObjFlag & 16);
         /* J5922 */
         var16 = TCBManajer__TaskMake(self, var1, 965, (TCBM_iPushTarget + 13588));
         /* J5923 */
-        JAXN(JNX(var16)->_work, 0, 24) = 4;
+        JAX(JNX(var16)->_work, 0) = 4;
         /* J5924 */
-        JAXN(JNX(var16)->_work, 3, 24) = JAX(TCBM_PlayerXPos, TCBM_iPushTarget);
+        JAX(JNX(var16)->_work, 3) = JAX(TCBM_PlayerXPos, TCBM_iPushTarget);
         /* J5925 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAX(TCBM_PlayerYPos, TCBM_iPushTarget);
+        JAX(JNX(var16)->_work, 4) = JAX(TCBM_PlayerYPos, TCBM_iPushTarget);
         /* J5926 */
-        JAXN(JNX(var16)->_work, 5, 24) = 0;
+        JAX(JNX(var16)->_work, 5) = 0;
         /* J5927 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 260);
         /* J5928 */
@@ -9483,7 +9483,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 433: ;
         /* J5935 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5936 */
         TCBManajer__SetObjFlag(self, var1, JNX(TCBM_tcbNow)->obj, 1, false);
         /* J5937 */
@@ -9505,19 +9505,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J5947 */
         var16 = TCBManajer__TaskMake(self, var1, 974, (TCBM_iPushTarget + 13632));
         /* J5948 */
-        JAXN(JNX(var16)->_work, 0, 24) = TCBM_iPushTarget;
+        JAX(JNX(var16)->_work, 0) = TCBM_iPushTarget;
         /* J5949 */
-        JAXN(JNX(var16)->_work, 1, 24) = (JNX(JNX(JAX(TCBM_tcbPlayer, TCBM_iPushTarget))->obj)->wObjFlag & 16);
+        JAX(JNX(var16)->_work, 1) = (JNX(JNX(JAX(TCBM_tcbPlayer, TCBM_iPushTarget))->obj)->wObjFlag & 16);
         /* J5950 */
         var16 = TCBManajer__TaskMake(self, var1, 965, (TCBM_iPushTarget + 13588));
         /* J5951 */
-        JAXN(JNX(var16)->_work, 0, 24) = 4;
+        JAX(JNX(var16)->_work, 0) = 4;
         /* J5952 */
-        JAXN(JNX(var16)->_work, 3, 24) = JAX(TCBM_PlayerXPos, TCBM_iPushTarget);
+        JAX(JNX(var16)->_work, 3) = JAX(TCBM_PlayerXPos, TCBM_iPushTarget);
         /* J5953 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAX(TCBM_PlayerYPos, TCBM_iPushTarget);
+        JAX(JNX(var16)->_work, 4) = JAX(TCBM_PlayerYPos, TCBM_iPushTarget);
         /* J5954 */
-        JAXN(JNX(var16)->_work, 5, 24) = 0;
+        JAX(JNX(var16)->_work, 5) = 0;
         /* J5955 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 260);
         /* J5956 */
@@ -9550,7 +9550,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 436: ;
         /* J5972 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5973 */
         TCBM__cameraPrio = 0;
         /* J5974 */
@@ -9565,7 +9565,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 437: ;
         /* J5980 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5981 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 260);
         /* J5982 */
@@ -9582,7 +9582,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 438: ;
         /* J5989 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J5990 */
         TCBManajer__ActReq(self, var1);
         /* J5991 */
@@ -9625,7 +9625,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 442: ;
         /* J6013 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6014 */
         JNX(TCBM_tcbNow)->md = 443;
         /* J6015 */
@@ -9634,7 +9634,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 443: ;
         /* J6018 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6019 */
         JAX(TCBM_ThrowDamage, var2) = false;
         /* J6020 */
@@ -9655,7 +9655,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 444: ;
         /* J6029 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6030 */
         TCBManajer_PlayerTail(self, var1);
         /* J6031 */
@@ -9683,7 +9683,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 447: ;
         /* J6046 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6047 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 1);
         /* J6048 */
@@ -9710,7 +9710,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 448: ;
         /* J6060 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6061 */
         TCBManajer_PlayerTail(self, var1);
         /* J6062 */
@@ -9730,7 +9730,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 449: ;
         /* J6071 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6072 */
         var2 = JNX(TCBM_objExec)->prio;
         /* J6073 */
@@ -9749,7 +9749,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 450: ;
         /* J6081 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6082 */
         TCBManajer__ActReq(self, var1);
         /* J6083 */
@@ -9760,17 +9760,17 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6086 */
         TCBManajer__SetAct(self, var1, 1, 0);
         /* J6087 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J6088 */
-        TCBManajer_SpriteSet(self, TCBM_objExec, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+        TCBManajer_SpriteSet(self, TCBM_objExec, JAX(JNX(TCBM_tcbNow)->_work, 2));
         /* J6089 */
         TCBManajer__ActReq(self, var1);
         /* J6090 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J6091 */
-        JNX(TCBM_objExec)->x = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), 16);
+        JNX(TCBM_objExec)->x = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 3), 16);
         /* J6092 */
-        JNX(TCBM_objExec)->y = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 16);
+        JNX(TCBM_objExec)->y = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 4), 16);
         /* J6093 */
         JNX(TCBM_tcbNow)->md = 452;
         /* J6094 */
@@ -9783,17 +9783,17 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6098 */
         if (TCBM_iEventBackScroll) {
             /* J6099 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (((JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) + JAXN(JNX(TCBM_tcbNow)->_work, 10, 24))) % 512);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = (((JAX(JNX(TCBM_tcbNow)->_work, 5) + JAX(JNX(TCBM_tcbNow)->_work, 10))) % 512);
             /* J6100 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                 /* J6101 */
-                JNX(TCBM_objExec)->x = JSHL32((JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), 16);
+                JNX(TCBM_objExec)->x = JSHL32((JAX(JNX(TCBM_tcbNow)->_work, 3) + JAX(JNX(TCBM_tcbNow)->_work, 10)), 16);
             } else {
                 /* J6103 */
-                JNX(TCBM_objExec)->x = JSHL32((JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), 16);
+                JNX(TCBM_objExec)->x = JSHL32((JAX(JNX(TCBM_tcbNow)->_work, 3) - JAX(JNX(TCBM_tcbNow)->_work, 10)), 16);
             }
             /* J6106 */
-            JNX(TCBM_objExec)->y = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 16);
+            JNX(TCBM_objExec)->y = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 4), 16);
         }
         /* J6108 */
         break;
@@ -9803,13 +9803,13 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6111 */
         TCBManajer__SetAct(self, var1, 5, 311);
         /* J6112 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J6113 */
         TCBManajer__ActReq(self, var1);
         /* J6114 */
-        JNX(TCBM_objExec)->x = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 16);
+        JNX(TCBM_objExec)->x = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 2), 16);
         /* J6115 */
-        JNX(TCBM_objExec)->y = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), 16);
+        JNX(TCBM_objExec)->y = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 3), 16);
         /* J6116 */
         JNX(TCBM_tcbNow)->md = 454;
         /* J6117 */
@@ -9857,7 +9857,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6141 */
         int16_t var23;
         /* J6142 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6143 */
             var2 = ((JNX(var1)->iScreenScalWidth - 512) - JNX(var1)->iScreenOffsetX);
             /* J6144 */
@@ -9871,87 +9871,87 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6150 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6151 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6152 */
-        JAXN(JNX(var16)->_work, 1, 24) = 201;
+        JAX(JNX(var16)->_work, 1) = 201;
         /* J6153 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
         /* J6154 */
-        JAXN(JNX(var16)->_work, 3, 24) = var2;
+        JAX(JNX(var16)->_work, 3) = var2;
         /* J6155 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(var16)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J6156 */
-        JAXN(JNX(var16)->_work, 5, 24) = 24;
+        JAX(JNX(var16)->_work, 5) = 24;
         /* J6157 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6158 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6159 */
-        JAXN(JNX(var16)->_work, 1, 24) = 201;
+        JAX(JNX(var16)->_work, 1) = 201;
         /* J6160 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
         /* J6161 */
-        JAXN(JNX(var16)->_work, 3, 24) = (var2 + var23);
+        JAX(JNX(var16)->_work, 3) = (var2 + var23);
         /* J6162 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(var16)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J6163 */
-        JAXN(JNX(var16)->_work, 5, 24) = 24;
+        JAX(JNX(var16)->_work, 5) = 24;
         /* J6164 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6165 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6166 */
-        JAXN(JNX(var16)->_work, 1, 24) = 201;
+        JAX(JNX(var16)->_work, 1) = 201;
         /* J6167 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 0));
         /* J6168 */
-        JAXN(JNX(var16)->_work, 3, 24) = ((var23 * 2) + var2);
+        JAX(JNX(var16)->_work, 3) = ((var23 * 2) + var2);
         /* J6169 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(var16)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J6170 */
-        JAXN(JNX(var16)->_work, 5, 24) = 24;
+        JAX(JNX(var16)->_work, 5) = 24;
         /* J6171 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6172 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6173 */
-        JAXN(JNX(var16)->_work, 1, 24) = 200;
+        JAX(JNX(var16)->_work, 1) = 200;
         /* J6174 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
         /* J6175 */
-        JAXN(JNX(var16)->_work, 3, 24) = var2;
+        JAX(JNX(var16)->_work, 3) = var2;
         /* J6176 */
-        JAXN(JNX(var16)->_work, 4, 24) = 0;
+        JAX(JNX(var16)->_work, 4) = 0;
         /* J6177 */
-        JAXN(JNX(var16)->_work, 5, 24) = 12;
+        JAX(JNX(var16)->_work, 5) = 12;
         /* J6178 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6179 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6180 */
-        JAXN(JNX(var16)->_work, 1, 24) = 200;
+        JAX(JNX(var16)->_work, 1) = 200;
         /* J6181 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
         /* J6182 */
-        JAXN(JNX(var16)->_work, 3, 24) = (var2 + var23);
+        JAX(JNX(var16)->_work, 3) = (var2 + var23);
         /* J6183 */
-        JAXN(JNX(var16)->_work, 4, 24) = 0;
+        JAX(JNX(var16)->_work, 4) = 0;
         /* J6184 */
-        JAXN(JNX(var16)->_work, 5, 24) = 12;
+        JAX(JNX(var16)->_work, 5) = 12;
         /* J6185 */
         var16 = TCBManajer__TaskMake(self, var1, 451, 12625);
         /* J6186 */
-        JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J6187 */
-        JAXN(JNX(var16)->_work, 1, 24) = 200;
+        JAX(JNX(var16)->_work, 1) = 200;
         /* J6188 */
-        JAXN(JNX(var16)->_work, 2, 24) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
+        JAX(JNX(var16)->_work, 2) = JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 2) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 2) * 0)) + 1));
         /* J6189 */
-        JAXN(JNX(var16)->_work, 3, 24) = ((var23 * 2) + var2);
+        JAX(JNX(var16)->_work, 3) = ((var23 * 2) + var2);
         /* J6190 */
-        JAXN(JNX(var16)->_work, 4, 24) = 0;
+        JAX(JNX(var16)->_work, 4) = 0;
         /* J6191 */
-        JAXN(JNX(var16)->_work, 5, 24) = 12;
+        JAX(JNX(var16)->_work, 5) = 12;
         /* J6192 */
         TCBManajer_CreatePanelSingle(self, var1, 12634, 5, 67, 201, 16, 480, 0);
         /* J6193 */
@@ -9961,23 +9961,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6195 */
         TCBM_iEventStatus &= (-769);
         /* J6196 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6197 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 0, 240, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 0, 240, 220);
             /* J6198 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
         } else {
             /* J6200 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 16, 240, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 16, 240, 220);
             /* J6201 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
         }
         /* J6204 */
-        if (((1000 > 500) && (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) > 0)) && (JAX(TCBM_Life, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) > 0)) {
+        if (((1000 > 500) && (JAX(JNX(TCBM_tcbNow)->_work, 20) > 0)) && (JAX(TCBM_Life, JAX(JNX(TCBM_tcbNow)->_work, 2)) > 0)) {
             /* J6205 */
             if (TCBM_iPlayMode == 8) {
                 /* J6206 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == TCBM_iPlayerNo) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 1) == TCBM_iPlayerNo) {
                     /* J6207 */
                     TCBManajer_CreatePanelSingle(self, var1, 12626, 5, 301, 210, 0, 0, 160);
                     /* J6208 */
@@ -9985,7 +9985,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             } else {
                 /* J6211 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
                     /* J6212 */
                     TCBManajer_CreatePanelSingle(self, var1, 12626, 5, 302, 210, 0, 0, 160);
                 } else {
@@ -10011,7 +10011,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 457: ;
         /* J6229 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) >= 4) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 21) >= 4) {
             /* J6230 */
             JNX(TCBM_tcbNow)->md = 492;
             /* J6231 */
@@ -10041,25 +10041,25 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J6245 */
             JAX(JAX(TCBM_bEventValue, 1), 2) = 0;
             /* J6246 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == TCBM_iPlayerNo) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 1) == TCBM_iPlayerNo) {
                 /* J6247 */
                 var16 = TCBManajer__TaskMake(self, var1, 453, 12626);
                 /* J6248 */
-                JAXN(JNX(var16)->_work, 1, 24) = 206;
+                JAX(JNX(var16)->_work, 1) = 206;
                 /* J6249 */
-                JAXN(JNX(var16)->_work, 2, 24) = 240;
+                JAX(JNX(var16)->_work, 2) = 240;
                 /* J6250 */
-                JAXN(JNX(var16)->_work, 3, 24) = 160;
+                JAX(JNX(var16)->_work, 3) = 160;
                 /* J6251 */
-                JAXN(JNX(var16)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+                JAX(JNX(var16)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 1);
                 /* J6252 */
-                JAXN(JNX(TCBManajer__TaskMake(self, var1, 666, 12636))->_work, 0, 24) = 5;
+                JAX(JNX(TCBManajer__TaskMake(self, var1, 666, 12636))->_work, 0) = 5;
                 /* J6253 */
                 var16 = TCBManajer__TaskMake(self, var1, 646, 12636);
                 /* J6254 */
-                JAXN(JNX(var16)->_work, 2, 24) = 300;
+                JAX(JNX(var16)->_work, 2) = 300;
                 /* J6255 */
-                JAXN(JNX(var16)->_work, 3, 24) = 260;
+                JAX(JNX(var16)->_work, 3) = 260;
                 /* J6256 */
                 TCBManajer_CreatePanelSingle(self, var1, 12636, 5, 319, 12340, 0, 240, 270);
                 /* J6257 */
@@ -10072,21 +10072,21 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J6262 */
             var16 = TCBManajer__TaskMake(self, var1, 453, 12626);
             /* J6263 */
-            JAXN(JNX(var16)->_work, 1, 24) = 206;
+            JAX(JNX(var16)->_work, 1) = 206;
             /* J6264 */
-            JAXN(JNX(var16)->_work, 2, 24) = 240;
+            JAX(JNX(var16)->_work, 2) = 240;
             /* J6265 */
-            JAXN(JNX(var16)->_work, 3, 24) = 160;
+            JAX(JNX(var16)->_work, 3) = 160;
             /* J6266 */
-            JAXN(JNX(var16)->_work, 4, 24) = TCBM_iPlayerNo;
+            JAX(JNX(var16)->_work, 4) = TCBM_iPlayerNo;
             /* J6267 */
-            JAXN(JNX(TCBManajer__TaskMake(self, var1, 666, 12636))->_work, 0, 24) = 5;
+            JAX(JNX(TCBManajer__TaskMake(self, var1, 666, 12636))->_work, 0) = 5;
             /* J6268 */
             var16 = TCBManajer__TaskMake(self, var1, 646, 12636);
             /* J6269 */
-            JAXN(JNX(var16)->_work, 2, 24) = 300;
+            JAX(JNX(var16)->_work, 2) = 300;
             /* J6270 */
-            JAXN(JNX(var16)->_work, 3, 24) = 260;
+            JAX(JNX(var16)->_work, 3) = 260;
             /* J6271 */
             TCBManajer_CreatePanelSingle(self, var1, 12636, 5, 319, 12340, 0, 240, 270);
             /* J6272 */
@@ -10104,7 +10104,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6280 */
         if (TCBM_iPlayMode == 8) {
             /* J6281 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == TCBM_iPlayerNo) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 1) == TCBM_iPlayerNo) {
                 /* J6282 */
                 if ((TCBM_iTimingStatus != 0) || (TCBM_iPushTimer == 0)) {
                     /* J6283 */
@@ -10292,7 +10292,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         if (TCBM_iPlayMode == 8) {
             /* J6388 */
             TCBManajer__TLoop(self, var1, 20, 509);
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == TCBM_iPlayerNo) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 2) == TCBM_iPlayerNo) {
             /* J6390 */
             TCBManajer__TLoop(self, var1, 20, 475);
         } else {
@@ -10331,7 +10331,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         if (TCBM_iPlayMode == 8) {
             /* J6411 */
             TCBManajer__TLoop(self, var1, 20, 475);
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == TCBM_iPlayerNo) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 2) == TCBM_iPlayerNo) {
             /* J6413 */
             TCBManajer__TLoop(self, var1, 20, 509);
         } else {
@@ -10342,24 +10342,24 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 475: ;
         /* J6419 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6420 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 299, 204, 16, 480, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 299, 204, 16, 480, 220);
             /* J6421 */
-            JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 309, 205, 16, 2240, 220);
+            JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 309, 205, 16, 2240, 220);
             /* J6422 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
             /* J6423 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 2))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 2))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
         } else {
             /* J6425 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 299, 204, 0, 0, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 299, 204, 0, 0, 220);
             /* J6426 */
-            JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 309, 205, 0, (-1240), 220);
+            JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 309, 205, 0, (-1240), 220);
             /* J6427 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
             /* J6428 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 2))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 2))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
         }
         /* J6431 */
         JNX(TCBM_tcbNow)->md = 476;
@@ -10369,7 +10369,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 476: ;
         /* J6435 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6436 */
             JNX(JNX(JAX(TCBM_tcbEffect, 2))->obj)->x = (JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x - 3276800);
         } else {
@@ -10397,9 +10397,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6451 */
         var3 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J6452 */
-        int16_t var19 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameDataPos, 35) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) + 2)) * 2) * JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameDataXSize, 35))) + 2) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameDataPos, 35) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) + 2)) * 2) * JAX(JNX(JAX(self->ChrGameData, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3)))->piGameDataXSize, 35))) + 2)))));
+        int16_t var19 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameDataPos, 35) + ((((JAX(JNX(TCBM_tcbNow)->_work, 21) + 2)) * 2) * JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameDataXSize, 35))) + 2) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameDataPos, 35) + ((((JAX(JNX(TCBM_tcbNow)->_work, 21) + 2)) * 2) * JAX(JNX(JAX(self->ChrGameData, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3)))->piGameDataXSize, 35))) + 2)))));
         /* J6453 */
-        TCBManajer_Voice(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) + 3));
+        TCBManajer_Voice(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 1), (JAX(JNX(TCBM_tcbNow)->_work, 21) + 3));
         /* J6454 */
         var11 = JNX(TCBM_tcbNow)->_work;
         /* J6455 */
@@ -10407,21 +10407,21 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6456 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J6457 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6458 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), var19, 204, 0, var2, var3);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), var19, 204, 0, var2, var3);
             /* J6459 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = 0;
         } else {
             /* J6461 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), var19, 204, 16, var2, var3);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), var19, 204, 16, var2, var3);
             /* J6462 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = 0;
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = 0;
         }
         /* J6465 */
         TCBManajer__TFlag(self, var1, 12628, 12628, 32768);
         /* J6466 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 23) = 0;
         /* J6467 */
         JNX(TCBM_tcbNow)->md = 478;
         /* J6468 */
@@ -10434,7 +10434,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6472 */
         var6 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J6473 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J6474 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J6475 */
@@ -10445,11 +10445,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J6479 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J6480 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J6481 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J6482 */
-                    var7 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var7 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J6483 */
                     var3 = var4;
                     /* J6484 */
@@ -10458,19 +10458,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J6488 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J6489 */
                         TCBManajer_CreatePanelSingle(self, var1, 12628, 5, 0, 205, 0, (var5 + var3), (var6 + var7));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J6491 */
                         TCBManajer_CreatePanelSingle(self, var1, 12628, 5, 1, 205, 0, (var5 + var3), (var6 + var7));
                     }
                     /* J6494 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J6495 */
                     TCBM_EventHitStop = 1;
                     /* J6496 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J6497 */
                     TCBM_iEventBackScroll = false;
                     /* J6498 */
@@ -10480,23 +10480,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J6500 */
                     TCBManajer__TKilx(self, var1, 12629, 12629);
                     /* J6501 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                         /* J6502 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 333, 206, 16, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 333, 206, 16, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     } else {
                         /* J6504 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 333, 206, 0, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 333, 206, 0, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     }
                 }
             }
             /* J6509 */
             if (((JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->wActFlag & 2)) != 0) {
                 /* J6510 */
-                TCBManajer_LIFE_DEC(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), TCBManajer_EventDamage(self, var1, 2, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)));
+                TCBManajer_LIFE_DEC(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 2), TCBManajer_EventDamage(self, var1, 2, JAX(JNX(TCBM_tcbNow)->_work, 1), JAX(JNX(TCBM_tcbNow)->_work, 2)));
                 /* J6511 */
-                TCBManajer_AddScore(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 2)) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 2)) + 0)) & 255)))));
+                TCBManajer_AddScore(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 2)) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 2)) + 0)) & 255)))));
                 /* J6512 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                 /* J6513 */
                 JNX(TCBM_tcbNow)->md = 479;
                 /* J6514 */
@@ -10504,16 +10504,16 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J6515 */
                 TCBManajer__TKilx(self, var1, 12629, 12629);
                 /* J6516 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                     /* J6517 */
-                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 16, 240, 220);
+                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 16, 240, 220);
                     /* J6518 */
-                    JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                    JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                 } else {
                     /* J6520 */
-                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 0, 240, 220);
+                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 0, 240, 220);
                     /* J6521 */
-                    JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                    JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                 }
             }
         }
@@ -10521,10 +10521,10 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 479: ;
         /* J6527 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 10) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 10) {
         }
         /* J6530 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6531 */
             var21 = JNX(JAX(TCBM_tcbEffect, 0))->obj;
             /* J6532 */
@@ -10558,7 +10558,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 481: ;
         /* J6550 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J6551 */
         JNX(TCBM_tcbNow)->md = 482;
         /* J6552 */
@@ -10571,21 +10571,21 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6556 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J6557 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6558 */
-            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 40, 207, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 200), 280);
+            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 40, 207, 0, (JAX(JNX(TCBM_tcbNow)->_work, 10) - 200), 280);
         } else {
             /* J6560 */
-            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 40, 207, 0, (680 - JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), 280);
+            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 40, 207, 0, (680 - JAX(JNX(TCBM_tcbNow)->_work, 10)), 280);
         }
         /* J6563 */
         var12 = JNX(TCBM_tcbNow)->_work;
         /* J6564 */
         JAX(var12, 10) += 30;
         /* J6565 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) >= 300) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) >= 300) {
             /* J6566 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 300;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 300;
             /* J6567 */
             JNX(TCBM_tcbNow)->md = 483;
             /* J6568 */
@@ -10599,12 +10599,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6573 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J6574 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6575 */
-            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 41, 207, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 200), 280);
+            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 41, 207, 0, (JAX(JNX(TCBM_tcbNow)->_work, 10) - 200), 280);
         } else {
             /* J6577 */
-            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 42, 207, 0, (680 - JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), 280);
+            TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 42, 207, 0, (680 - JAX(JNX(TCBM_tcbNow)->_work, 10)), 280);
         }
         /* J6580 */
         TCBM_iReqSENo = 6;
@@ -10618,7 +10618,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 484: ;
         /* J6586 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6587 */
             var21 = JNX(JAX(TCBM_tcbEffect, 1))->obj;
             /* J6588 */
@@ -10657,43 +10657,43 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6607 */
         TCBM_iBackXScroll = 0;
         /* J6608 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6609 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 26214400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 26214400);
             /* J6610 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6611 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 9175040;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 9175040;
             /* J6612 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 58982400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 58982400);
             /* J6613 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
             /* J6614 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
             /* J6615 */
             TCBManajer_CreatePanelSingle(self, var1, 12625, 2, 92, 207, 16, 480, 160);
         } else {
             /* J6617 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 655360);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 655360);
             /* J6618 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6619 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 9175040;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 9175040;
             /* J6620 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 0);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 0);
             /* J6621 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
             /* J6622 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
             /* J6623 */
             TCBManajer_CreatePanelSingle(self, var1, 12625, 2, 12, 207, 0, 0, 160);
         }
         /* J6626 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 444;
         /* J6627 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 444;
         /* J6628 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, true);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, true);
         /* J6629 */
         JNX(TCBM_tcbNow)->md = 486;
         /* J6630 */
@@ -10702,29 +10702,29 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 486: ;
         /* J6633 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, true);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, true);
         /* J6634 */
         TCBManajer__TLoop(self, var1, 2, 487);
         /* J6635 */
         break;
     case 487: ;
         /* J6637 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj, 1, false);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj, 1, false);
         /* J6638 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, true);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, true);
         /* J6639 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 442;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 442;
         /* J6640 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6641 */
-            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj, 16, false);
+            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj, 16, false);
             /* J6642 */
-            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 16, true);
+            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 16, true);
         } else {
             /* J6644 */
-            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 16, false);
+            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 16, false);
             /* J6645 */
-            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj, 16, true);
+            TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj, 16, true);
         }
         /* J6648 */
         JNX(TCBM_tcbNow)->md = 489;
@@ -10734,28 +10734,28 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 488: ;
         /* J6652 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, true);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, true);
         /* J6653 */
         TCBManajer__TLoop(self, var1, 60, 489);
         /* J6654 */
         break;
     case 489: ;
         /* J6656 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6657 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) + 3932160);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) + 3932160);
         } else {
             /* J6659 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) - 3932160);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) - 3932160);
         }
         /* J6662 */
-        JAX(TCBM_PlayerWarpYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+        JAX(TCBM_PlayerWarpYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
         /* J6663 */
-        JAX(TCBM_PlayerAir, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = false;
+        JAX(TCBM_PlayerAir, JAX(JNX(TCBM_tcbNow)->_work, 1)) = false;
         /* J6664 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, true);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, true);
         /* J6665 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 869;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 869;
         /* J6666 */
         JNX(TCBM_tcbNow)->md = 490;
         /* J6667 */
@@ -10790,37 +10790,37 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6683 */
         var11 = TCBM_PlayerEventFlag;
         /* J6684 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J6685 */
         JAX(var11, var2) |= 2048;
         /* J6686 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6687 */
-            JAX(TCBM_tcbEffect, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 320, 201, 16, 200, 220);
+            JAX(TCBM_tcbEffect, JAX(JNX(TCBM_tcbNow)->_work, 1)) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 320, 201, 16, 200, 220);
             /* J6688 */
-            TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 321, 201, 16, 200, 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 321, 201, 16, 200, 220);
             /* J6689 */
             var16 = TCBManajer__TaskMake(self, var1, 974, 12626);
             /* J6690 */
-            JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 1);
             /* J6691 */
-            JAXN(JNX(var16)->_work, 1, 24) = 16;
+            JAX(JNX(var16)->_work, 1) = 16;
         } else {
             /* J6693 */
-            JAX(TCBM_tcbEffect, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 320, 201, 0, 280, 220);
+            JAX(TCBM_tcbEffect, JAX(JNX(TCBM_tcbNow)->_work, 1)) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 320, 201, 0, 280, 220);
             /* J6694 */
-            TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 321, 201, 0, 280, 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 321, 201, 0, 280, 220);
             /* J6695 */
             var16 = TCBManajer__TaskMake(self, var1, 974, 12626);
             /* J6696 */
-            JAXN(JNX(var16)->_work, 0, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            JAX(JNX(var16)->_work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 1);
             /* J6697 */
-            JAXN(JNX(var16)->_work, 1, 24) = 0;
+            JAX(JNX(var16)->_work, 1) = 0;
         }
         /* J6700 */
         TCBM_iCameraLock = 5;
         /* J6701 */
-        TCBManajer_Voice(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), 2);
+        TCBManajer_Voice(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 1), 2);
         /* J6702 */
         JNX(TCBM_tcbNow)->md = 493;
         /* J6703 */
@@ -10829,7 +10829,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 493: ;
         /* J6706 */
-        if (((JNX(JNX(JAX(TCBM_tcbEffect, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj)->wActFlag & 2)) != 0) {
+        if (((JNX(JNX(JAX(TCBM_tcbEffect, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj)->wActFlag & 2)) != 0) {
             /* J6707 */
             JNX(TCBM_tcbNow)->md = 494;
             /* J6708 */
@@ -10843,23 +10843,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6713 */
         TCBManajer__TKilx(self, var1, 12626, 12644);
         /* J6714 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6715 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 322, 207, 16, 240, 160);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 322, 207, 16, 240, 160);
             /* J6716 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
             /* J6717 */
-            TCBManajer_CreatePanelSingle(self, var1, 12627, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 0, 240, 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12627, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 0, 240, 220);
         } else {
             /* J6719 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 322, 207, 0, 240, 160);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 322, 207, 0, 240, 160);
             /* J6720 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
             /* J6721 */
-            TCBManajer_CreatePanelSingle(self, var1, 12627, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 296, 206, 16, 240, 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12627, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 296, 206, 16, 240, 220);
         }
         /* J6724 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 23) = 0;
         /* J6725 */
         JNX(TCBM_tcbNow)->md = 495;
         /* J6726 */
@@ -10872,7 +10872,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6730 */
         var5 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J6731 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J6732 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J6733 */
@@ -10881,11 +10881,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J6735 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J6736 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J6737 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J6738 */
-                    var7 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var7 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J6739 */
                     var3 = var4;
                     /* J6740 */
@@ -10894,33 +10894,33 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J6744 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J6745 */
                         TCBManajer_CreatePanelSingle(self, var1, 12628, 5, 0, 205, 0, (var6 + var3), (var5 + var7));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J6747 */
                         TCBManajer_CreatePanelSingle(self, var1, 12628, 5, 1, 205, 0, (var6 + var3), (var5 + var7));
                     }
                     /* J6750 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J6751 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J6752 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 23) == 0) {
                         /* J6753 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = 1;
+                        JAX(JNX(TCBM_tcbNow)->_work, 23) = 1;
                         /* J6754 */
-                        TCBManajer_LIFE_DEC(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), TCBManajer_EventDamage(self, var1, 6, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)));
+                        TCBManajer_LIFE_DEC(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 2), TCBManajer_EventDamage(self, var1, 6, JAX(JNX(TCBM_tcbNow)->_work, 1), JAX(JNX(TCBM_tcbNow)->_work, 2)));
                     }
                     /* J6757 */
                     TCBManajer__TKilx(self, var1, 12627, 12627);
                     /* J6758 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                         /* J6759 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12627, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 333, 206, 0, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12627, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 333, 206, 0, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     } else {
                         /* J6761 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12627, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 333, 206, 16, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12627, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 333, 206, 16, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     }
                 }
             }
@@ -10944,7 +10944,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6776 */
         TCBM_iFadeB = 255;
         /* J6777 */
-        if (JAX(JNX(JAX(self->ChrGameData, ((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 0) + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, ((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 0) + 3)))->piGameDataPos, 34) + (JAX(JNX(JAX(self->ChrGameData, ((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 0) + 3)))->piGameDataXSize, 34) * 1)) + 0)) != 0) {
+        if (JAX(JNX(JAX(self->ChrGameData, ((JAX(JNX(TCBM_tcbNow)->_work, 1) + 0) + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, ((JAX(JNX(TCBM_tcbNow)->_work, 1) + 0) + 3)))->piGameDataPos, 34) + (JAX(JNX(JAX(self->ChrGameData, ((JAX(JNX(TCBM_tcbNow)->_work, 1) + 0) + 3)))->piGameDataXSize, 34) * 1)) + 0)) != 0) {
             /* J6778 */
             JNX(TCBM_tcbNow)->md = 500;
             /* J6779 */
@@ -10967,9 +10967,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J6789 */
             TCBManajer_CreatePanelSingle(self, var1, 12625, 5, 147, 201, 0, 0, 0);
             /* J6790 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12625, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 3), 280, 202, 0, 0, 0);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 3), 280, 202, 0, 0, 0);
             /* J6791 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 1);
             /* J6792 */
             TCBManajer_CreateWipeInOut(self, var1, 2);
             /* J6793 */
@@ -11050,43 +11050,43 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6834 */
         TCBM_iBackXScroll = 0;
         /* J6835 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6836 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 26214400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 26214400);
             /* J6837 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6838 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 9175040;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 9175040;
             /* J6839 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 58982400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 58982400);
             /* J6840 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
             /* J6841 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
             /* J6842 */
             TCBManajer_CreatePanelSingle(self, var1, 12625, 2, 92, 207, 16, 480, 160);
         } else {
             /* J6844 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 655360);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 655360);
             /* J6845 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6846 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 9175040;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 9175040;
             /* J6847 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos - 13107200);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos - 13107200);
             /* J6848 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
             /* J6849 */
-            JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+            JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
             /* J6850 */
             TCBManajer_CreatePanelSingle(self, var1, 12625, 2, 12, 207, 0, 0, 160);
         }
         /* J6853 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 444;
         /* J6854 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 444;
         /* J6855 */
-        TCBManajer_AddScore(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 4)) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 4)) + 0)) & 255)))));
+        TCBManajer_AddScore(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 4)) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 150) + (JAX(JNX(self->pGameData)->piGameDataXSize, 150) * 4)) + 0)) & 255)))));
         /* J6856 */
         TCBM_iFade = 254;
         /* J6857 */
@@ -11105,7 +11105,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 503: ;
         /* J6865 */
-        var21 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj;
+        var21 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj;
         /* J6866 */
         JNX(var21)->wObjFlag |= 1;
         /* J6867 */
@@ -11114,9 +11114,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 504: ;
         /* J6870 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj, 1, false);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj, 1, false);
         /* J6871 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 442;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 442;
         /* J6872 */
         TCBM_iReqSENo = 6;
         /* J6873 */
@@ -11129,7 +11129,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 505: ;
         /* J6878 */
-        var21 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj;
+        var21 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj;
         /* J6879 */
         JNX(var21)->wObjFlag |= 1;
         /* J6880 */
@@ -11141,12 +11141,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 506: ;
         /* J6885 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6886 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 19660800);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 19660800);
         } else {
             /* J6888 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 11796480);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 11796480);
         }
         /* J6891 */
         TCBM_iFade = 0;
@@ -11157,13 +11157,13 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6894 */
         TCBM_iFadeB = 0;
         /* J6895 */
-        JAX(TCBM_PlayerWarpYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+        JAX(TCBM_PlayerWarpYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
         /* J6896 */
-        JAX(TCBM_PlayerAir, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = false;
+        JAX(TCBM_PlayerAir, JAX(JNX(TCBM_tcbNow)->_work, 1)) = false;
         /* J6897 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 869;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 869;
         /* J6898 */
-        var13 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj;
+        var13 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj;
         /* J6899 */
         JNX(var13)->wObjFlag |= 1;
         /* J6900 */
@@ -11174,7 +11174,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 507: ;
         /* J6904 */
-        var21 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj;
+        var21 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj;
         /* J6905 */
         JNX(var21)->wObjFlag |= 1;
         /* J6906 */
@@ -11185,13 +11185,13 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6909 */
         TCBManajer__TKilx(self, var1, 12624, 12644);
         /* J6910 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, false);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, false);
         /* J6911 */
         TCBM__cameraPrio = 0;
         /* J6912 */
         TCBM_iCameraLock = (-1);
         /* J6913 */
-        JAX(TCBM_PlayerAir, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = false;
+        JAX(TCBM_PlayerAir, JAX(JNX(TCBM_tcbNow)->_work, 1)) = false;
         /* J6914 */
         TCBM_iMarkVisible = 0;
         /* J6915 */
@@ -11204,18 +11204,18 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6919 */
         TCBManajer__TKilx(self, var1, 12629, 12629);
         /* J6920 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6921 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 303, 204, 0, 240, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 303, 204, 0, 240, 220);
             /* J6922 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
             /* J6923 */
             TCBManajer_CreatePanelSingle(self, var1, 12629, 2, 91, 205, 0, 240, 220);
             /* J6924 */
             JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12628, 2, 40, 204, 0, (-200), 280);
         } else {
             /* J6926 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 303, 204, 16, 240, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 303, 204, 16, 240, 220);
             /* J6927 */
             TCBManajer_CreatePanelSingle(self, var1, 12629, 2, 94, 205, 16, 240, 220);
             /* J6928 */
@@ -11229,7 +11229,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 510: ;
         /* J6935 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6936 */
             var21 = JNX(JAX(TCBM_tcbEffect, 2))->obj;
             /* J6937 */
@@ -11250,7 +11250,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6947 */
         TCBManajer__TKilx(self, var1, 12634, 12634);
         /* J6948 */
-        TCBManajer_Voice(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 7);
+        TCBManajer_Voice(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 2), 7);
         /* J6949 */
         JNX(TCBM_tcbNow)->md = 512;
         /* J6950 */
@@ -11268,18 +11268,18 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6957 */
         TCBManajer__TKilx(self, var1, 12629, 12629);
         /* J6958 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6959 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 305, 204, 0, var2, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 305, 204, 0, var2, 220);
             /* J6960 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
             /* J6961 */
             TCBManajer_CreatePanelSingle(self, var1, 12629, 2, 19, 207, 0, var2, 220);
         } else {
             /* J6963 */
-            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 3), 305, 204, 16, var2, 220);
+            JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12629, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 3), 305, 204, 16, var2, 220);
             /* J6964 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
             /* J6965 */
             TCBManajer_CreatePanelSingle(self, var1, 12629, 2, 99, 207, 16, var2, 220);
         }
@@ -11314,37 +11314,37 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J6983 */
         TCBM_iBackXScroll = 0;
         /* J6984 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J6985 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos - 9830400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos - 9830400);
             /* J6986 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6987 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 19660800);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 19660800);
             /* J6988 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
         } else {
             /* J6990 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 19660800);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 19660800);
             /* J6991 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 2));
             /* J6992 */
-            JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos - 9830400);
+            JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos - 9830400);
             /* J6993 */
-            JAX(TCBM_PlayerOldXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = JAX(TCBM_PlayerXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+            JAX(TCBM_PlayerOldXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = JAX(TCBM_PlayerXPos, JAX(JNX(TCBM_tcbNow)->_work, 1));
         }
         /* J6996 */
-        JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+        JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
         /* J6997 */
-        JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 15728640;
+        JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 15728640;
         /* J6998 */
-        JAX(TCBM_PlayerAir, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = false;
+        JAX(TCBM_PlayerAir, JAX(JNX(TCBM_tcbNow)->_work, 1)) = false;
         /* J6999 */
-        JAX(TCBM_PlayerAir, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = false;
+        JAX(TCBM_PlayerAir, JAX(JNX(TCBM_tcbNow)->_work, 2)) = false;
         /* J7000 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 444;
         /* J7001 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 444;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 444;
         /* J7002 */
         JNX(TCBM_tcbNow)->md = 516;
         /* J7003 */
@@ -11353,33 +11353,33 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 516: ;
         /* J7006 */
-        var13 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj;
+        var13 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj;
         /* J7007 */
         JNX(var13)->wObjFlag |= 1;
         /* J7008 */
-        var13 = JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj;
+        var13 = JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj;
         /* J7009 */
         JNX(var13)->wObjFlag |= 1;
         /* J7010 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J7011 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 19660800);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 19660800);
             /* J7012 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 9830400);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 9830400);
         } else {
             /* J7014 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = (TCBM_iBackXPos + 9830400);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = (TCBM_iBackXPos + 9830400);
             /* J7015 */
-            JAX(TCBM_PlayerWarpXPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = (TCBM_iBackXPos + 19660800);
+            JAX(TCBM_PlayerWarpXPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = (TCBM_iBackXPos + 19660800);
         }
         /* J7018 */
-        JAX(TCBM_PlayerWarpYPos, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) = 15728640;
+        JAX(TCBM_PlayerWarpYPos, JAX(JNX(TCBM_tcbNow)->_work, 1)) = 15728640;
         /* J7019 */
-        JAX(TCBM_PlayerWarpYPos, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) = 15728640;
+        JAX(TCBM_PlayerWarpYPos, JAX(JNX(TCBM_tcbNow)->_work, 2)) = 15728640;
         /* J7020 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->md = 869;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->md = 869;
         /* J7021 */
-        JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->md = 869;
+        JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->md = 869;
         /* J7022 */
         JNX(TCBM_tcbNow)->md = 517;
         /* J7023 */
@@ -11405,9 +11405,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7034 */
         TCBM_iEventStatus = 0;
         /* J7035 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)))->obj, 1, false);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 1)))->obj, 1, false);
         /* J7036 */
-        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)))->obj, 1, false);
+        TCBManajer__SetObjFlag(self, var1, JNX(JAX(TCBM_tcbPlayer, JAX(JNX(TCBM_tcbNow)->_work, 2)))->obj, 1, false);
         /* J7037 */
         TCBManajer__TKill(self, var1);
         /* J7038 */
@@ -11439,19 +11439,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J7052 */
                         if (JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->x < JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->x) {
                             /* J7053 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var3;
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = var3;
                             /* J7054 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var2;
+                            JAX(JNX(TCBM_tcbNow)->_work, 11) = var2;
                         } else {
                             /* J7056 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var2;
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = var2;
                             /* J7057 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var3;
+                            JAX(JNX(TCBM_tcbNow)->_work, 11) = var3;
                         }
                         /* J7060 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var3;
+                        JAX(JNX(TCBM_tcbNow)->_work, 13) = var3;
                         /* J7061 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                        JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                         /* J7062 */
                         TCBM_iMarkVisible = 1;
                         /* J7063 */
@@ -11574,17 +11574,17 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7134 */
         TCBM_iCameraLock = 3;
         /* J7135 */
-        JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12627, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 3), 90, 205, 0, 200, 420);
+        JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12627, (JAX(JNX(TCBM_tcbNow)->_work, 10) + 3), 90, 205, 0, 200, 420);
         /* J7136 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 1);
+        JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 10) + 1);
         /* J7137 */
-        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 3), 91, 205, 16, 280, 420);
+        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 3), 91, 205, 16, 280, 420);
         /* J7138 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 1);
+        JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 11) + 1);
         /* J7139 */
         JAX(TCBM_tcbEffect, 2) = TCBManajer_CreatePanelSingle(self, var1, 12625, 5, 300, 206, 0, 240, 400);
         /* J7140 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J7141 */
         JNX(TCBM_tcbNow)->md = 525;
         /* J7142 */
@@ -11593,7 +11593,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 525: ;
         /* J7145 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) >= 100) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) >= 100) {
             /* J7146 */
             TCBManajer__TKilx(self, var1, 12626, 12626);
             /* J7147 */
@@ -11650,11 +11650,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7176 */
         var16 = TCBManajer__TaskMake(self, var1, 616, 13632);
         /* J7177 */
-        JAXN(JNX(var16)->_work, 2, 24) = (-20);
+        JAX(JNX(var16)->_work, 2) = (-20);
         /* J7178 */
-        JAXN(JNX(var16)->_work, 3, 24) = 80;
+        JAX(JNX(var16)->_work, 3) = 80;
         /* J7179 */
-        JAXN(JNX(var16)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        JAX(JNX(var16)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J7180 */
         JAX(TCBM_bEventValueBuf, 0) = 0;
         /* J7181 */
@@ -11665,17 +11665,17 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7185 */
         var16 = TCBManajer__TaskMake(self, var1, 620, 13634);
         /* J7186 */
-        JAXN(JNX(var16)->_work, 0, 24) = 0;
+        JAX(JNX(var16)->_work, 0) = 0;
         /* J7187 */
-        JAXN(JNX(var16)->_work, 1, 24) = TCBM_iPlayerNo;
+        JAX(JNX(var16)->_work, 1) = TCBM_iPlayerNo;
         /* J7188 */
-        JAXN(JNX(TCBManajer__TaskMake(self, var1, 666, 12628))->_work, 0, 24) = 6;
+        JAX(JNX(TCBManajer__TaskMake(self, var1, 666, 12628))->_work, 0) = 6;
         /* J7189 */
         var16 = TCBManajer__TaskMake(self, var1, 646, 12632);
         /* J7190 */
-        JAXN(JNX(var16)->_work, 2, 24) = 240;
+        JAX(JNX(var16)->_work, 2) = 240;
         /* J7191 */
-        JAXN(JNX(var16)->_work, 3, 24) = 260;
+        JAX(JNX(var16)->_work, 3) = 260;
         /* J7192 */
         TCBManajer_CreatePanelSingle(self, var1, 13652, 5, 319, 12340, 0, 180, 270);
         /* J7193 */
@@ -11779,9 +11779,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J7250 */
             if (JAX(TCBM_iPushCounter, var3) > JAX(TCBM_iPushCounter, var2)) {
                 /* J7251 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var3;
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = var3;
                 /* J7252 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                 /* J7253 */
                 var11 = TCBM_PlayerEventFlag;
                 /* J7254 */
@@ -11792,9 +11792,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JAX(var11, var2) |= 2;
             } else {
                 /* J7258 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = var2;
                 /* J7259 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var3;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var3;
                 /* J7260 */
                 var11 = TCBM_PlayerEventFlag;
                 /* J7261 */
@@ -11807,7 +11807,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J7266 */
             TCBManajer__TKilx(self, var1, 12632, 12644);
             /* J7267 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == TCBM_iPlayerNo) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 13) == TCBM_iPlayerNo) {
                 /* J7268 */
                 TCBManajer_CreatePanelSingle(self, var1, 12626, 5, 272, 12338, 0, 220, 160);
             }
@@ -11825,9 +11825,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 533: ;
         /* J7279 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7280 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7281 */
         var3 = JAX(TCBM_Life, var4);
         /* J7282 */
@@ -11835,7 +11835,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7283 */
         TCBManajer__TKilx(self, var1, 12625, 12625);
         /* J7284 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var2) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var2) {
             /* J7285 */
             TCBManajer__TKilx(self, var1, 12627, 12627);
         } else {
@@ -11860,23 +11860,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 534: ;
         /* J7301 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7302 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7303 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7304 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 282, 205, 0, 200, 220);
             /* J7305 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
         } else {
             /* J7307 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 282, 205, 16, 280, 220);
             /* J7308 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
         }
         /* J7311 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
         /* J7312 */
         JNX(TCBM_tcbNow)->md = 535;
         /* J7313 */
@@ -11885,15 +11885,15 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 535: ;
         /* J7316 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7317 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7318 */
         var6 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x, 16);
         /* J7319 */
         var8 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J7320 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J7321 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J7322 */
@@ -11904,11 +11904,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J7326 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J7327 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J7328 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J7329 */
-                    var9 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var9 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J7330 */
                     var3 = var4;
                     /* J7331 */
@@ -11917,19 +11917,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J7335 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J7336 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 0, 205, 0, (var6 + var3), (var8 + var9));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J7338 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 1, 205, 0, (var6 + var3), (var8 + var9));
                     }
                     /* J7341 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J7342 */
                     TCBM_EventHitStop = 1;
                     /* J7343 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J7344 */
                     TCBM_iEventBackScroll = false;
                     /* J7345 */
@@ -11937,7 +11937,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J7346 */
                     TCBM_iCameraLock = 5;
                     /* J7347 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var5) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var5) {
                         /* J7348 */
                         var17 = 12628;
                     } else {
@@ -11947,12 +11947,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J7353 */
                     TCBManajer__TKilx(self, var1, var17, var17);
                     /* J7354 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                         /* J7355 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var7 + 3), 333, 206, 16, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var7 + 3), 333, 206, 16, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     } else {
                         /* J7357 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var7 + 3), 333, 206, 0, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var7 + 3), 333, 206, 0, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     }
                 }
             }
@@ -11968,11 +11968,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 536: ;
         /* J7369 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7370 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7371 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7372 */
             var22 = 12628;
         } else {
@@ -11984,12 +11984,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7378 */
         TCBManajer__TKilx(self, var1, 12629, 12629);
         /* J7379 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7380 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 286, 205, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 286, 205, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         } else {
             /* J7382 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 286, 205, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 286, 205, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         }
         /* J7385 */
         JNX(TCBM_tcbNow)->md = 537;
@@ -12004,9 +12004,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 538: ;
         /* J7392 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7393 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7394 */
         TCBM_iCameraLock = 4;
         /* J7395 */
@@ -12048,9 +12048,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 540: ;
         /* J7415 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7416 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7417 */
         TCBM_iBackShakeType = 2;
         /* J7418 */
@@ -12079,9 +12079,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 543: ;
         /* J7432 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7433 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7434 */
         TCBM_iMarkVisible = 0;
         /* J7435 */
@@ -12096,20 +12096,20 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 544: ;
         /* J7441 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7442 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7443 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7444 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 283, 205, 0, 200, 220);
             /* J7445 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         } else {
             /* J7447 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 283, 205, 16, 280, 220);
             /* J7448 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         }
         /* J7451 */
         JNX(TCBM_tcbNow)->md = 545;
@@ -12119,15 +12119,15 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 545: ;
         /* J7455 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7456 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7457 */
         var5 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x, 16);
         /* J7458 */
         var7 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J7459 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J7460 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J7461 */
@@ -12136,11 +12136,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J7463 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J7464 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J7465 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J7466 */
-                    var9 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var9 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J7467 */
                     var3 = var4;
                     /* J7468 */
@@ -12149,19 +12149,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J7472 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J7473 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 0, 206, (JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->wObjFlag & 16), (var5 + var3), (var7 + var9));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J7475 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 1, 206, (JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->wObjFlag & 16), (var5 + var3), (var7 + var9));
                     }
                     /* J7478 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J7479 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J7480 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var6) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var6) {
                         /* J7481 */
                         var17 = 12628;
                     } else {
@@ -12171,12 +12171,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J7486 */
                     TCBManajer__TKilx(self, var1, var17, var17);
                     /* J7487 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var6) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var6) {
                         /* J7488 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var8 + 3), 333, 206, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var8 + 3), 333, 206, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
                     } else {
                         /* J7490 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var8 + 3), 333, 206, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, var17, (var8 + 3), 333, 206, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
                     }
                 }
             }
@@ -12192,11 +12192,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 546: ;
         /* J7502 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7503 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7504 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7505 */
             var22 = 12628;
         } else {
@@ -12206,16 +12206,16 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7510 */
         TCBManajer__TKilx(self, var1, var22, var22);
         /* J7511 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7512 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 307, 205, 16, 280, 220);
             /* J7513 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         } else {
             /* J7515 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, var22, (var4 + 3), 307, 205, 0, 200, 220);
             /* J7516 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         }
         /* J7519 */
         TCBManajer_LIFE_DEC(self, var1, var4, TCBManajer_EventDamage(self, var1, 1, var3, var4));
@@ -12234,9 +12234,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 548: ;
         /* J7528 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J7529 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J7530 */
         TCBM_iCameraLock = 4;
         /* J7531 */
@@ -12248,23 +12248,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7534 */
         var16 = TCBManajer__TaskMake(self, var1, 456, 12624);
         /* J7535 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J7536 */
-            JAXN(JNX(var16)->_work, 0, 24) = 1;
+            JAX(JNX(var16)->_work, 0) = 1;
         } else {
             /* J7538 */
-            JAXN(JNX(var16)->_work, 0, 24) = 0;
+            JAX(JNX(var16)->_work, 0) = 0;
         }
         /* J7541 */
-        JAXN(JNX(var16)->_work, 1, 24) = var3;
+        JAX(JNX(var16)->_work, 1) = var3;
         /* J7542 */
-        JAXN(JNX(var16)->_work, 2, 24) = var2;
+        JAX(JNX(var16)->_work, 2) = var2;
         /* J7543 */
-        JAXN(JNX(var16)->_work, 3, 24) = 150;
+        JAX(JNX(var16)->_work, 3) = 150;
         /* J7544 */
-        JAXN(JNX(var16)->_work, 20, 24) = TCBManajer_GetCardAddAtack(self, var1, var3);
+        JAX(JNX(var16)->_work, 20) = TCBManajer_GetCardAddAtack(self, var1, var3);
         /* J7545 */
-        JAXN(JNX(var16)->_work, 21, 24) = 0;
+        JAX(JNX(var16)->_work, 21) = 0;
         /* J7546 */
         TCBM__cameraPrio = 0;
         /* J7547 */
@@ -12275,9 +12275,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 549: ;
         /* J7551 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = (-1);
         /* J7552 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = 0;
         /* J7553 */
         JNX(TCBM_tcbNow)->md = 550;
         /* J7554 */
@@ -12290,11 +12290,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7558 */
         var2 = (JNX(TCBM_tcbNow)->prio + 1);
         /* J7559 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J7560 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != JAX(TCBM_iPushCounter, var3)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) != JAX(TCBM_iPushCounter, var3)) {
             /* J7561 */
-            if ((JAX(TCBM_iPushCounter, var3) - JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) < 2000) {
+            if ((JAX(TCBM_iPushCounter, var3) - JAX(JNX(TCBM_tcbNow)->_work, 10)) < 2000) {
                 /* J7562 */
                 var11 = JNX(TCBM_tcbNow)->_work;
                 /* J7563 */
@@ -12306,27 +12306,27 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JAX(var11, 10) += 1411;
             }
             /* J7569 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > JAX(TCBM_iPushCounter, var3)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) > JAX(TCBM_iPushCounter, var3)) {
                 /* J7570 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM_iPushCounter, var3);
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM_iPushCounter, var3);
             }
             /* J7573 */
             TCBManajer__TKilx(self, var1, var2, var2);
             /* J7574 */
-            TCBManajer_CreateValueObjectB(self, var1, var2, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 6, 36, 320, 320, 0, 5, 1);
+            TCBManajer_CreateValueObjectB(self, var1, var2, JAX(JNX(TCBM_tcbNow)->_work, 2), JAX(JNX(TCBM_tcbNow)->_work, 3), JAX(JNX(TCBM_tcbNow)->_work, 10), 6, 36, 320, 320, 0, 5, 1);
         }
         /* J7577 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) != 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 4) != 0) {
             /* J7578 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 4) = 0;
             /* J7579 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM_iPushCounter, var3);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM_iPushCounter, var3);
             /* J7580 */
             TCBManajer__TKilx(self, var1, var2, var2);
             /* J7581 */
-            TCBManajer_CreateValueObjectB(self, var1, var2, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 6, 36, 320, 320, 0, 5, 1);
+            TCBManajer_CreateValueObjectB(self, var1, var2, JAX(JNX(TCBM_tcbNow)->_work, 2), JAX(JNX(TCBM_tcbNow)->_work, 3), JAX(JNX(TCBM_tcbNow)->_work, 10), 6, 36, 320, 320, 0, 5, 1);
             /* J7582 */
-            TCBManajer_CreateValueObjectB(self, var1, var2, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 6, 36, 370, (320 + 1), 0, 5, 1);
+            TCBManajer_CreateValueObjectB(self, var1, var2, JAX(JNX(TCBM_tcbNow)->_work, 2), JAX(JNX(TCBM_tcbNow)->_work, 3), JAX(JNX(TCBM_tcbNow)->_work, 10), 6, 36, 370, (320 + 1), 0, 5, 1);
         }
         /* J7584 */
         break;
@@ -12347,14 +12347,14 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7593 */
         if (JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->x < JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->x) {
             /* J7594 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J7595 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 1;
         } else {
             /* J7597 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
             /* J7598 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         }
         /* J7601 */
         JNX(TCBM_tcbNow)->md = 553;
@@ -12398,29 +12398,29 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7621 */
         JAX(TCBM_tcbEffect, 3) = TCBManajer__TaskMake(self, var1, 549, 12639);
         /* J7622 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1, 24) = var2;
+        JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 1) = var2;
         /* J7623 */
         JAX(TCBM_tcbEffect, 4) = TCBManajer__TaskMake(self, var1, 549, 12641);
         /* J7624 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 1, 24) = (1 - var3);
+        JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 1) = (1 - var3);
         /* J7625 */
         TCBM_iReqSENo = 18;
         /* J7626 */
         TCBManajer_PushSE(self, var1, 18);
         /* J7627 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) = 6;
+        JAX(JNX(TCBM_tcbNow)->_work, 18) = 6;
         /* J7628 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = 14;
+        JAX(JNX(TCBM_tcbNow)->_work, 19) = 14;
         /* J7629 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
             /* J7630 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 4;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 4;
             /* J7631 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 216;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 216;
             /* J7632 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 2, 24) = 256;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 2) = 256;
             /* J7633 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 3, 24) = 216;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 3) = 216;
             /* J7634 */
             if (var2 == 0) {
                 /* J7635 */
@@ -12435,13 +12435,13 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         } else {
             /* J7642 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2, 24) = 256;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 2) = 256;
             /* J7643 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3, 24) = 216;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 3) = 216;
             /* J7644 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 2, 24) = 4;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 2) = 4;
             /* J7645 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 3, 24) = 216;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 3) = 216;
             /* J7646 */
             if (var2 == 0) {
                 /* J7647 */
@@ -12460,7 +12460,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7656 */
         TCBManajer_CreatePanelSingle(self, var1, 12644, 5, 364, 310, 0, 0, 0);
         /* J7657 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J7658 */
         JNX(TCBM_tcbNow)->md = 554;
         /* J7659 */
@@ -12483,9 +12483,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 556: ;
         /* J7670 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) >= 100) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) >= 100) {
             /* J7671 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
             /* J7672 */
             TCBManajer__TKilx(self, var1, 12626, 12626);
             /* J7673 */
@@ -12528,12 +12528,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7695 */
         if (JAX(TCBM_iPushCounter, 0) >= JAX(TCBM_iPushCounter, 1)) {
             /* J7696 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 1;
         }
         /* J7699 */
         if (JAX(TCBM_iPushCounter, 0) <= JAX(TCBM_iPushCounter, 1)) {
             /* J7700 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4) = 1;
         }
         /* J7703 */
         JNX(TCBM_tcbNow)->md = 559;
@@ -12547,9 +12547,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7708 */
         var2 = TCBM_iPlayerNo;
         /* J7709 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
         /* J7710 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = 220;
+        JAX(JNX(TCBM_tcbNow)->_work, 21) = 220;
         /* J7711 */
         JNX(TCBM_tcbNow)->md = 560;
         /* J7712 */
@@ -12566,9 +12566,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7718 */
         JAX(var11, 21) -= 20;
         /* J7719 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 21) <= 0) {
             /* J7720 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 21) = 0;
             /* J7722 */
             for (var2 = 0; var2 < JAX(TCBM_PlayerCardCount, 0); ++var2) {
                 /* J7723 */
@@ -12607,12 +12607,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J7745 */
                     var5 = JAX(self->CardBattleCardPos, JSHR32(var3, 1));
                     /* J7746 */
-                    TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (11 + var4), 301, 0, (var5 - JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), ((((var3 & 1)) * 80) + 116));
+                    TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (11 + var4), 301, 0, (var5 - JAX(JNX(TCBM_tcbNow)->_work, 21)), ((((var3 & 1)) * 80) + 116));
                 } else {
                     /* J7748 */
                     var5 = JAX(self->CardBattleCardPos, ((JSHR32(var3, 1)) + 4));
                     /* J7749 */
-                    TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (11 + var4), 301, 0, (var5 + JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), ((((var3 & 1)) * 80) + 116));
+                    TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (11 + var4), 301, 0, (var5 + JAX(JNX(TCBM_tcbNow)->_work, 21)), ((((var3 & 1)) * 80) + 116));
                 }
             }
         }
@@ -12631,12 +12631,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7761 */
         if (JAX(TCBM_iPushCounter, 0) >= JAX(TCBM_iPushCounter, 1)) {
             /* J7762 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 1;
         }
         /* J7765 */
         if (JAX(TCBM_iPushCounter, 0) <= JAX(TCBM_iPushCounter, 1)) {
             /* J7766 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4) = 1;
         }
         /* J7769 */
         JNX(TCBM_tcbNow)->md = 564;
@@ -12669,11 +12669,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7785 */
         var3 = TCBM_iPlayerNo;
         /* J7786 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
         /* J7787 */
         if (JAX(TCBM_PlayerCardFormationCount, var2) > 0) {
             /* J7788 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
                 /* J7789 */
                 TCBManajer_CreatePanelSingle(self, var1, 12638, 5, 365, 310, 0, 120, 150);
             } else {
@@ -12684,7 +12684,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7795 */
         if (JAX(TCBM_PlayerCardFormationCount, (1 - var3)) > 0) {
             /* J7796 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 11) == 0) {
                 /* J7797 */
                 TCBManajer_CreatePanelSingle(self, var1, 12638, 5, 365, 310, 0, 120, 150);
             } else {
@@ -12707,7 +12707,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7810 */
         int32_t ** var20 = ((int32_t **)jarr_new2(sizeof(int32_t), 2, 8));
         /* J7811 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) >= JAX(TCBM_PlayerCardFormationCount, 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) >= JAX(TCBM_PlayerCardFormationCount, 1))) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 22) >= JAX(TCBM_PlayerCardFormationCount, 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 22) >= JAX(TCBM_PlayerCardFormationCount, 1))) {
             /* J7812 */
             TCBManajer__TKilx(self, var1, 12634, 12634);
             /* J7813 */
@@ -12731,7 +12731,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J7825 */
             for (var2 = 0; var2 <= 1; ++var2) {
                 /* J7826 */
-                var3 = JAXN(JNX(TCBM_tcbNow)->_work, 22, 24);
+                var3 = JAX(JNX(TCBM_tcbNow)->_work, 22);
                 /* J7827 */
                 if (var3 < JAX(TCBM_PlayerCardFormationCount, var2)) {
                     /* J7828 */
@@ -12785,10 +12785,10 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J7858 */
                         if (JAX(JAX(var20, var2), var3) == 0) {
                             /* J7859 */
-                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (var4 + 11), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
+                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (var4 + 11), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
                         } else {
                             /* J7861 */
-                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (var4 + 22), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
+                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (var4 + 22), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
                         }
                     } else {
                         /* J7864 */
@@ -12796,33 +12796,33 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J7865 */
                         if (JAX(JAX(var20, var2), var3) == 0) {
                             /* J7866 */
-                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (var4 + 11), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
+                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (var4 + 11), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
                         } else {
                             /* J7868 */
-                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var3), (var4 + 22), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
+                            TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var3), (var4 + 22), 301, 0, var5, ((((var3 & 1)) * 80) + 116));
                         }
                     }
                 }
                 /* J7873 */
-                if (JAX(TCBM_PlayerCardFormationCount, var2) > JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)) {
+                if (JAX(TCBM_PlayerCardFormationCount, var2) > JAX(JNX(TCBM_tcbNow)->_work, 22)) {
                     /* J7874 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) == 0) {
                         /* J7875 */
-                        TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, var2), JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)), 12634, 330, 40, 276, 16);
+                        TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, var2), JAX(JNX(TCBM_tcbNow)->_work, 22)), 12634, 330, 40, 276, 16);
                     } else {
                         /* J7877 */
-                        TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, var2), JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)), 12634, 330, 298, 276, 16);
+                        TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, var2), JAX(JNX(TCBM_tcbNow)->_work, 22)), 12634, 330, 298, 276, 16);
                     }
                 }
             }
             /* J7882 */
             var11 = TCBM_iPushCounter;
             /* J7883 */
-            JAX(var11, 0) += TCBManajer_GetCardBattlePointFm(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 22, 24));
+            JAX(var11, 0) += TCBManajer_GetCardBattlePointFm(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 22));
             /* J7884 */
             var11 = TCBM_iPushCounter;
             /* J7885 */
-            JAX(var11, 1) += TCBManajer_GetCardBattlePointFm(self, var1, 1, JAXN(JNX(TCBM_tcbNow)->_work, 22, 24));
+            JAX(var11, 1) += TCBManajer_GetCardBattlePointFm(self, var1, 1, JAX(JNX(TCBM_tcbNow)->_work, 22));
             /* J7886 */
             TCBM_iReqSENo = 18;
             /* J7887 */
@@ -12851,12 +12851,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J7900 */
         if (JAX(TCBM_iPushCounter, 0) >= JAX(TCBM_iPushCounter, 1)) {
             /* J7901 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 3))->_work, 4) = 1;
         }
         /* J7904 */
         if (JAX(TCBM_iPushCounter, 0) <= JAX(TCBM_iPushCounter, 1)) {
             /* J7905 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 4))->_work, 4) = 1;
         }
         /* J7908 */
         JNX(TCBM_tcbNow)->md = 570;
@@ -12899,7 +12899,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J7931 */
                 var6 = JAX(self->CardBattleCardPos, ((JSHL32(var15, 2)) + (JSHR32(var5, 1))));
                 /* J7932 */
-                TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 18), 24) + var5), (var17 + var7), 301, 0, var6, ((((var5 & 1)) * 80) + 116));
+                TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 18)) + var5), (var17 + var7), 301, 0, var6, ((((var5 & 1)) * 80) + 116));
             }
         }
         /* J7936 */
@@ -13005,7 +13005,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J7995 */
                 var7 = JAX(self->CardBattleCardPos, ((JSHL32(var15, 2)) + (JSHR32(var5, 1))));
                 /* J7996 */
-                TCBManajer_CreatePanelSingle(self, var1, 12633, (JAXN(JNX(TCBM_tcbNow)->_work, (var3 + 18), 24) + var5), (var18 + var6), 301, 0, var7, ((((var5 & 1)) * 80) + 116));
+                TCBManajer_CreatePanelSingle(self, var1, 12633, (JAX(JNX(TCBM_tcbNow)->_work, (var3 + 18)) + var5), (var18 + var6), 301, 0, var7, ((((var5 & 1)) * 80) + 116));
             }
         }
         /* J8000 */
@@ -13063,7 +13063,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J8031 */
                     var7 = JAX(self->CardBattleCardPos, ((JSHL32(var15, 2)) + (JSHR32(var5, 1))));
                     /* J8032 */
-                    TCBManajer_CreatePanelSingle(self, var1, 12632, (JAXN(JNX(TCBM_tcbNow)->_work, (var3 + 18), 24) + var5), (var18 + var6), 301, 0, var7, ((((var5 & 1)) * 80) + 116));
+                    TCBManajer_CreatePanelSingle(self, var1, 12632, (JAX(JNX(TCBM_tcbNow)->_work, (var3 + 18)) + var5), (var18 + var6), 301, 0, var7, ((((var5 & 1)) * 80) + 116));
                 }
             }
         }
@@ -13093,7 +13093,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8050 */
         var2 = TCBM_iPlayerNo;
         /* J8051 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = (-200);
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = (-200);
         /* J8052 */
         TCBManajer__TKilx(self, var1, 12633, 12634);
         /* J8053 */
@@ -13101,12 +13101,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8054 */
             if (JNX(JNX(JAX(TCBM_tcbPlayer, 0))->obj)->x < JNX(JNX(JAX(TCBM_tcbPlayer, 1))->obj)->x) {
                 /* J8055 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = (-200);
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = (-200);
                 /* J8056 */
                 TCBManajer_CreatePanelSingle(self, var1, 12634, 3, 78, 430, 0, (-120), 40);
             } else {
                 /* J8058 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 200;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 200;
                 /* J8059 */
                 TCBManajer_CreatePanelSingle(self, var1, 12634, 3, 79, 430, 16, 360, 40);
             }
@@ -13134,9 +13134,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8074 */
             JAX(var11, 22) += 20;
             /* J8075 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
                 /* J8076 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
                 /* J8077 */
                 JNX(TCBM_tcbNow)->md = 583;
                 /* J8078 */
@@ -13145,20 +13145,20 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_Voice(self, var1, 0, 0, 10);
             }
             /* J8082 */
-            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 320, 201, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 280), 220);
+            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 320, 201, 0, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 280), 220);
             /* J8083 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20) = 1;
             /* J8084 */
-            TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 321, 201, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 280), 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 321, 201, 0, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 280), 220);
         } else {
             /* J8086 */
             var11 = JNX(TCBM_tcbNow)->_work;
             /* J8087 */
             JAX(var11, 22) -= 20;
             /* J8088 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) < 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) < 0) {
                 /* J8089 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
                 /* J8090 */
                 JNX(TCBM_tcbNow)->md = 583;
                 /* J8091 */
@@ -13167,11 +13167,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_Voice(self, var1, 0, 0, 10);
             }
             /* J8095 */
-            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 320, 201, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 200), 220);
+            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 320, 201, 16, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 200), 220);
             /* J8096 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20, 24) = 1;
+            JAX(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20) = 1;
             /* J8097 */
-            TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 321, 201, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 200), 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12633, 3, 321, 201, 16, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 200), 220);
         }
         /* J8099 */
         break;
@@ -13193,12 +13193,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8109 */
             if (JNX(JNX(JAX(TCBM_tcbPlayer, 1))->obj)->x < JNX(JNX(JAX(TCBM_tcbPlayer, 0))->obj)->x) {
                 /* J8110 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = (-200);
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = (-200);
                 /* J8111 */
                 TCBManajer_CreatePanelSingle(self, var1, 12634, 4, 78, 430, 0, (-120), 40);
             } else {
                 /* J8113 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 200;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 200;
                 /* J8114 */
                 TCBManajer_CreatePanelSingle(self, var1, 12634, 4, 79, 430, 16, 360, 40);
             }
@@ -13226,9 +13226,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8129 */
             JAX(var11, 22) += 20;
             /* J8130 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
                 /* J8131 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
                 /* J8132 */
                 JNX(TCBM_tcbNow)->md = 586;
                 /* J8133 */
@@ -13237,20 +13237,20 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_Voice(self, var1, 0, 1, 10);
             }
             /* J8137 */
-            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 320, 201, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 280), 220);
+            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 320, 201, 0, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 280), 220);
             /* J8138 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20, 24) = 2;
+            JAX(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20) = 2;
             /* J8139 */
-            TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 321, 201, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 280), 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 321, 201, 0, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 280), 220);
         } else {
             /* J8141 */
             var11 = JNX(TCBM_tcbNow)->_work;
             /* J8142 */
             JAX(var11, 22) -= 20;
             /* J8143 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) < 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) < 0) {
                 /* J8144 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
                 /* J8145 */
                 JNX(TCBM_tcbNow)->md = 586;
                 /* J8146 */
@@ -13259,11 +13259,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_Voice(self, var1, 0, 1, 10);
             }
             /* J8150 */
-            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 320, 201, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 200), 220);
+            JAX(TCBM_tcbEffect, 20) = TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 320, 201, 16, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 200), 220);
             /* J8151 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20, 24) = 2;
+            JAX(JNX(JAX(TCBM_tcbEffect, 20))->_work, 20) = 2;
             /* J8152 */
-            TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 321, 201, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 200), 220);
+            TCBManajer_CreatePanelSingle(self, var1, 12633, 4, 321, 201, 16, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 200), 220);
         }
         /* J8154 */
         break;
@@ -13368,9 +13368,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8210 */
             if (JAX(TCBM_iPushCounter, var3) > JAX(TCBM_iPushCounter, var4)) {
                 /* J8211 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var3;
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = var3;
                 /* J8212 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var4;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var4;
                 /* J8213 */
                 var11 = TCBM_PlayerEventFlag;
                 /* J8214 */
@@ -13381,9 +13381,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JAX(var11, var4) |= 4;
             } else {
                 /* J8218 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var4;
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = var4;
                 /* J8219 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var3;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var3;
                 /* J8220 */
                 var11 = TCBM_PlayerEventFlag;
                 /* J8221 */
@@ -13416,9 +13416,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 590: ;
         /* J8240 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8241 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8242 */
         TCBManajer__TKilx(self, var1, 12625, 12625);
         /* J8243 */
@@ -13426,24 +13426,24 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8244 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J8245 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J8246 */
             JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 283, 205, 0, 200, 220);
             /* J8247 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (var3 + 1);
             /* J8248 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 283, 205, 16, 280, 220);
             /* J8249 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         } else {
             /* J8251 */
             JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 283, 205, 16, 280, 220);
             /* J8252 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (var3 + 1);
             /* J8253 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 283, 205, 0, 200, 220);
             /* J8254 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         }
         /* J8257 */
         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 381, 207, 0, 220, 140);
@@ -13469,22 +13469,22 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 593: ;
         /* J8270 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8271 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8272 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J8273 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var2) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var2) {
             /* J8274 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 307, 205, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 307, 205, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
             /* J8275 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         } else {
             /* J8277 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 307, 205, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var2 + 3), 307, 205, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
             /* J8278 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         }
         /* J8281 */
         TCBManajer_LIFE_DEC(self, var1, var2, TCBManajer_EventDamage(self, var1, 1, var3, var2));
@@ -13503,9 +13503,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 595: ;
         /* J8290 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8291 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8292 */
         TCBM_iCameraLock = 4;
         /* J8293 */
@@ -13525,7 +13525,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8300 */
         JAX(TCBM_DamageOldType, var2) = JAX(TCBM_DamageType, var2);
         /* J8301 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J8302 */
             JAX(TCBM_PlayerXPos, var3) = (TCBM_iBackXPos + 7864320);
             /* J8303 */
@@ -13581,9 +13581,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 597: ;
         /* J8332 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8333 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8334 */
         TCBM_iBackShakeType = 2;
         /* J8335 */
@@ -13608,9 +13608,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 600: ;
         /* J8347 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8348 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8349 */
         TCBM_iMarkVisible = 0;
         /* J8350 */
@@ -13625,23 +13625,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 601: ;
         /* J8356 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8357 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8358 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J8359 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 282, 205, 0, 200, 220);
             /* J8360 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
         } else {
             /* J8362 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 282, 205, 16, 280, 220);
             /* J8363 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
         }
         /* J8366 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
         /* J8367 */
         JNX(TCBM_tcbNow)->md = 602;
         /* J8368 */
@@ -13650,15 +13650,15 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 602: ;
         /* J8371 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8372 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8373 */
         var6 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x, 16);
         /* J8374 */
         var7 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J8375 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J8376 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J8377 */
@@ -13669,11 +13669,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8381 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J8382 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J8383 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J8384 */
-                    var8 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var8 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J8385 */
                     var3 = var4;
                     /* J8386 */
@@ -13682,19 +13682,19 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J8390 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J8391 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 0, 205, 0, (var6 + var3), (var7 + var8));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J8393 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 1, 205, 0, (var6 + var3), (var7 + var8));
                     }
                     /* J8396 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J8397 */
                     TCBM_EventHitStop = 1;
                     /* J8398 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J8399 */
                     TCBM_iEventBackScroll = false;
                     /* J8400 */
@@ -13704,12 +13704,12 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J8402 */
                     TCBManajer__TKilx(self, var1, 12628, 12628);
                     /* J8403 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                         /* J8404 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var5 + 3), 333, 206, 16, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var5 + 3), 333, 206, 16, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     } else {
                         /* J8406 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var5 + 3), 333, 206, 0, 240, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var5 + 3), 333, 206, 0, 240, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + 1);
                     }
                 }
             }
@@ -13725,18 +13725,18 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 603: ;
         /* J8418 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8419 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8420 */
         TCBManajer__TKilx(self, var1, 12628, 12629);
         /* J8421 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var2) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var2) {
             /* J8422 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 286, 205, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 286, 205, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         } else {
             /* J8424 */
-            JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 286, 205, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 286, 205, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         }
         /* J8427 */
         JNX(TCBM_tcbNow)->md = 604;
@@ -13751,9 +13751,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 605: ;
         /* J8434 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8435 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8436 */
         TCBM_iCameraLock = 4;
         /* J8437 */
@@ -13793,9 +13793,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 607: ;
         /* J8456 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8457 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8458 */
         TCBM_iBackShakeType = 2;
         /* J8459 */
@@ -13824,9 +13824,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 610: ;
         /* J8473 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8474 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8475 */
         TCBM_iMarkVisible = 0;
         /* J8476 */
@@ -13841,20 +13841,20 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 611: ;
         /* J8482 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8483 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8484 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J8485 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 283, 205, 0, 200, 220);
             /* J8486 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         } else {
             /* J8488 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12627, (var3 + 3), 283, 205, 16, 280, 220);
             /* J8489 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (var3 + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (var3 + 1);
         }
         /* J8492 */
         JNX(TCBM_tcbNow)->md = 612;
@@ -13864,15 +13864,15 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 612: ;
         /* J8496 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8497 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8498 */
         var5 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x, 16);
         /* J8499 */
         var6 = JSHR32(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y, 16);
         /* J8500 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) > 0) {
             /* J8501 */
             var12 = JNX(TCBM_tcbNow)->_work;
             /* J8502 */
@@ -13881,11 +13881,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8504 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->iHitNum; ++var2) {
                 /* J8505 */
-                if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                     /* J8506 */
-                    var4 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var4 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 1));
                     /* J8507 */
-                    var9 = JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2), 50);
+                    var9 = JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 2));
                     /* J8508 */
                     var3 = var4;
                     /* J8509 */
@@ -13894,26 +13894,26 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var3 = (var4 * (-1));
                     }
                     /* J8513 */
-                    if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 50) {
+                    if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 50) {
                         /* J8514 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 0, 206, (JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->wObjFlag & 16), (var5 + var3), (var6 + var9));
-                    } else if (JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1, 4) == 100) {
+                    } else if (JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->OptData, 1) == 100) {
                         /* J8516 */
                         TCBManajer_CreatePanelSingle(self, var1, 12629, 5, 1, 206, (JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->wObjFlag & 16), (var5 + var3), (var6 + var9));
                     }
                     /* J8519 */
-                    JAXN(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0), 50) = (-1);
+                    JAX(JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->hit, ((var2 * 5) + 0)) = (-1);
                     /* J8520 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 22) = 6;
                     /* J8521 */
                     TCBManajer__TKilx(self, var1, 12628, 12628);
                     /* J8522 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var8) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var8) {
                         /* J8523 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var7 + 3), 333, 206, 16, 280, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var7 + 3), 333, 206, 16, 280, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
                     } else {
                         /* J8525 */
-                        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var7 + 3), 333, 206, 0, 200, 220))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+                        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12628, (var7 + 3), 333, 206, 0, 200, 220))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
                     }
                 }
             }
@@ -13929,22 +13929,22 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 613: ;
         /* J8537 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8538 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8539 */
         TCBManajer__TKilx(self, var1, 12628, 12628);
         /* J8540 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var2) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var2) {
             /* J8541 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 16, 280, 220);
             /* J8542 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         } else {
             /* J8544 */
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12628, (var3 + 3), 307, 205, 0, 200, 220);
             /* J8545 */
-            JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 1);
+            JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(JNX(TCBM_tcbNow)->_work, 14) + 1);
         }
         /* J8548 */
         TCBManajer_LIFE_DEC(self, var1, var3, TCBManajer_EventDamage(self, var1, 1, var2, var3));
@@ -13961,9 +13961,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 615: ;
         /* J8556 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J8557 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8558 */
         TCBM_iCameraLock = 4;
         /* J8559 */
@@ -13975,23 +13975,23 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8562 */
         var16 = TCBManajer__TaskMake(self, var1, 456, 12624);
         /* J8563 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == var3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == var3) {
             /* J8564 */
-            JAXN(JNX(var16)->_work, 0, 24) = 1;
+            JAX(JNX(var16)->_work, 0) = 1;
         } else {
             /* J8566 */
-            JAXN(JNX(var16)->_work, 0, 24) = 0;
+            JAX(JNX(var16)->_work, 0) = 0;
         }
         /* J8569 */
-        JAXN(JNX(var16)->_work, 1, 24) = var3;
+        JAX(JNX(var16)->_work, 1) = var3;
         /* J8570 */
-        JAXN(JNX(var16)->_work, 2, 24) = var2;
+        JAX(JNX(var16)->_work, 2) = var2;
         /* J8571 */
-        JAXN(JNX(var16)->_work, 3, 24) = 150;
+        JAX(JNX(var16)->_work, 3) = 150;
         /* J8572 */
-        JAXN(JNX(var16)->_work, 20, 24) = TCBManajer_GetCardAddAtack(self, var1, var3);
+        JAX(JNX(var16)->_work, 20) = TCBManajer_GetCardAddAtack(self, var1, var3);
         /* J8573 */
-        JAXN(JNX(var16)->_work, 21, 24) = 0;
+        JAX(JNX(var16)->_work, 21) = 0;
         /* J8574 */
         TCBM__cameraPrio = 0;
         /* J8575 */
@@ -14004,9 +14004,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8579 */
         JAX(TCBM_iPushCounter, 0) = 0;
         /* J8580 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = (-1);
         /* J8581 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
         /* J8582 */
         JNX(TCBM_tcbNow)->md = 617;
         /* J8583 */
@@ -14017,17 +14017,17 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8586 */
         var2 = (JNX(TCBM_tcbNow)->prio + 1);
         /* J8587 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J8588 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J8589 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) != JAX(TCBM_iPushCounter, 0)) || (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) != JAX(TCBM_iPushCounter, 1))) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 0) != JAX(TCBM_iPushCounter, 0)) || (JAX(JNX(TCBM_tcbNow)->_work, 1) != JAX(TCBM_iPushCounter, 1))) {
             /* J8590 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JAX(TCBM_iPushCounter, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = JAX(TCBM_iPushCounter, 0);
             /* J8591 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JAX(TCBM_iPushCounter, 1);
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = JAX(TCBM_iPushCounter, 1);
             /* J8592 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 4) == 0) {
                 /* J8593 */
                 TCBManajer__TKilx(self, var1, var2, var2);
                 /* J8594 */
@@ -14061,7 +14061,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8610 */
         JAX(TCBM_iPushCounter, 1) = 0;
         /* J8611 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 40;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 40;
         /* J8612 */
         JNX(TCBM_tcbNow)->md = 619;
         /* J8613 */
@@ -14074,9 +14074,9 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8617 */
         var10002 = (JAX(var12, 0)--);
         /* J8618 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) <= 0) {
             /* J8619 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 147) + (JAX(JNX(self->pGameData)->piGameDataXSize, 147) * 0)) + JAX(TCBM_CPULevel, 1))) + (JAX(TCBM_CPURand, 0) % 6));
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 147) + (JAX(JNX(self->pGameData)->piGameDataXSize, 147) * 0)) + JAX(TCBM_CPULevel, 1))) + (JAX(TCBM_CPURand, 0) % 6));
             /* J8620 */
             var12 = TCBM_iPushCounter;
             /* J8621 */
@@ -14086,11 +14086,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 620: ;
         /* J8625 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J8626 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J8627 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JMOD32(JAX(TCBM_CPURand, 0), JAX(JNX(self->pGameData)->piGameDataYSize, 148));
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = JMOD32(JAX(TCBM_CPURand, 0), JAX(JNX(self->pGameData)->piGameDataYSize, 148));
         /* J8628 */
         JNX(TCBM_tcbNow)->md = 621;
         /* J8629 */
@@ -14119,21 +14119,21 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8644 */
             var16 = TCBManajer__TaskMake(self, var1, 623, 13635);
             /* J8645 */
-            JAXN(JNX(var16)->_work, 2, 24) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + ((((JSHL32(var3, 2)) + 1)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + ((((JSHL32(var3, 2)) + 1)) * 2))) & 255))));
+            JAX(JNX(var16)->_work, 2) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + ((((JSHL32(var3, 2)) + 1)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + ((((JSHL32(var3, 2)) + 1)) * 2))) & 255))));
             /* J8646 */
-            JAXN(JNX(var16)->_work, 3, 24) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 1)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 1)) * 2))) & 255))));
+            JAX(JNX(var16)->_work, 3) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 1)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 1)) * 2))) & 255))));
             /* J8647 */
-            JAXN(JNX(var16)->_work, 4, 24) = (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 2)) * 2))) & 255)))) + 1);
+            JAX(JNX(var16)->_work, 4) = (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 2)) * 2))) & 255)))) + 1);
             /* J8648 */
-            JAXN(JNX(var16)->_work, 5, 24) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 3)) * 2))) & 255))));
+            JAX(JNX(var16)->_work, 5) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 156) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 156))) + (((((JSHL32(var3, 2)) + 1) + 3)) * 2))) & 255))));
             /* J8649 */
-            JAXN(JNX(var16)->_work, 6, 24) = (var3 + 3);
+            JAX(JNX(var16)->_work, 6) = (var3 + 3);
             /* J8650 */
-            JAXN(JNX(var16)->_work, 7, 24) = 0;
+            JAX(JNX(var16)->_work, 7) = 0;
             /* J8651 */
-            if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 148) + (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 148))) + var2)) > 0) {
+            if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 148) + (JAX(JNX(TCBM_tcbNow)->_work, 12) * JAX(JNX(self->pGameData)->piGameDataXSize, 148))) + var2)) > 0) {
                 /* J8652 */
-                JAXN(JNX(var16)->_work, 7, 24) = 1;
+                JAX(JNX(var16)->_work, 7) = 1;
             }
             /* J8655 */
             var11 = JNX(TCBM_tcbNow)->_work;
@@ -14158,20 +14158,20 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 623: ;
         /* J8669 */
-        TCBManajer__TLoop(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 624);
+        TCBManajer__TLoop(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4), 624);
         /* J8670 */
         break;
     case 624: ;
         /* J8672 */
-        var2 = (JNX(TCBM_tcbNow)->prio + JAXN(JNX(TCBM_tcbNow)->_work, 6, 24));
+        var2 = (JNX(TCBM_tcbNow)->prio + JAX(JNX(TCBM_tcbNow)->_work, 6));
         /* J8673 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J8674 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J8675 */
         TCBManajer__TKilx(self, var1, var2, var2);
         /* J8676 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 0) {
             /* J8677 */
             TCBManajer_CreatePanelSingle(self, var1, var2, 5, 278, 12298, 0, var3, var4);
         } else {
@@ -14188,11 +14188,11 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8686 */
         var3 = TCBM_iPlayerNo;
         /* J8687 */
-        var6 = (JNX(TCBM_tcbNow)->prio + JAXN(JNX(TCBM_tcbNow)->_work, 6, 24));
+        var6 = (JNX(TCBM_tcbNow)->prio + JAX(JNX(TCBM_tcbNow)->_work, 6));
         /* J8688 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J8689 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J8690 */
         var11 = JNX(TCBM_tcbNow)->_work;
         /* J8691 */
@@ -14202,7 +14202,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8694 */
             if (((((JAX(TCBM_TouchesStatus, var2) != 0) && (JAX(TCBM_TouchesXPos, var2) >= var4)) && (JAX(TCBM_TouchesXPos, var2) <= (var4 + 64))) && (JAX(TCBM_TouchesYPos, var2) >= var5)) && (JAX(TCBM_TouchesYPos, var2) <= (var5 + 64))) {
                 /* J8695 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 0) {
                     /* J8696 */
                     var11 = TCBM_iPushCounter;
                     /* J8697 */
@@ -14216,7 +14216,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J8703 */
                 TCBManajer__TKilx(self, var1, var6, var6);
                 /* J8704 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 0) {
                     /* J8705 */
                     TCBManajer_CreatePanelSingle(self, var1, var6, 5, 279, 12298, 0, var4, var5);
                 } else {
@@ -14232,7 +14232,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J8716 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) < 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 5) < 0) {
             /* J8717 */
             TCBManajer__TKilx(self, var1, var6, var6);
             /* J8718 */
@@ -14249,7 +14249,7 @@ void TCBManajer_Game10(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 627: ;
         /* J8726 */
-        var2 = (JNX(TCBM_tcbNow)->prio + JAXN(JNX(TCBM_tcbNow)->_work, 6, 24));
+        var2 = (JNX(TCBM_tcbNow)->prio + JAX(JNX(TCBM_tcbNow)->_work, 6));
         /* J8727 */
         TCBManajer__TKilx(self, var1, var2, var2);
         /* J8728 */
@@ -14297,7 +14297,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8754 */
             TCBManajer_CreatePanelSingle(self, var1, 4106, 0, 177, (24576 + 3), 0, 0, 216);
             /* J8755 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 4;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 4;
         } else {
             /* J8757 */
             TCBManajer_CreatePanelSingle(self, var1, 4106, 0, 171, (24576 + 3), 0, 0, 48);
@@ -14306,10 +14306,10 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8759 */
             TCBManajer_CreatePanelSingle(self, var1, 4106, 0, 177, (24576 + 3), 0, 0, 160);
             /* J8760 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 3;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 3;
         }
         /* J8763 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = (-1);
         /* J8764 */
         JNX(TCBM_tcbNow)->md = 847;
         /* J8765 */
@@ -14340,11 +14340,11 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8780 */
             var3 = 48;
             /* J8782 */
-            for (var2 = 0; var2 < JAXN(JNX(TCBM_tcbNow)->_work, 11, 24); ++var2) {
+            for (var2 = 0; var2 < JAX(JNX(TCBM_tcbNow)->_work, 11); ++var2) {
                 /* J8783 */
                 if (((((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesXPos, 0) < 480)) && (JAX(TCBM_TouchesYPos, 0) > var3)) && (JAX(TCBM_TouchesYPos, 0) < (var3 + 56))) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                     /* J8784 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 10) = var2;
                     /* J8785 */
                     TCBM_iReqSENo = 0;
                     /* J8786 */
@@ -14360,19 +14360,19 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var3 += 56;
             }
             /* J8795 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) >= 0) {
                 /* J8796 */
                 TCBManajer__TKilx(self, var1, (4106 + 1), (4106 + 1));
                 /* J8797 */
                 if (TCBM_iPlayMode == 2) {
                     /* J8798 */
-                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 1)) + 170), (24576 + 3), 0, 0, ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) * 56) + 48));
-                } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 2) {
+                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 10), 1)) + 170), (24576 + 3), 0, 0, ((JAX(JNX(TCBM_tcbNow)->_work, 10) * 56) + 48));
+                } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 2) {
                     /* J8800 */
-                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, 176, (24576 + 3), 0, 0, ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) * 56) + 48));
+                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, 176, (24576 + 3), 0, 0, ((JAX(JNX(TCBM_tcbNow)->_work, 10) * 56) + 48));
                 } else {
                     /* J8802 */
-                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 1)) + 170), (24576 + 3), 0, 0, ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) * 56) + 48));
+                    TCBManajer_CreatePanelSingle(self, var1, (4106 + 1), 0, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 10), 1)) + 170), (24576 + 3), 0, 0, ((JAX(JNX(TCBM_tcbNow)->_work, 10) * 56) + 48));
                 }
             }
         }
@@ -14389,7 +14389,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J8812 */
         TCBM_bTaskSkip = true;
         /* J8813 */
-        switch (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) {
+        switch (JAX(JNX(TCBM_tcbNow)->_work, 10)) {
         case 0: ;
             /* J8815 */
             JNX(TCBM_tcbNow)->md = 357;
@@ -14457,10 +14457,10 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8852 */
             var3 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J8853 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J8856 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J8857 */
         TCBManajer_CreatePanelSingle(self, var1, var3, 0, 274, (var2 + 5), 0, 0, 0);
         /* J8858 */
@@ -14479,7 +14479,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 851: ;
         /* J8866 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J8867 */
         if (TCBM_bPause) {
             /* J8868 */
@@ -14492,7 +14492,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8872 */
             var3 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J8873 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J8876 */
         if (TCBManajer_CheckBack(self, var1, 100000, 100000, JAX(TCBM_TouchesStatus, 0))) {
@@ -14501,7 +14501,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8878 */
             TCBManajer_PushSE(self, var1, 0);
             /* J8879 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J8880 */
             JNX(TCBM_tcbNow)->md = 852;
             /* J8881 */
@@ -14518,7 +14518,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J8888 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J8889 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var4;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var4;
                     /* J8890 */
                     JNX(TCBM_tcbNow)->md = 852;
                     /* J8891 */
@@ -14531,11 +14531,11 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J8899 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J8900 */
             TCBManajer__TKilx(self, var1, var3, var3);
             /* J8901 */
-            TCBManajer_CreatePanelSingle(self, var1, var3, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (var2 + 5), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, var3, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (var2 + 5), 0, 0, 0);
         }
         /* J8903 */
         break;
@@ -14558,10 +14558,10 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8915 */
             var2 = JNX(TCBM_tcbNow)->prio;
             /* J8916 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J8919 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J8920 */
             if (TCBM_bPause) {
                 /* J8921 */
@@ -14609,7 +14609,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8947 */
             var3 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J8948 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J8951 */
         JAX(TCBM_iSoundVolume, 0) = (JAX(TCBM_ConfigData, 2) & 255);
@@ -14665,7 +14665,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J8980 */
             var2 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J8981 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J8984 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
@@ -14699,13 +14699,13 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J9001 */
                 if (((((JAX(TCBM_TouchesXPos, 0) > (var6 + 149)) && (JAX(TCBM_TouchesXPos, 0) < ((var6 + 149) + 32))) && (JAX(TCBM_TouchesYPos, 0) > var5)) && (JAX(TCBM_TouchesYPos, 0) < (var5 + 32))) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                     /* J9002 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var4;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var4;
                     /* J9003 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = (JAX(TCBM_TouchesXPos, 0) - 149);
+                    JAX(JNX(TCBM_tcbNow)->_work, 15) = (JAX(TCBM_TouchesXPos, 0) - 149);
                     /* J9004 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = var6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 16) = var6;
                     /* J9005 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 16, 24);
+                    JAX(JNX(TCBM_tcbNow)->_work, 17) = JAX(JNX(TCBM_tcbNow)->_work, 16);
                     /* J9006 */
                     JNX(TCBM_tcbNow)->md = 856;
                     /* J9007 */
@@ -14759,16 +14759,16 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9037 */
             var2 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J9038 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J9041 */
         if ((JAX(TCBM_TouchesYPosGame, 0) <= 0) && (JAX(TCBM_TouchesXPos, 0) <= 0)) {
             /* J9042 */
-            JAX(TCBM_iSoundVolume, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) = ((JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) * 100) / 208);
+            JAX(TCBM_iSoundVolume, JAX(JNX(TCBM_tcbNow)->_work, 14)) = ((JAX(JNX(TCBM_tcbNow)->_work, 17) * 100) / 208);
             /* J9043 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
                 /* J9044 */
-                JAX(TCBM_ConfigData, 2) = ((int8_t)((JAX(TCBM_iSoundVolume, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) & 255)));
+                JAX(TCBM_ConfigData, 2) = ((int8_t)((JAX(TCBM_iSoundVolume, JAX(JNX(TCBM_tcbNow)->_work, 14)) & 255)));
                 /* J9045 */
                 TCBM_iPlayBGMNo = TCBM_iPlayBGMNo;
                 /* J9046 */
@@ -14782,27 +14782,27 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
             /* J9053 */
-            var4 = ((JAX(TCBM_TouchesXPos, 0) - 149) - JAXN(JNX(TCBM_tcbNow)->_work, 15, 24));
+            var4 = ((JAX(TCBM_TouchesXPos, 0) - 149) - JAX(JNX(TCBM_tcbNow)->_work, 15));
             /* J9054 */
             if (var4 != 0) {
                 /* J9055 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) + var4);
+                JAX(JNX(TCBM_tcbNow)->_work, 17) = (JAX(JNX(TCBM_tcbNow)->_work, 16) + var4);
                 /* J9056 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) < 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 17) < 0) {
                     /* J9057 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 17) = 0;
                 }
                 /* J9060 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) > 208) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 17) > 208) {
                     /* J9061 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 208;
+                    JAX(JNX(TCBM_tcbNow)->_work, 17) = 208;
                 }
                 /* J9064 */
-                TCBManajer__TKilx(self, var1, ((var2 + 2) + JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)), ((var2 + 2) + JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)));
+                TCBManajer__TKilx(self, var1, ((var2 + 2) + JAX(JNX(TCBM_tcbNow)->_work, 14)), ((var2 + 2) + JAX(JNX(TCBM_tcbNow)->_work, 14)));
                 /* J9065 */
-                TCBManajer_CreatePanel(self, var1, ((var2 + 2) + JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)), 4096, 65517, (var3 + 4), 0, 9764864, JSHL32(((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 32) + 96), 16), 0, 0, 0, 0, 0, 0, JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 17, 24), 16), 196608);
+                TCBManajer_CreatePanel(self, var1, ((var2 + 2) + JAX(JNX(TCBM_tcbNow)->_work, 14)), 4096, 65517, (var3 + 4), 0, 9764864, JSHL32(((JAX(JNX(TCBM_tcbNow)->_work, 14) * 32) + 96), 16), 0, 0, 0, 0, 0, 0, JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 17), 16), 196608);
                 /* J9066 */
-                TCBManajer_CreatePanelSingle(self, var1, ((var2 + 2) + JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)), 0, 98, (var3 + 5), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 149), ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 32) + 96));
+                TCBManajer_CreatePanelSingle(self, var1, ((var2 + 2) + JAX(JNX(TCBM_tcbNow)->_work, 14)), 0, 98, (var3 + 5), 0, (JAX(JNX(TCBM_tcbNow)->_work, 17) + 149), ((JAX(JNX(TCBM_tcbNow)->_work, 14) * 32) + 96));
             }
         }
         /* J9069 */
@@ -14867,7 +14867,7 @@ void TCBManajer_Game11(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J9106 */
                 var2 = (JNX(TCBM_tcbNow)->prio + 1);
                 /* J9107 */
-                var3 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+                var3 = JAX(JNX(TCBM_tcbNow)->_work, 1);
             }
             /* J9110 */
             TCBManajer__FILESave(self, var1);
@@ -15100,19 +15100,19 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9251 */
         JAX(var18, 0) = var7;
         /* J9252 */
-        JAXN(JNX(var7)->_work, 0, 24) = 1;
+        JAX(JNX(var7)->_work, 0) = 1;
         /* J9253 */
-        JAXN(JNX(var7)->_work, 1, 24) = 0;
+        JAX(JNX(var7)->_work, 1) = 0;
         /* J9254 */
-        JAXN(JNX(var7)->_work, 2, 24) = 12288;
+        JAX(JNX(var7)->_work, 2) = 12288;
         /* J9255 */
-        JAXN(JNX(var7)->_work, 3, 24) = 2;
+        JAX(JNX(var7)->_work, 3) = 2;
         /* J9256 */
-        JAXN(JNX(var7)->_work, 4, 24) = (-256);
+        JAX(JNX(var7)->_work, 4) = (-256);
         /* J9257 */
-        JAXN(JNX(var7)->_work, 5, 24) = (-40);
+        JAX(JNX(var7)->_work, 5) = (-40);
         /* J9258 */
-        JAXN(JNX(var7)->_work, 6, 24) = 0;
+        JAX(JNX(var7)->_work, 6) = 0;
         /* J9259 */
         TCB ** var15 = TCBM_tcbEffect;
         /* J9260 */
@@ -15120,19 +15120,19 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9261 */
         JAX(var15, 2) = var13;
         /* J9262 */
-        JAXN(JNX(var13)->_work, 0, 24) = 1;
+        JAX(JNX(var13)->_work, 0) = 1;
         /* J9263 */
-        JAXN(JNX(var13)->_work, 1, 24) = 0;
+        JAX(JNX(var13)->_work, 1) = 0;
         /* J9264 */
-        JAXN(JNX(var13)->_work, 2, 24) = 12288;
+        JAX(JNX(var13)->_work, 2) = 12288;
         /* J9265 */
-        JAXN(JNX(var13)->_work, 3, 24) = 1;
+        JAX(JNX(var13)->_work, 3) = 1;
         /* J9266 */
-        JAXN(JNX(var13)->_work, 4, 24) = (-256);
+        JAX(JNX(var13)->_work, 4) = (-256);
         /* J9267 */
-        JAXN(JNX(var13)->_work, 5, 24) = 60;
+        JAX(JNX(var13)->_work, 5) = 60;
         /* J9268 */
-        JAXN(JNX(var13)->_work, 6, 24) = 0;
+        JAX(JNX(var13)->_work, 6) = 0;
         /* J9269 */
         var18 = TCBM_tcbEffect;
         /* J9270 */
@@ -15140,19 +15140,19 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9271 */
         JAX(var18, 3) = var7;
         /* J9272 */
-        JAXN(JNX(var7)->_work, 0, 24) = 1;
+        JAX(JNX(var7)->_work, 0) = 1;
         /* J9273 */
-        JAXN(JNX(var7)->_work, 1, 24) = 0;
+        JAX(JNX(var7)->_work, 1) = 0;
         /* J9274 */
-        JAXN(JNX(var7)->_work, 2, 24) = 12289;
+        JAX(JNX(var7)->_work, 2) = 12289;
         /* J9275 */
-        JAXN(JNX(var7)->_work, 3, 24) = 2;
+        JAX(JNX(var7)->_work, 3) = 2;
         /* J9276 */
-        JAXN(JNX(var7)->_work, 4, 24) = 255;
+        JAX(JNX(var7)->_work, 4) = 255;
         /* J9277 */
-        JAXN(JNX(var7)->_work, 5, 24) = (-40);
+        JAX(JNX(var7)->_work, 5) = (-40);
         /* J9278 */
-        JAXN(JNX(var7)->_work, 6, 24) = 0;
+        JAX(JNX(var7)->_work, 6) = 0;
         /* J9279 */
         var18 = TCBM_tcbEffect;
         /* J9280 */
@@ -15160,23 +15160,23 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9281 */
         JAX(var18, 4) = var11;
         /* J9282 */
-        JAXN(JNX(var11)->_work, 0, 24) = 1;
+        JAX(JNX(var11)->_work, 0) = 1;
         /* J9283 */
-        JAXN(JNX(var11)->_work, 1, 24) = 0;
+        JAX(JNX(var11)->_work, 1) = 0;
         /* J9284 */
-        JAXN(JNX(var11)->_work, 2, 24) = 12289;
+        JAX(JNX(var11)->_work, 2) = 12289;
         /* J9285 */
-        JAXN(JNX(var11)->_work, 3, 24) = 1;
+        JAX(JNX(var11)->_work, 3) = 1;
         /* J9286 */
-        JAXN(JNX(var11)->_work, 4, 24) = 255;
+        JAX(JNX(var11)->_work, 4) = 255;
         /* J9287 */
-        JAXN(JNX(var11)->_work, 5, 24) = 60;
+        JAX(JNX(var11)->_work, 5) = 60;
         /* J9288 */
-        JAXN(JNX(var11)->_work, 6, 24) = 0;
+        JAX(JNX(var11)->_work, 6) = 0;
         /* J9289 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J9290 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = (-32);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = (-32);
         /* J9291 */
         JNX(TCBM_tcbNow)->md = 189;
         /* J9292 */
@@ -15185,7 +15185,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 189: ;
         /* J9295 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 11) >= 0) {
             /* J9296 */
             var6 = JNX(TCBM_tcbNow)->_work;
             /* J9297 */
@@ -15338,10 +15338,10 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9382 */
             if (JAX(TCBM_WinPoint, var2) >= TCBM_iStagePoint) {
                 /* J9383 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             } else {
                 /* J9385 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
             }
             /* J9388 */
             if ((TCBManajer_isMission(self, var1) == 0) && (TCBM_iPlayMode != 8)) {
@@ -15405,7 +15405,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24586, 5, 31, 12298, 0, 0, 160);
         }
         /* J9425 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
             /* J9426 */
             if (TCBM_iPlayMode == 8) {
                 /* J9427 */
@@ -15508,7 +15508,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             if (((TCBManajer_isMission(self, var1) == 0) && (TCBM_iStage <= 4)) && (TCBM_iPlayMode != 8)) {
                 /* J9486 */
                 TCBManajer_CharGDTString(self, var1, 0, var10, JAX(self->CharData_TextPage, TCBM_iLanguage), ((TCBM_iStage + 2) - 1), 24596, 12309, 64, 220, 16);
-            } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+            } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
                 /* J9488 */
                 if (TCBM_iPlayMode == 8) {
                     /* J9489 */
@@ -15542,7 +15542,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9508 */
         if (JAX(TCBM_TouchesXPos, 0) > 0) {
             /* J9509 */
-            if ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 0) || (TCBM_iPlayMode == 8)) {
+            if ((JAX(JNX(TCBM_tcbNow)->_work, 10) != 0) || (TCBM_iPlayMode == 8)) {
                 /* J9510 */
                 TCBManajer_CreateWipeInOut(self, var1, 1);
             }
@@ -15561,7 +15561,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9520 */
             if ((TCBM_iFade == 255) || (TCBM_iFade == 0)) {
                 /* J9521 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
                     /* J9522 */
                     TCBManajer__TKilx(self, var1, 8193, 65535);
                     /* J9523 */
@@ -15585,7 +15585,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J9534 */
                 JNX(TCBM_tcbNow)->lp = 0;
             }
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
             /* J9537 */
             TCBManajer__TKilx(self, var1, 24596, 24596);
             /* J9538 */
@@ -15691,13 +15691,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 213: ;
         /* J9598 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 480;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 480;
         /* J9599 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 528;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 528;
         /* J9600 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 576;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 576;
         /* J9601 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 624;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 624;
         /* J9602 */
         JNX(TCBM_tcbNow)->md = 214;
         /* J9603 */
@@ -15714,13 +15714,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9609 */
             JAX(var6, var10) -= 24;
             /* J9610 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) <= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) <= 0) {
                 /* J9611 */
-                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) = 0;
             }
         }
         /* J9615 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 13) <= 0) {
             /* J9616 */
             JNX(TCBM_tcbNow)->md = 215;
             /* J9617 */
@@ -15729,21 +15729,21 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9620 */
         TCBManajer__TKilx(self, var1, 24596, 24596);
         /* J9621 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 36, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 88);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 36, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 10), 88);
         /* J9622 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 170), 95, JAX(TCBM_StageBonus, 0), 7, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 10) + 170), 95, JAX(TCBM_StageBonus, 0), 7, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9623 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 37, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 116);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 37, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 11), 116);
         /* J9624 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 170), 123, JAX(TCBM_StageBonus, 1), 7, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 170), 123, JAX(TCBM_StageBonus, 1), 7, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9625 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 38, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24), 144);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 38, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 12), 144);
         /* J9626 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) + 103), 151, JAX(TCBM_StageBonus, 3), 7, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 12) + 103), 151, JAX(TCBM_StageBonus, 3), 7, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9627 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 39, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 13, 24), 172);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 39, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 13), 172);
         /* J9628 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 170), 179, JAX(TCBM_StageBonus, 4), 7, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 13) + 170), 179, JAX(TCBM_StageBonus, 4), 7, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9629 */
         break;
     case 215: ;
@@ -15755,15 +15755,15 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9634 */
         if (JAX(TCBM_TouchesXPos, 0) > 0) {
             /* J9635 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J9636 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 48;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 48;
             /* J9637 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 96;
+            JAX(JNX(TCBM_tcbNow)->_work, 12) = 96;
             /* J9638 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 144;
+            JAX(JNX(TCBM_tcbNow)->_work, 13) = 144;
             /* J9639 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 480;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 480;
             /* J9640 */
             JNX(TCBM_tcbNow)->md = 217;
             /* J9641 */
@@ -15783,12 +15783,12 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9650 */
             JAX(var6, var10) -= 24;
             /* J9651 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) < (-480)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) < (-480)) {
                 /* J9652 */
-                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) = (-480);
+                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) = (-480);
             }
             /* J9655 */
-            var4 = JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24);
+            var4 = JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10));
             /* J9656 */
             var10 = var4;
             /* J9657 */
@@ -15831,16 +15831,16 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9681 */
         JAX(var6, 14) -= 24;
         /* J9682 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) < 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) < 0) {
             /* J9683 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
         }
         /* J9686 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 88);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 14), 88);
         /* J9687 */
-        TCBManajer_CreateValueObjectB(self, var1, 24606, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 170), 95, JAX(TCBM_StageBonus, 9), 7, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24606, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 170), 95, JAX(TCBM_StageBonus, 9), 7, 14, 100, 12339, 0, 0, 0);
         /* J9688 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) <= (-480)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 13) <= (-480)) {
             /* J9689 */
             JNX(TCBM_tcbNow)->md = 218;
             /* J9690 */
@@ -15855,13 +15855,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 219: ;
         /* J9697 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM_StageBonus, 6);
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM_StageBonus, 6);
         /* J9698 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAX(TCBM_StageBonus, 7);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(TCBM_StageBonus, 7);
         /* J9699 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JAX(TCBM_StageBonus, 8);
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = JAX(TCBM_StageBonus, 8);
         /* J9700 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JAX(TCBM_StageBonus, 9);
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = JAX(TCBM_StageBonus, 9);
         /* J9701 */
         JNX(TCBM_tcbNow)->md = 220;
         /* J9702 */
@@ -15877,17 +15877,17 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9708 */
         TCBManajer__TKilx(self, var1, 24606, 24626);
         /* J9709 */
-        TCBManajer_CreateValueObjectB(self, var1, 24616, 98, 16, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 2, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24616, 98, 16, JAX(JNX(TCBM_tcbNow)->_work, 10), 2, 14, 100, 12339, 0, 0, 0);
         /* J9710 */
-        TCBManajer_CreateValueObjectB(self, var1, 24626, 390, 16, JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 2, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24626, 390, 16, JAX(JNX(TCBM_tcbNow)->_work, 11), 2, 14, 100, 12339, 0, 0, 0);
         /* J9711 */
-        TCBManajer_CreateValueObjectB(self, var1, 24626, 426, 16, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24), 2, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24626, 426, 16, JAX(JNX(TCBM_tcbNow)->_work, 12), 2, 14, 100, 12339, 0, 0, 0);
         /* J9712 */
-        TCBManajer_CreateValueObjectB(self, var1, 24606, 170, 95, JAXN(JNX(TCBM_tcbNow)->_work, 13, 24), 7, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24606, 170, 95, JAX(JNX(TCBM_tcbNow)->_work, 13), 7, 14, 100, 12339, 0, 0, 0);
         /* J9713 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) >= JAXN(JNX(TCBM_tcbNow)->_work, 12, 24)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 11) >= JAX(JNX(TCBM_tcbNow)->_work, 12)) {
             /* J9714 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 98) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) < 98) {
                 /* J9715 */
                 var6 = JNX(TCBM_tcbNow)->_work;
                 /* J9716 */
@@ -15895,7 +15895,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J9717 */
                 TCBManajer__TKilx(self, var1, 24616, 24616);
                 /* J9718 */
-                TCBManajer_CreateValueObjectB(self, var1, 24616, 98, 16, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 2, 14, 100, 12339, 0, 0, 0);
+                TCBManajer_CreateValueObjectB(self, var1, 24616, 98, 16, JAX(JNX(TCBM_tcbNow)->_work, 10), 2, 14, 100, 12339, 0, 0, 0);
                 /* J9719 */
                 JNX(TCBM_tcbNow)->md = 232;
                 /* J9720 */
@@ -15908,7 +15908,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J9724 */
                 JNX(TCBM_tcbNow)->lp = 0;
             }
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) <= 0) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 13) <= 0) {
             /* J9727 */
             JNX(TCBM_tcbNow)->md = 222;
             /* J9728 */
@@ -15934,7 +15934,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9740 */
         TCBManajer__TKilx(self, var1, 24656, 24656);
         /* J9741 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 480;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 480;
         /* J9742 */
         JNX(TCBM_tcbNow)->md = 224;
         /* J9743 */
@@ -15949,9 +15949,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9748 */
         JAX(var6, 14) -= 24;
         /* J9749 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) < 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) < 0) {
             /* J9750 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J9751 */
             JNX(TCBM_tcbNow)->md = 225;
             /* J9752 */
@@ -15960,9 +15960,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9755 */
         TCBManajer__TKilx(self, var1, 24615, 24615);
         /* J9756 */
-        TCBManajer_CreatePanelSingle(self, var1, 24615, 5, 29, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 116);
+        TCBManajer_CreatePanelSingle(self, var1, 24615, 5, 29, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 14), 116);
         /* J9757 */
-        TCBManajer_CreateValueObjectB(self, var1, 24615, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 165), 123, var2, 7, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24615, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 165), 123, var2, 7, 14, 100, 12339, 0, 0, 0);
         /* J9758 */
         break;
     case 225: ;
@@ -15984,7 +15984,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9769 */
         TCBManajer__TKilx(self, var1, 24656, 24656);
         /* J9770 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
         /* J9771 */
         TCBManajer__TKilx(self, var1, 24586, 24586);
         /* J9772 */
@@ -16003,22 +16003,22 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9779 */
         JAX(var6, 14) -= 24;
         /* J9780 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) < (-480)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) < (-480)) {
             /* J9781 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-480);
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = (-480);
         }
         /* J9784 */
         TCBManajer__TKilx(self, var1, 24596, 24615);
         /* J9785 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 88);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 14), 88);
         /* J9786 */
-        TCBManajer_CreateValueObjectB(self, var1, 24606, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 170), 95, 0, 7, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24606, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 170), 95, 0, 7, 14, 100, 12339, 0, 0, 0);
         /* J9787 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 24), 116);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 40, 12338, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 24), 116);
         /* J9788 */
-        TCBManajer_CreateValueObjectB(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 165) + 24), 123, var2, 7, 14, 100, 12339, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 14) + 165) + 24), 123, var2, 7, 14, 100, 12339, 0, 0, 0);
         /* J9789 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) <= (-480)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) <= (-480)) {
             /* J9790 */
             TCBManajer_AddTicket(self, var1, var2);
             /* J9791 */
@@ -16068,21 +16068,21 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 232: ;
         /* J9818 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J9819 */
         var6 = JNX(TCBM_tcbNow)->_work;
         /* J9820 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1) == 98) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1) == 98) {
             /* J9821 */
             var20 = 0;
         } else {
             /* J9823 */
-            var20 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
+            var20 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
         }
         /* J9826 */
         JAX(var6, 12) = var20;
         /* J9827 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 1;
         /* J9828 */
         TCBManajer_CreatePanelSingle(self, var1, 24636, 5, 42, 12338, 0, 0, 116);
         /* J9829 */
@@ -16099,7 +16099,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9835 */
         var10 = 220;
         /* J9836 */
-        var20 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 1));
+        var20 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 1));
         /* J9837 */
         if (var20 != 0) {
             /* J9838 */
@@ -16108,7 +16108,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var10 = (220 + 18);
         }
         /* J9842 */
-        int16_t var14 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 3));
+        int16_t var14 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 3));
         /* J9843 */
         var2 = var10;
         /* J9844 */
@@ -16119,7 +16119,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var2 = (var10 + 18);
         }
         /* J9849 */
-        var14 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 2));
+        var14 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 2));
         /* J9850 */
         var10 = var2;
         /* J9851 */
@@ -16130,7 +16130,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var10 = (var2 + 18);
         }
         /* J9856 */
-        var20 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 21));
+        var20 = JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 7) + (((JAX(JNX(TCBM_tcbNow)->_work, 10) - 1)) * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 7))) + 21));
         /* J9857 */
         if (var20 != 0) {
             /* J9858 */
@@ -16192,17 +16192,17 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 239: ;
         /* J9892 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 480;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 480;
         /* J9893 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 528;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 528;
         /* J9894 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 576;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 576;
         /* J9895 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 624;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 624;
         /* J9896 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 672;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 672;
         /* J9897 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 720;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 720;
         /* J9898 */
         JNX(TCBM_tcbNow)->md = 240;
         /* J9899 */
@@ -16219,13 +16219,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J9905 */
             JAX(var6, var10) -= 24;
             /* J9906 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) <= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) <= 0) {
                 /* J9907 */
-                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) = 0;
             }
         }
         /* J9911 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 15) <= 0) {
             /* J9912 */
             JNX(TCBM_tcbNow)->md = 241;
             /* J9913 */
@@ -16234,37 +16234,37 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J9916 */
         TCBManajer__TKilx(self, var1, 24596, 24596);
         /* J9917 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (TCBM_iDifficulty + 47), 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 88);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (TCBM_iDifficulty + 47), 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 10), 88);
         /* J9918 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 50, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 116);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 50, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 11), 116);
         /* J9919 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 170), 123, JAX(TCBM_Score, TCBM_iPlayerNo), 7, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 170), 123, JAX(TCBM_Score, TCBM_iPlayerNo), 7, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9920 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 52, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24), 144);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 52, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 12), 144);
         /* J9921 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) + 223), 151, TCBM_iStage, 2, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, 12) + 223), 151, TCBM_iStage, 2, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9922 */
         var10 = (TCBM_ClearTime / 60);
         /* J9923 */
         var2 = TCBM_ClearTime;
         /* J9924 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 54, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 13, 24), 172);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 54, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 13), 172);
         /* J9925 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 195) - 16), 179, var10, 2, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAX(JNX(TCBM_tcbNow)->_work, 13) + 195) - 16), 179, var10, 2, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9926 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 251) - 16), 179, (var2 % 60), 2, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAX(JNX(TCBM_tcbNow)->_work, 13) + 251) - 16), 179, (var2 % 60), 2, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9927 */
         var2 = (JDIV32(TCBM_ClearTime, TCBM_iStage) / 60);
         /* J9928 */
         var10 = JDIV32(TCBM_ClearTime, TCBM_iStage);
         /* J9929 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 55, 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 200);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, 55, 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 14), 200);
         /* J9930 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 195) - 16), 207, var2, 2, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAX(JNX(TCBM_tcbNow)->_work, 14) + 195) - 16), 207, var2, 2, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9931 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 251) - 16), 207, (var10 % 60), 2, 14, 100, (12288 + 51), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, ((JAX(JNX(TCBM_tcbNow)->_work, 14) + 251) - 16), 207, (var10 % 60), 2, 14, 100, (12288 + 51), 0, 0, 0);
         /* J9932 */
-        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (TCBM_StageLose + 57), 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, 15, 24), 228);
+        TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (TCBM_StageLose + 57), 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, 15), 228);
         /* J9933 */
         break;
     case 241: ;
@@ -16327,11 +16327,11 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBM_bGetBall = TCBManajer_CheckBall(self, var1, JAX(TCBM_PlayerType, var10), JAX(TCBM_PlayerType, var2), TCBM_iDifficulty, JAX(TCBM_Score, var10), JAX(TCBM_MaxComboCountSave, var10), TCBM_StageLose, TCBM_ClearTime, TCBM_iStage, TCBM_iPlayMode, TCBM_StageWin, true);
         }
         /* J9971 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J9972 */
         if (TCBM_bGetBall) {
             /* J9973 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
         }
         /* J9976 */
         if ((!TCBM_bGetBall) && (TCBM_iGetCardNo == 0)) {
@@ -16386,21 +16386,21 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10007 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 38, (12288 + 41), 0, 392, 280);
         /* J10008 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM_PracticeSetting, 0);
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM_PracticeSetting, 0);
         /* J10009 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAX(TCBM_PracticeSetting, 1);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(TCBM_PracticeSetting, 1);
         /* J10010 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JAX(TCBM_PracticeSetting, 4);
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = JAX(TCBM_PracticeSetting, 4);
         /* J10011 */
         if (JAX(TCBM_PracticeSetting, 2) == 0) {
             /* J10012 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = (JAX(TCBM_PracticeSetting, 3) + 3);
+            JAX(JNX(TCBM_tcbNow)->_work, 13) = (JAX(TCBM_PracticeSetting, 3) + 3);
         } else {
             /* J10014 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = (JAX(TCBM_PracticeSetting, 2) - 1);
+            JAX(JNX(TCBM_tcbNow)->_work, 13) = (JAX(TCBM_PracticeSetting, 2) - 1);
         }
         /* J10017 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 1;
         /* J10018 */
         JNX(TCBM_tcbNow)->md = 246;
         /* J10019 */
@@ -16462,7 +16462,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J10054 */
                     TCBManajer_PushSE(self, var1, 16);
                     /* J10055 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 1;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = 1;
                     /* J10056 */
                     switch (var10) {
                     case 0: ;
@@ -16471,12 +16471,12 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J10059 */
                         var10002 = (JAX(var6, 13)++);
                         /* J10060 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) > 10) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 13) > 10) {
                             /* J10061 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 0;
+                            JAX(JNX(TCBM_tcbNow)->_work, 13) = 0;
                         }
                         /* J10064 */
-                        if ((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 1) && (!var19)) {
+                        if ((JAX(JNX(TCBM_tcbNow)->_work, 13) == 1) && (!var19)) {
                             /* J10065 */
                             var6 = JNX(TCBM_tcbNow)->_work;
                             /* J10066 */
@@ -16522,25 +16522,25 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
             L11_label769_brk: ;
             /* J10093 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) != 0) {
                 /* J10094 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
                 /* J10095 */
                 TCBManajer__TKilx(self, var1, (24576 + 1), (24576 + 1));
                 /* J10096 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 200), (12288 + 1), 0, 8, 40);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (JAX(JNX(TCBM_tcbNow)->_work, 13) + 200), (12288 + 1), 0, 8, 40);
                 /* J10097 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) < 3) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 13) < 3) {
                     /* J10098 */
-                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (212 - JAXN(JNX(TCBM_tcbNow)->_work, 12, 24)), (12288 + 1), 0, 8, 96);
+                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (212 - JAX(JNX(TCBM_tcbNow)->_work, 12)), (12288 + 1), 0, 8, 96);
                 } else {
                     /* J10100 */
-                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (285 - JAXN(JNX(TCBM_tcbNow)->_work, 12, 24)), (12288 + 1), 0, 8, 96);
+                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (285 - JAX(JNX(TCBM_tcbNow)->_work, 12)), (12288 + 1), 0, 8, 96);
                 }
                 /* J10103 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (215 - JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), (12288 + 1), 0, 8, 152);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (215 - JAX(JNX(TCBM_tcbNow)->_work, 10)), (12288 + 1), 0, 8, 152);
                 /* J10104 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (217 - JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)), (12288 + 1), 0, 8, 208);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, (217 - JAX(JNX(TCBM_tcbNow)->_work, 11)), (12288 + 1), 0, 8, 208);
                 /* J10105 */
                 TCBManajer_CreatePanelSingle(self, var1, (24576 + 1), 0, 218, (12288 + 1), 0, 8, 264);
             }
@@ -16565,20 +16565,20 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10118 */
         if ((TCBM_iFade == 255) || (TCBM_iFade == 0)) {
             /* J10119 */
-            JAX(TCBM_PracticeSetting, 0) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+            JAX(TCBM_PracticeSetting, 0) = JAX(JNX(TCBM_tcbNow)->_work, 10);
             /* J10120 */
-            JAX(TCBM_PracticeSetting, 1) = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+            JAX(TCBM_PracticeSetting, 1) = JAX(JNX(TCBM_tcbNow)->_work, 11);
             /* J10121 */
-            JAX(TCBM_PracticeSetting, 4) = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+            JAX(TCBM_PracticeSetting, 4) = JAX(JNX(TCBM_tcbNow)->_work, 12);
             /* J10122 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) >= 3) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 13) >= 3) {
                 /* J10123 */
                 JAX(TCBM_PracticeSetting, 2) = 0;
                 /* J10124 */
-                JAX(TCBM_PracticeSetting, 3) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) - 3);
+                JAX(TCBM_PracticeSetting, 3) = (JAX(JNX(TCBM_tcbNow)->_work, 13) - 3);
             } else {
                 /* J10126 */
-                JAX(TCBM_PracticeSetting, 2) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1);
+                JAX(TCBM_PracticeSetting, 2) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1);
                 /* J10127 */
                 JAX(TCBM_PracticeSetting, 3) = 0;
             }
@@ -16718,7 +16718,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10211 */
         JAX(TCBM_tcbEffect, 17) = TCBManajer_CreatePanelSingle(self, var1, 24596, 23, 16, 12298, 0, 1696, 320);
         /* J10212 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J10213 */
         JNX(TCBM_tcbNow)->md = 251;
         /* J10214 */
@@ -16756,9 +16756,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10234 */
         var10002 = (JAX(var6, 0)++);
         /* J10235 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) > 112) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) > 112) {
             /* J10236 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 480;
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = 480;
             /* J10237 */
             TCBManajer__TKilx(self, var1, 24586, 24586);
             /* J10238 */
@@ -16774,7 +16774,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10244 */
         var10 = TCBM_iPlayerNo;
         /* J10245 */
-        var10 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var10 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J10246 */
         var6 = JNX(TCBM_tcbNow)->_work;
         /* J10247 */
@@ -16806,7 +16806,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10264 */
         var10 = TCBM_iPlayerNo;
         /* J10265 */
-        var10 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var10 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J10266 */
         if (var2 == 0) {
         }
@@ -16832,7 +16832,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J10283 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J10284 */
         JNX(TCBM_tcbNow)->md = 254;
         /* J10285 */
@@ -16864,7 +16864,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10302 */
         var10002 = (JAX(var8, 0)++);
         /* J10303 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) >= 40) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) >= 40) {
             /* J10304 */
             JNX(TCBM_tcbNow)->md = 255;
             /* J10305 */
@@ -16949,7 +16949,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10354 */
         TCBManajer_CharVisibleInit(self, var1);
         /* J10355 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J10356 */
         TCBM_iSmapReturnCur = 0;
         /* J10357 */
@@ -16970,19 +16970,19 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10365 */
         var13 = TCBManajer__TaskMake(self, var1, 39, 24576);
         /* J10366 */
-        JAXN(JNX(var13)->_work, 0, 24) = 1;
+        JAX(JNX(var13)->_work, 0) = 1;
         /* J10367 */
-        JAXN(JNX(var13)->_work, 1, 24) = 0;
+        JAX(JNX(var13)->_work, 1) = 0;
         /* J10368 */
-        JAXN(JNX(var13)->_work, 2, 24) = 12288;
+        JAX(JNX(var13)->_work, 2) = 12288;
         /* J10369 */
-        JAXN(JNX(var13)->_work, 3, 24) = 3;
+        JAX(JNX(var13)->_work, 3) = 3;
         /* J10370 */
-        JAXN(JNX(var13)->_work, 4, 24) = 0;
+        JAX(JNX(var13)->_work, 4) = 0;
         /* J10371 */
-        JAXN(JNX(var13)->_work, 5, 24) = 0;
+        JAX(JNX(var13)->_work, 5) = 0;
         /* J10372 */
-        JAXN(JNX(var13)->_work, 6, 24) = 0;
+        JAX(JNX(var13)->_work, 6) = 0;
         /* J10373 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 1, 2, 12293, 0, 0, 0);
         /* J10374 */
@@ -17005,9 +17005,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10385 */
         JAX(TCBM_iControlType, 0) = JAX(TCBM_ConfigData, 4);
         /* J10386 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J10387 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
         /* J10388 */
         JNX(TCBM_tcbNow)->md = 262;
         /* J10389 */
@@ -17016,9 +17016,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 262: ;
         /* J10392 */
-        if ((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) & 1)) == 0) && (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) <= 5)) {
+        if ((((JAX(JNX(TCBM_tcbNow)->_work, 10) & 1)) == 0) && (JAX(JNX(TCBM_tcbNow)->_work, 12) <= 5)) {
             /* J10393 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 12);
             /* J10394 */
             var6 = JNX(TCBM_tcbNow)->_work;
             /* J10395 */
@@ -17044,7 +17044,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J10407 */
                     JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, (var2 + 24578), 1, 40, 12291, 0, 480, ((var2 * 40) + 120));
                     /* J10408 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = 6;
                 }
             }
         }
@@ -17053,7 +17053,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10414 */
         var10002 = (JAX(var8, 10)++);
         /* J10415 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) > 5) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 12) > 5) {
             /* J10416 */
             JNX(TCBM_tcbNow)->md = 263;
             /* J10417 */
@@ -17088,7 +17088,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J10435 */
             JNX(TCBM_tcbNow)->lp = 0;
             /* J10436 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = (-1);
         }
         /* J10438 */
         break;
@@ -17096,7 +17096,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10440 */
         int8_t var5 = 0;
         /* J10441 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J10442 */
         var10 = 40;
         /* J10443 */
@@ -17106,7 +17106,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J10445 */
             TCBManajer_PushSE(self, var1, 0);
             /* J10446 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 264;
+            JAX(JNX(TCBM_tcbNow)->_work, 15) = 264;
             /* J10447 */
             JNX(TCBM_tcbNow)->md = 285;
             /* J10448 */
@@ -17134,13 +17134,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J10462 */
                         TCBManajer_PushSE(self, var1, 0);
                         /* J10463 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var2;
+                        JAX(JNX(TCBM_tcbNow)->_work, 10) = var2;
                         /* J10464 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                         /* J10465 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                         /* J10466 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
                         /* J10467 */
                         JNX(TCBM_tcbNow)->md = 265;
                         /* J10468 */
@@ -17192,13 +17192,13 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             var17 = 5;
                         }
                         /* J10500 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var17;
+                        JAX(JNX(TCBM_tcbNow)->_work, 10) = var17;
                         /* J10501 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                         /* J10502 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                         /* J10503 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
                         /* J10504 */
                         JNX(TCBM_tcbNow)->md = 265;
                         /* J10505 */
@@ -17215,29 +17215,29 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J10515 */
-            if ((((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 0) && (JAX(TCBM_TouchesXPos, 0) > 0)) && (JAX(TCBM_TouchesXPos, 0) < 48)) && (JAX(TCBM_TouchesYPos, 0) > 240)) && (JAX(TCBM_TouchesYPos, 0) < 320)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
+            if ((((((JAX(JNX(TCBM_tcbNow)->_work, 10) < 0) && (JAX(TCBM_TouchesXPos, 0) > 0)) && (JAX(TCBM_TouchesXPos, 0) < 48)) && (JAX(TCBM_TouchesYPos, 0) > 240)) && (JAX(TCBM_TouchesYPos, 0) < 320)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                 /* J10516 */
                 TCBM_iReqSENo = 0;
                 /* J10517 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J10518 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 6;
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = 6;
                 /* J10519 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
                 /* J10520 */
                 JNX(TCBM_tcbNow)->md = 269;
                 /* J10521 */
                 JNX(TCBM_tcbNow)->lp = 0;
-            } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) >= 0) {
+            } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) >= 0) {
                 /* J10523 */
                 TCBManajer__TKilx(self, var1, 24596, 24596);
                 /* J10524 */
                 if (TCBManajer_isMission(self, var1) != 0) {
                     /* J10525 */
-                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 24596, 1, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 2)) + 22), 12292, 0, 240, ((var4 * 40) + 40));
+                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 24596, 1, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 11), 2)) + 22), 12292, 0, 240, ((var4 * 40) + 40));
                 } else {
                     /* J10527 */
-                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 24596, 1, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 2)) + 22), 12292, 0, 240, ((var4 * 40) + 120));
+                    JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 24596, 1, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 11), 2)) + 22), 12292, 0, 240, ((var4 * 40) + 120));
                 }
             }
         }
@@ -17266,9 +17266,9 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 267: ;
         /* J10545 */
-        if (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) & 1)) == 0) {
+        if (((JAX(JNX(TCBM_tcbNow)->_work, 10) & 1)) == 0) {
             /* J10546 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 12);
             /* J10547 */
             var6 = JNX(TCBM_tcbNow)->_work;
             /* J10548 */
@@ -17296,7 +17296,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J10561 */
                     JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, (var2 + 24578), 1, 43, 12291, 0, 240, ((var2 * 40) + 120));
                     /* J10562 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 6;
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = 6;
                 }
             }
         }
@@ -17305,7 +17305,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10568 */
         var10002 = (JAX(var8, 10)++);
         /* J10569 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) > 5) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 12) > 5) {
             /* J10570 */
             JNX(TCBM_tcbNow)->md = 268;
             /* J10571 */
@@ -17342,7 +17342,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J10589 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 296, (12288 + 2), 0, 0, 0);
             /* J10590 */
-            switch (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)) {
+            switch (JAX(JNX(TCBM_tcbNow)->_work, 11)) {
             case 0: ;
                 /* J10592 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 3, 24576, (12288 + 10), 48, 104, 16);
@@ -17444,7 +17444,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JAX(self->padID, var2) = (-1);
             }
             /* J10652 */
-            TCBM_iSmapReturnCur = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+            TCBM_iSmapReturnCur = JAX(JNX(TCBM_tcbNow)->_work, 11);
             /* J10653 */
             if (TCBManajer_isMission(self, var1) != 0) {
                 /* J10654 */
@@ -17455,7 +17455,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J10658 */
             TCBM_bTicketChange = false;
             /* J10659 */
-            switch (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)) {
+            switch (JAX(JNX(TCBM_tcbNow)->_work, 11)) {
             case 0: ;
                 /* J10661 */
                 TCBM_iPlayMode = 0;
@@ -17681,7 +17681,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10790 */
         TCBManajer_CharVisibleInit(self, var1);
         /* J10791 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = TCBM_iSmapReturnCur;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = TCBM_iSmapReturnCur;
         /* J10792 */
         JNX(TCBM_tcbNow)->md = TCBM_iSmapReturnMD;
         /* J10793 */
@@ -17759,7 +17759,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 285: ;
         /* J10834 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J10835 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 1, (24676 + 20), (12338 + 85), 62, 108, 16);
         /* J10836 */
@@ -17778,11 +17778,11 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 286: ;
         /* J10844 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J10845 */
         if (TCBManajer_CheckBack(self, var1, 10000, 10000, JAX(TCBM_TouchesStatus, 0))) {
             /* J10846 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J10847 */
             TCBM_iReqSENo = 0;
             /* J10848 */
@@ -17803,7 +17803,7 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J10857 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J10858 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J10859 */
                     JNX(TCBM_tcbNow)->md = 287;
                     /* J10860 */
@@ -17816,11 +17816,11 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J10868 */
-        if (var4 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+        if (var4 != JAX(JNX(TCBM_tcbNow)->_work, 14)) {
             /* J10869 */
             TCBManajer__TKilx(self, var1, 24676, 24676);
             /* J10870 */
-            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (12338 + 3), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (12338 + 3), 0, 0, 0);
         }
         /* J10872 */
         break;
@@ -17831,11 +17831,11 @@ void TCBManajer_Game12(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 288: ;
         /* J10877 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J10878 */
             TCBManajer__TKilx(self, var1, 24676, (24676 + 20));
             /* J10879 */
-            JNX(TCBM_tcbNow)->md = JAXN(JNX(TCBM_tcbNow)->_work, 15, 24);
+            JNX(TCBM_tcbNow)->md = JAX(JNX(TCBM_tcbNow)->_work, 15);
             /* J10880 */
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
@@ -17942,7 +17942,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10944 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, (24576 + 10), (12288 + 25), 340, 236, 16);
         /* J10945 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J10946 */
         TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, 274, (12288 + 23), 0, 0, 0);
         /* J10947 */
@@ -17955,7 +17955,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 127: ;
         /* J10952 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J10953 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J10954 */
@@ -17978,7 +17978,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J10964 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J10965 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J10966 */
                     JNX(TCBM_tcbNow)->md = 128;
                     /* J10967 */
@@ -17990,11 +17990,11 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var11 = 60;
             }
             /* J10974 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
                 /* J10975 */
                 TCBManajer__TKilx(self, var1, (24576 + 20), (24576 + 20));
                 /* J10976 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (12288 + 23), 0, 0, 0);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (12288 + 23), 0, 0, 0);
             }
         }
         /* J10979 */
@@ -18006,7 +18006,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 129: ;
         /* J10984 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 1) {
             /* J10985 */
             TCBManajer__TKilx(self, var1, (24576 + 10), (24576 + 20));
             /* J10986 */
@@ -18025,7 +18025,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J10994 */
         TCBManajer__TKilx(self, var1, (24576 + 10), (24576 + 20));
         /* J10995 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J10996 */
         TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, 276, (12288 + 3), 0, 0, 0);
         /* J10997 */
@@ -18038,7 +18038,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 131: ;
         /* J11002 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J11003 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J11004 */
@@ -18061,7 +18061,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J11014 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J11015 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J11016 */
                     TCBM_iExchangeMode = var2;
                     /* J11017 */
@@ -18075,11 +18075,11 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var11 = 160;
             }
             /* J11025 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
                 /* J11026 */
                 TCBManajer__TKilx(self, var1, (24576 + 20), (24576 + 20));
                 /* J11027 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 263), (12288 + 3), 0, 0, 0);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 263), (12288 + 3), 0, 0, 0);
             }
         }
         /* J11030 */
@@ -18091,7 +18091,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 133: ;
         /* J11035 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J11036 */
             TCBManajer_InitAutoCardBuf(self, var1, 100000, (-2), 0);
             /* J11037 */
@@ -18445,7 +18445,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J11235 */
                 TCBM_iSelectCardResult = 0;
                 /* J11236 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
                 /* J11237 */
                 TCBM_iSelectCard = JAX(JAX(TCBM_bEventValue, var2), 1);
                 /* J11238 */
@@ -18475,7 +18475,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11253 */
         if (JAX(JAX(TCBM_bEventValue, var2), 0) == 3) {
             /* J11254 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAX(JAX(TCBM_bEventValue, var2), 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(JAX(TCBM_bEventValue, var2), 0);
         }
         /* J11257 */
         TCBManajer__TLoop(self, var1, 10, 151);
@@ -18493,10 +18493,10 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11264 */
         if (JAX(JAX(TCBM_bEventValue, var3), 0) == 3) {
             /* J11265 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAX(JAX(TCBM_bEventValue, var3), 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(JAX(TCBM_bEventValue, var3), 0);
         }
         /* J11268 */
-        if ((JAX(JAX(TCBM_bEventValue, var2), 0) == 4) && (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 3)) {
+        if ((JAX(JAX(TCBM_bEventValue, var2), 0) == 4) && (JAX(JNX(TCBM_tcbNow)->_work, 14) == 3)) {
             /* J11269 */
             JAX(TCBM_bEventValueBuf, 0) = 4;
             /* J11270 */
@@ -18504,7 +18504,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J11271 */
             JAX(JAX(TCBM_bEventValue, var3), 0) = 0;
             /* J11272 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J11273 */
             if (TCBM_iSelectCardResult == 0) {
                 /* J11274 */
@@ -18532,7 +18532,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11287 */
         var10002 = (JAX(var6, 14)++);
         /* J11288 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 12) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 12) {
             /* J11289 */
             TCBManajer__TKilx(self, var1, 28672, 28675);
             /* J11290 */
@@ -18651,7 +18651,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 161: ;
         /* J11358 */
-        TCBM_iSelectCard = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+        TCBM_iSelectCard = JAX(JNX(TCBM_tcbNow)->_work, 4);
         /* J11359 */
         JNX(TCBM_tcbNow)->md = 162;
         /* J11360 */
@@ -18670,7 +18670,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11367 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, (24576 + 90), (12368 + 85), 340, 236, 16);
         /* J11368 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J11369 */
         JNX(TCBM_tcbNow)->md = 163;
         /* J11370 */
@@ -18691,7 +18691,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J11379 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J11380 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var3;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var3;
                 /* J11381 */
                 JNX(TCBM_tcbNow)->md = 164;
                 /* J11382 */
@@ -18703,11 +18703,11 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var7 = 60;
         }
         /* J11389 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J11390 */
             TCBManajer__TKilx(self, var1, (24576 + 100), (24576 + 100));
             /* J11391 */
-            TCBManajer_CreatePanelSingle(self, var1, (24576 + 100), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 260), (12368 + 83), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, (24576 + 100), 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 260), (12368 + 83), 0, 0, 0);
         }
         /* J11393 */
         break;
@@ -18718,7 +18718,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 165: ;
         /* J11398 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 1) {
             /* J11399 */
             TCBManajer__TKilx(self, var1, (24576 + 90), (24576 + 100));
             /* J11400 */
@@ -18808,7 +18808,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             }
             /* J11448 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
         }
         /* J11450 */
         break;
@@ -18820,7 +18820,7 @@ void TCBManajer_Game13(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11454 */
         var10002 = (JAX(var6, 14)++);
         /* J11455 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 12) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 12) {
             /* J11456 */
             TCBManajer__TKilx(self, var1, 28672, 28675);
             /* J11457 */
@@ -19111,13 +19111,13 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 300: ;
         /* J11623 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J11624 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J11625 */
         if (TCBManajer_MissionText(self, var1, TCBM_iStage) && (TCBM_iStage <= 7)) {
             /* J11626 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 1;
         }
         /* J11629 */
         TCBManajer_MissionSave(self, var1, TCBM_iStage);
@@ -19155,52 +19155,52 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             switch (TCBM_iStage) {
             case 0: ;
                 /* J11649 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 8;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 8;
                 /* J11650 */
                 break;
             case 1: ;
                 /* J11652 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 6;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 6;
                 /* J11653 */
                 break;
             case 2: ;
                 /* J11655 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 7;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 7;
                 /* J11656 */
                 break;
             case 3: ;
                 /* J11658 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 6;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 6;
                 /* J11659 */
                 break;
             case 4: ;
                 /* J11661 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 7;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 7;
                 /* J11662 */
                 break;
             case 5: ;
                 /* J11664 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 9;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 9;
                 /* J11665 */
                 break;
             case 6: ;
                 /* J11667 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 4;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 4;
                 /* J11668 */
                 break;
             case 7: ;
                 /* J11670 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 5;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 5;
                 /* J11671 */
                 break;
             case 8: ;
                 /* J11673 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 6;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 6;
                 /* J11674 */
                 break;
             default: ;
                 /* J11676 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 10;
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = 10;
             }
             /* J11679 */
             JNX(TCBM_tcbNow)->md = 301;
@@ -19220,7 +19220,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11688 */
         TCBManajer_DrawTextClear(self, var1, 0);
         /* J11689 */
-        TCBManajer_TextGDTStringAlpha(self, var1, 0, TCBM_iLanguage, ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 100) + (TCBM_iStage * 10)), (24576 + 30), (12288 + 30), 32, 217, 16, 1);
+        TCBManajer_TextGDTStringAlpha(self, var1, 0, TCBM_iLanguage, ((JAX(JNX(TCBM_tcbNow)->_work, 11) + 100) + (TCBM_iStage * 10)), (24576 + 30), (12288 + 30), 32, 217, 16, 1);
         /* J11690 */
         JNX(TCBM_tcbNow)->md = 303;
         /* J11691 */
@@ -19245,7 +19245,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11702 */
         if ((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
             /* J11703 */
-            if ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 1) >= JAXN(JNX(TCBM_tcbNow)->_work, 12, 24)) {
+            if ((JAX(JNX(TCBM_tcbNow)->_work, 11) + 1) >= JAX(JNX(TCBM_tcbNow)->_work, 12)) {
                 /* J11704 */
                 if ((TCBM_iStage != 2) && (TCBM_iStage != 7)) {
                     /* J11705 */
@@ -19270,7 +19270,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_CreateWipeInOut(self, var1, 1);
             } else {
                 /* J11719 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 255;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 255;
                 /* J11720 */
                 JNX(TCBM_tcbNow)->md = 308;
                 /* J11721 */
@@ -19285,7 +19285,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11727 */
         TCBManajer_DrawTextClear(self, var1, 0);
         /* J11728 */
-        TCBManajer_TextGDTStringAlpha(self, var1, 0, TCBM_iLanguage, ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 100) + (TCBM_iStage * 10)), (24576 + 30), (12288 + 10), 32, 217, 16, 2);
+        TCBManajer_TextGDTStringAlpha(self, var1, 0, TCBM_iLanguage, ((JAX(JNX(TCBM_tcbNow)->_work, 11) + 100) + (TCBM_iStage * 10)), (24576 + 30), (12288 + 10), 32, 217, 16, 2);
         /* J11729 */
         JNX(TCBM_tcbNow)->md = 307;
         /* J11730 */
@@ -19469,7 +19469,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J11836 */
             TCBManajer_AddTicket(self, var1, TCBManajer_GetGDTAddTicket(self, var1, TCBM_iDifficulty, true));
             /* J11837 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 480;
+            JAX(JNX(TCBM_tcbNow)->_work, 20) = 480;
             /* J11838 */
             JNX(TCBM_tcbNow)->md = 318;
             /* J11839 */
@@ -19504,18 +19504,18 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11857 */
         JAX(var9, 20) -= 48;
         /* J11858 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) < 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 20) < 0) {
             /* J11859 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
             /* J11860 */
             JNX(TCBM_tcbNow)->md = 320;
             /* J11861 */
             JNX(TCBM_tcbNow)->lp = 0;
         }
         /* J11864 */
-        TCBManajer_CreatePanelSingle(self, var1, (24576 + 50), 5, 29, (12288 + 48), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) + 96), 152);
+        TCBManajer_CreatePanelSingle(self, var1, (24576 + 50), 5, 29, (12288 + 48), 0, (JAX(JNX(TCBM_tcbNow)->_work, 20) + 96), 152);
         /* J11865 */
-        TCBManajer_CreateValueObjectB(self, var1, (24576 + 50), (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) + 295), 150, TCBManajer_GetGDTAddTicket(self, var1, TCBM_iDifficulty, true), 4, 14, 230, (12288 + 50), 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, (24576 + 50), (JAX(JNX(TCBM_tcbNow)->_work, 20) + 295), 150, TCBManajer_GetGDTAddTicket(self, var1, TCBM_iDifficulty, true), 4, 14, 230, (12288 + 50), 0, 0, 0);
         /* J11866 */
         break;
     case 319: ;
@@ -19548,7 +19548,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J11883 */
                 TCBManajer_CreateWipeInOut(self, var1, 1);
                 /* J11884 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 10) != 0) {
                     /* J11885 */
                     JNX(TCBM_tcbNow)->md = 322;
                     /* J11886 */
@@ -19569,7 +19569,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J11896 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J11897 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = TCBM_iCardBufVal;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = TCBM_iCardBufVal;
             /* J11898 */
             JNX(TCBM_tcbNow)->md = 1055;
             /* J11899 */
@@ -19711,7 +19711,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J11986 */
         JNX(TCBM_tcbNow)->lp = 0;
         /* J11987 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
         /* J11988 */
         break;
     case 325: ;
@@ -19786,7 +19786,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12032 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 89, (12288 + 50), 0, 8, 200);
             /* J12033 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J12034 */
             JNX(TCBM_tcbNow)->md = 329;
             /* J12035 */
@@ -19844,7 +19844,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12065 */
         var10002 = (JAX(var9, 10)++);
         /* J12066 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 180) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 180) {
             /* J12067 */
             TCBManajer__TKilx(self, var1, (24576 + 40), (24576 + 40));
             /* J12068 */
@@ -19971,7 +19971,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 347: ;
         /* J12139 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J12140 */
         JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 5, 116, (12288 + 20), 0, 0, 0);
         /* J12141 */
@@ -19986,7 +19986,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12146 */
         var10002 = (JAX(var9, 10)++);
         /* J12147 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 60) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 60) {
             /* J12148 */
             TCBManajer__TKilx(self, var1, (24576 + 40), (24576 + 40));
             /* J12149 */
@@ -20086,7 +20086,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12205 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 173, (12288 + 3), 0, 0, 104);
         /* J12206 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J12207 */
         JNX(TCBM_tcbNow)->md = 353;
         /* J12208 */
@@ -20097,7 +20097,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 353: ;
         /* J12212 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J12213 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J12214 */
@@ -20120,9 +20120,9 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J12223 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J12224 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J12225 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
                         /* J12226 */
                         JNX(TCBM_tcbNow)->md = 355;
                         /* J12227 */
@@ -20140,11 +20140,11 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J12238 */
-            if (var3 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+            if (var3 != JAX(JNX(TCBM_tcbNow)->_work, 14)) {
                 /* J12239 */
                 TCBManajer__TKilx(self, var1, (24576 + 2), (24576 + 2));
                 /* J12240 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 1)) + 170), (12288 + 5), 0, 0, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 56) + 48));
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 14), 1)) + 170), (12288 + 5), 0, 0, ((JAX(JNX(TCBM_tcbNow)->_work, 14) * 56) + 48));
             }
         }
         /* J12243 */
@@ -20198,7 +20198,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12271 */
             var2 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J12272 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J12275 */
         TCBManajer__TKilx(self, var1, var2, (var2 + 40));
@@ -20213,7 +20213,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12280 */
         TCBManajer_CreatePanelSingle(self, var1, var2, 0, 29, (var3 + 5), 0, 464, 128);
         /* J12281 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J12282 */
         JNX(TCBM_tcbNow)->md = 358;
         /* J12283 */
@@ -20233,14 +20233,14 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12291 */
             var3 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J12292 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J12295 */
         TCBManajer__TKilx(self, var1, (var3 + 2), (var3 + 2));
         /* J12296 */
         TCBManajer_DrawTextClear(self, var1, 1);
         /* J12297 */
-        TCBManajer_TextGDTStringAlpha(self, var1, 1, TCBM_iLanguage, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 200), (var3 + 2), (var2 + 30), 64, 48, 16, 1);
+        TCBManajer_TextGDTStringAlpha(self, var1, 1, TCBM_iLanguage, (JAX(JNX(TCBM_tcbNow)->_work, 10) + 200), (var3 + 2), (var2 + 30), 64, 48, 16, 1);
         /* J12298 */
         JNX(TCBM_tcbNow)->md = 359;
         /* J12299 */
@@ -20291,21 +20291,21 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J12327 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J12328 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 11) = var2;
                     /* J12329 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 11) == 0) {
                         /* J12330 */
                         var10 = JNX(TCBM_tcbNow)->_work;
                         /* J12331 */
                         var10002 = (JAX(var10, 10)--);
                         /* J12332 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 10) < 0) {
                             /* J12333 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 29;
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = 29;
                         }
                     } else {
                         /* J12336 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 1)) % 30);
+                        JAX(JNX(TCBM_tcbNow)->_work, 10) = (((JAX(JNX(TCBM_tcbNow)->_work, 10) + 1)) % 30);
                     }
                     /* J12339 */
                     JNX(TCBM_tcbNow)->md = 358;
@@ -20333,28 +20333,28 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12355 */
             var3 = (JNX(TCBM_tcbNow)->prio + 1);
             /* J12356 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J12359 */
         TCBManajer__TKilx(self, var1, (var3 + 2), (var3 + 2));
         /* J12360 */
         TCBManajer_DrawTextClear(self, var1, 1);
         /* J12361 */
-        TCBManajer_TextGDTStringAlpha(self, var1, 1, TCBM_iLanguage, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 200), (var3 + 2), (var2 + 30), 64, 48, 16, 2);
+        TCBManajer_TextGDTStringAlpha(self, var1, 1, TCBM_iLanguage, (JAX(JNX(TCBM_tcbNow)->_work, 10) + 200), (var3 + 2), (var2 + 30), 64, 48, 16, 2);
         /* J12362 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 11) == 0) {
             /* J12363 */
             var10 = JNX(TCBM_tcbNow)->_work;
             /* J12364 */
             var10002 = (JAX(var10, 10)--);
             /* J12365 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) < 0) {
                 /* J12366 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 29;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 29;
             }
         } else {
             /* J12369 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 1)) % 30);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = (((JAX(JNX(TCBM_tcbNow)->_work, 10) + 1)) % 30);
         }
         /* J12372 */
         JNX(TCBM_tcbNow)->md = 362;
@@ -20521,15 +20521,15 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12469 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, 12293, 0, 0, 0);
         /* J12470 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J12471 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = (-1);
         /* J12472 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 0;
         /* J12473 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) >= 11) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 12) >= 11) {
             /* J12474 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 10;
+            JAX(JNX(TCBM_tcbNow)->_work, 12) = 10;
         }
         /* J12477 */
         JNX(TCBM_tcbNow)->md = 374;
@@ -20541,7 +20541,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 374: ;
         /* J12482 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J12483 */
         TCBManajer__TKilx(self, var1, 24586, 24596);
         /* J12484 */
@@ -20549,9 +20549,9 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12485 */
         JAX(self->padID, 0) = Controller_AddPad(JNX(self->controller), 100, 0, 280, 320, 3, 0);
         /* J12486 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = (-1);
         /* J12487 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J12488 */
         JNX(TCBM_tcbNow)->md = 375;
         /* J12489 */
@@ -20572,7 +20572,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12497 */
             if (TCBM_iCardPreviewMode == 0) {
                 /* J12498 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
                 /* J12499 */
                 JNX(TCBM_tcbNow)->md = 380;
                 /* J12500 */
@@ -20585,13 +20585,13 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         } else {
             /* J12506 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 11) >= 0) {
                 /* J12507 */
                 if (TCBM_iCardPreviewMode == 0) {
                     /* J12508 */
                     if ((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                         /* J12509 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
                         /* J12510 */
                         JNX(TCBM_tcbNow)->md = 380;
                         /* J12511 */
@@ -20605,13 +20605,13 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J12516 */
                             if (var2 == 0) {
                                 /* J12517 */
-                                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > 0) {
+                                if (JAX(JNX(TCBM_tcbNow)->_work, 10) > 0) {
                                     /* J12518 */
                                     var9 = JNX(TCBM_tcbNow)->_work;
                                     /* J12519 */
                                     var10002 = (JAX(var9, 10)--);
                                 }
-                            } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 3) {
+                            } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) < 3) {
                                 /* J12522 */
                                 var9 = JNX(TCBM_tcbNow)->_work;
                                 /* J12523 */
@@ -20624,27 +20624,27 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J12531 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) != JAX(JNX(TCBM_tcbNow)->_work, 11)) {
                 /* J12532 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                 /* J12533 */
                 TCBManajer__TKilx(self, var1, 24596, 24596);
                 /* J12534 */
                 TCBManajer_DrawTextClear(self, var1, 0);
                 /* J12535 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 10) != 0) {
                     /* J12536 */
                     TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 270, 12348, 0, 240, 30);
                 }
                 /* J12539 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 3) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 10) != 3) {
                     /* J12540 */
                     TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 271, 12348, 0, 240, 276);
                 }
                 /* J12543 */
                 for (var2 = 0; var2 < 4; ++var2) {
                     /* J12544 */
-                    var3 = (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var2);
+                    var3 = (JAX(JNX(TCBM_tcbNow)->_work, 10) + var2);
                     /* J12545 */
                     if (var3 >= 7) {
                         /* J12546 */
@@ -20655,7 +20655,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J12550 */
                     if (TCBM_iCardPreviewMode == 0) {
                         /* J12551 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) >= var11) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 12) >= var11) {
                             /* J12552 */
                             TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var3 + 281), 12341, 0, 32, ((var2 * 56) + 92));
                         } else if (JAX(TCBM_BallGetCount, var2) > 0) {
@@ -20675,7 +20675,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         }
                     } else {
                         /* J12565 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) >= var11) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 12) >= var11) {
                             /* J12566 */
                             TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var3 + 281), 12341, 0, 32, ((var2 * 56) + 92));
                         } else {
@@ -20686,7 +20686,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 267, 12338, 0, 0, ((var2 * 56) + 68));
                     }
                     /* J12574 */
-                    TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 2)), (((JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) * 7) + JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) + var2), 24596, 12339, 80, ((var2 * 56) + 76), 16);
+                    TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 2)), (((JAX(JNX(TCBM_tcbNow)->_work, 12) * 7) + JAX(JNX(TCBM_tcbNow)->_work, 10)) + var2), 24596, 12339, 80, ((var2 * 56) + 76), 16);
                 }
             }
         }
@@ -20757,7 +20757,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 382: ;
         /* J12616 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = TCBM_iGetCardNo;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = TCBM_iGetCardNo;
         /* J12617 */
         if (TCBM_iPlayMode == 8) {
             /* J12618 */
@@ -20810,7 +20810,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12644 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 9, 24576, (12288 + 6), 80, 216, 16);
         /* J12645 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J12646 */
         JNX(TCBM_tcbNow)->md = 385;
         /* J12647 */
@@ -20821,7 +20821,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 385: ;
         /* J12651 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J12652 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J12653 */
@@ -20842,7 +20842,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J12661 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J12662 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J12663 */
                     TCBM_iDifficulty = var2;
                     /* J12664 */
@@ -20854,11 +20854,11 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J12670 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
                 /* J12671 */
                 TCBManajer__TKilx(self, var1, (24576 + 2), (24576 + 2));
                 /* J12672 */
-                JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 1, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 1)) + 53), (12288 + 5), 0, 128, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 37) + 64));
+                JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 1, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 14), 1)) + 53), (12288 + 5), 0, 128, ((JAX(JNX(TCBM_tcbNow)->_work, 14) * 37) + 64));
             }
         }
         /* J12675 */
@@ -20911,9 +20911,9 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12703 */
         if ((TCBM_iStage >= TCBM_iStageMax) && (JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 41) + (TCBM_iDifficulty * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 41))) + 0)) != 0)) {
             /* J12704 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J12705 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
             /* J12706 */
             JNX(TCBM_tcbNow)->md = 390;
             /* J12707 */
@@ -20930,13 +20930,13 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 390: ;
         /* J12715 */
-        var3 = (JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 41) + (TCBM_iDifficulty * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 41))) + JAXN(JNX(TCBM_tcbNow)->_work, 10, 24))) - 1);
+        var3 = (JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataPos, 41) + (TCBM_iDifficulty * JAX(JNX(JAX(self->ChrGameData, (TCBM_iPlayerNo + 3)))->piGameDataXSize, 41))) + JAX(JNX(TCBM_tcbNow)->_work, 10))) - 1);
         /* J12716 */
         if (var3 < 0) {
             /* J12717 */
             if (TCBManajer_isMission(self, var1) != 0) {
                 /* J12718 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 11) != 0) {
                     /* J12719 */
                     TCBManajer_CreateWipeInOut(self, var1, 1);
                 }
@@ -20977,7 +20977,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J12743 */
             TCBManajer_SetLoad(self, var1, true);
             /* J12744 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 11) == 0) {
                 /* J12745 */
                 JNX(TCBM_tcbNow)->md = 391;
                 /* J12746 */
@@ -20989,7 +20989,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             }
             /* J12752 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = 1;
         }
         /* J12755 */
         var10 = JNX(TCBM_tcbNow)->_work;
@@ -21144,7 +21144,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12841 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, (24576 + 20), (12288 + 85), 340, 236, 16);
         /* J12842 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J12843 */
         JNX(TCBM_tcbNow)->md = 403;
         /* J12844 */
@@ -21155,7 +21155,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 403: ;
         /* J12848 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J12849 */
         var14 = 306;
         /* J12851 */
@@ -21167,7 +21167,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J12854 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J12855 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                 /* J12856 */
                 JNX(TCBM_tcbNow)->md = 404;
                 /* J12857 */
@@ -21179,11 +21179,11 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var14 = 60;
         }
         /* J12864 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J12865 */
             TCBManajer__TKilx(self, var1, 24676, 24676);
             /* J12866 */
-            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (12338 + 3), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, 24676, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (12338 + 3), 0, 0, 0);
         }
         /* J12868 */
         break;
@@ -21196,7 +21196,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J12873 */
         TCBManajer__TKilx(self, var1, 24676, (24676 + 20));
         /* J12874 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J12875 */
             if (TCBManajer_isMission(self, var1) == 0) {
                 /* J12876 */
@@ -21320,7 +21320,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
             /* J12948 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 17) = (-1);
             /* J12950 */
             for (var2 = 0; var2 < 7; ++var2) {
                 /* J12951 */
@@ -21328,15 +21328,15 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J12952 */
                 if ((((JSHL32(((JAX(TCBM_ConfigData, (var3 + 0)) & 255)), 16)) + (JSHL32(((JAX(TCBM_ConfigData, (var3 + 1)) & 255)), 8))) + ((JAX(TCBM_ConfigData, (var3 + 2)) & 255))) <= JAX(TCBM_Score, TCBM_iPlayerNo)) {
                     /* J12953 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 17) = var2;
                     /* J12954 */
                     break;
                 }
             }
             /* J12958 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 17) >= 0) {
                 /* J12959 */
-                for (var2 = 5; var2 >= JAXN(JNX(TCBM_tcbNow)->_work, 17, 24); --var2) {
+                for (var2 = 5; var2 >= JAX(JNX(TCBM_tcbNow)->_work, 17); --var2) {
                     /* J12960 */
                     var11 = ((var2 * 6) + 11820);
                     /* J12961 */
@@ -21355,7 +21355,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     JAX(TCBM_ConfigData, (var3 + 5)) = JAX(TCBM_ConfigData, (var11 + 5));
                 }
                 /* J12970 */
-                var2 = ((JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) * 6) + 11820);
+                var2 = ((JAX(JNX(TCBM_tcbNow)->_work, 17) * 6) + 11820);
                 /* J12971 */
                 JAX(TCBM_ConfigData, (var2 + 0)) = ((int8_t)(JSHR32(JAX(TCBM_Score, TCBM_iPlayerNo), 16)));
                 /* J12972 */
@@ -21409,7 +21409,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13002 */
         if (TCBM_iPlayMode == 5) {
             /* J13003 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 17) = (-1);
             /* J13004 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, (12288 + 6), 0, 0, 0);
         } else {
@@ -21424,19 +21424,19 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 413: ;
         /* J13013 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 480;
+        JAX(JNX(TCBM_tcbNow)->_work, 16) = 480;
         /* J13014 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 528;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 528;
         /* J13015 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 576;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 576;
         /* J13016 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 624;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 624;
         /* J13017 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 672;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 672;
         /* J13018 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 720;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 720;
         /* J13019 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 768;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 768;
         /* J13020 */
         JNX(TCBM_tcbNow)->md = 414;
         /* J13021 */
@@ -21453,13 +21453,13 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J13027 */
             JAX(var9, var3) -= 24;
             /* J13028 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) <= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) <= 0) {
                 /* J13029 */
-                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) = 0;
             }
         }
         /* J13033 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) <= 0) {
             /* J13034 */
             JNX(TCBM_tcbNow)->md = 415;
             /* J13035 */
@@ -21486,17 +21486,17 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J13048 */
             var10000 = JAX(TCBM_ConfigData, (var7 + 5));
             /* J13049 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) == var2) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 17) == var2) {
                 /* J13050 */
-                TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var2 + 71), 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24), var3);
+                TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var2 + 71), 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)), var3);
             } else {
                 /* J13052 */
-                TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var2 + 61), 12338, 0, JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24), var3);
+                TCBManajer_CreatePanelSingle(self, var1, 24596, 5, (var2 + 61), 12338, 0, JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)), var3);
             }
             /* J13055 */
-            TCBManajer_CreatePanelSingle(self, var1, 24596, (var2 + 6), JAX(self->CharAct_Name, (TCBM_iLanguage + 8)), 12339, 0, JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24), var3);
+            TCBManajer_CreatePanelSingle(self, var1, 24596, (var2 + 6), JAX(self->CharAct_Name, (TCBM_iLanguage + 8)), 12339, 0, JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)), var3);
             /* J13056 */
-            TCBManajer_CreateValueObjectB(self, var1, 24596, (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) + 360), (var3 + 7), (((JSHL32(((var5 & 255)), 16)) + (JSHL32(((var4 & 255)), 8))) + ((var6 & 255))), 7, 14, 100, 12339, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24596, (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) + 360), (var3 + 7), (((JSHL32(((var5 & 255)), 16)) + (JSHL32(((var4 & 255)), 8))) + ((var6 & 255))), 7, 14, 100, 12339, 0, 0, 0);
             /* J13057 */
             var3 += 37;
         }
@@ -21552,7 +21552,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13091 */
         TCBManajer_SetLoad(self, var1, true);
         /* J13092 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J13093 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 12, 12288, 0, 0, 0);
         /* J13094 */
@@ -21593,7 +21593,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 421: ;
         /* J13114 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J13115 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J13116 */
@@ -21618,7 +21618,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J13127 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J13128 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J13129 */
                     JNX(TCBM_tcbNow)->md = 422;
                     /* J13130 */
@@ -21630,16 +21630,16 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var3 += 48;
             }
             /* J13137 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
                 /* J13138 */
                 TCBManajer__TKilx(self, var1, (24576 + 20), (24576 + 20));
                 /* J13139 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != 4) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 14) != 4) {
                     /* J13140 */
-                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 5, ((JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 1)) + 262), (12288 + 5), 0, 144, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 48) + 48));
+                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 5, ((JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 14), 1)) + 262), (12288 + 5), 0, 144, ((JAX(JNX(TCBM_tcbNow)->_work, 14) * 48) + 48));
                 } else {
                     /* J13142 */
-                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 5, 279, (12288 + 5), 0, 144, ((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 48) + 48));
+                    TCBManajer_CreatePanelSingle(self, var1, (24576 + 20), 5, 279, (12288 + 5), 0, 144, ((JAX(JNX(TCBM_tcbNow)->_work, 14) * 48) + 48));
                 }
             }
         }
@@ -21665,7 +21665,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J13157 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J13158 */
-            switch (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+            switch (JAX(JNX(TCBM_tcbNow)->_work, 14)) {
             case 0: ;
                 /* J13160 */
                 JNX(TCBM_tcbNow)->md = 1003;
@@ -21715,7 +21715,7 @@ void TCBManajer_Game14(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             }
             /* J13187 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         }
         /* J13189 */
         break;
@@ -21762,9 +21762,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13216 */
         var2 = (1 - TCBM_iPlayerNo);
         /* J13217 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = (-1);
         /* J13218 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
         /* J13219 */
         JAX(TCBM_SpecialPushAno, var3) = JAX(JNX(JAX(self->ChrGameData, (var3 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var3 + 3)))->piGameDataPos, 34) + (JAX(JNX(JAX(self->ChrGameData, (var3 + 3)))->piGameDataXSize, 34) * 0)) + 0));
         /* J13220 */
@@ -21781,17 +21781,17 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13226 */
         var3 = (1 - TCBM_iPlayerNo);
         /* J13227 */
-        if (((((((((JAX(TCBM_tcbPlayer, 0) != NULL) && (JAX(TCBM_tcbPlayer, 1) != NULL)) && (JNX(JAX(TCBM_tcbPlayer, 0))->obj != NULL)) && (JNX(JAX(TCBM_tcbPlayer, 1))->obj != NULL)) && (((TCBM_iEventStatus & 1)) == 0)) && (TCBM_iTimer > 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) != JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano)) && (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) != JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano)) && (((TCBM_iPlayMode != 2) || (JAX(TCBM_PracticeSetting, 2) == 0)))) {
+        if (((((((((JAX(TCBM_tcbPlayer, 0) != NULL) && (JAX(TCBM_tcbPlayer, 1) != NULL)) && (JNX(JAX(TCBM_tcbPlayer, 0))->obj != NULL)) && (JNX(JAX(TCBM_tcbPlayer, 1))->obj != NULL)) && (((TCBM_iEventStatus & 1)) == 0)) && (TCBM_iTimer > 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 0) != JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano)) && (JAX(JNX(TCBM_tcbNow)->_work, 1) != JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano)) && (((TCBM_iPlayMode != 2) || (JAX(TCBM_PracticeSetting, 2) == 0)))) {
             /* J13228 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = (-1);
             /* J13229 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
             /* J13230 */
             if (TCBM_iPlayMode != 8) {
                 /* J13231 */
                 if (JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano == JAX(TCBM_SpecialPushAno, var2)) {
                     /* J13232 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano;
+                    JAX(JNX(TCBM_tcbNow)->_work, 0) = JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano;
                     /* J13233 */
                     if (TCBManajer_PushCheck(self, var1, 0, var3)) {
                         /* J13234 */
@@ -21815,7 +21815,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J13245 */
                 if (JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano == JAX(TCBM_SpecialPushAno, var3)) {
                     /* J13246 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
                     /* J13247 */
                     if (TCBManajer_PushCheck(self, var1, 1, var2)) {
                         /* J13248 */
@@ -21823,13 +21823,13 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J13249 */
                         JAX(TCBM_iPlayerIndex, 1) = var3;
                         /* J13250 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
                         /* J13251 */
                         TCBM_iKeylockStatus = 0;
                         /* J13252 */
                         TCBManajer__TKilx(self, var1, 12624, 12624);
                         /* J13253 */
-                        JAXN(JNX(TCBManajer__TaskMake(self, var1, 670, 12624))->_work, 0, 24) = (JAX(TCBM_CPURand, 0) % 4);
+                        JAX(JNX(TCBManajer__TaskMake(self, var1, 670, 12624))->_work, 0) = (JAX(TCBM_CPURand, 0) % 4);
                         /* J13254 */
                         TCBM_iMarkVisible = 1;
                         /* J13255 */
@@ -21850,7 +21850,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J13264 */
                     JAX(TCBM_bEventFlag, 1) = 0;
                     /* J13265 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano;
+                    JAX(JNX(TCBM_tcbNow)->_work, 0) = JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->ano;
                     /* J13266 */
                     if (TCBManajer_PushCheck(self, var1, 1, var3)) {
                         /* J13267 */
@@ -21860,7 +21860,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J13269 */
                         JAX(TCBM_bEventValueBuf, 1) = 0;
                         /* J13270 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
                         /* J13271 */
                         JAX(TCBM_iPlayerIndex, 0) = var2;
                         /* J13272 */
@@ -21878,7 +21878,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J13280 */
                     JAX(TCBM_bEventFlag, 1) = 0;
                     /* J13281 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
                     /* J13282 */
                     if (TCBManajer_PushCheck(self, var1, 1, var2)) {
                         /* J13283 */
@@ -21888,13 +21888,13 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J13285 */
                         JAX(TCBM_bEventValueBuf, 1) = 0;
                         /* J13286 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
                         /* J13287 */
                         TCBM_iKeylockStatus = 0;
                         /* J13288 */
                         TCBManajer__TKilx(self, var1, 12624, 12624);
                         /* J13289 */
-                        JAXN(JNX(TCBManajer__TaskMake(self, var1, 670, 12624))->_work, 0, 24) = (JAX(TCBM_CPURand, 0) % 4);
+                        JAX(JNX(TCBManajer__TaskMake(self, var1, 670, 12624))->_work, 0) = (JAX(TCBM_CPURand, 0) % 4);
                         /* J13290 */
                         TCBM_iMarkVisible = 1;
                         /* J13291 */
@@ -21921,7 +21921,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13304 */
         var10002 = (JAX(var7, 20)++);
         /* J13305 */
-        if ((((110 > JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)) || (TCBM_iKeylockStatus == 1))) && (TCBM_iKeylockStatus != (-1))) {
+        if ((((110 > JAX(JNX(TCBM_tcbNow)->_work, 20)) || (TCBM_iKeylockStatus == 1))) && (TCBM_iKeylockStatus != (-1))) {
             /* J13306 */
             if (TCBM_iKeylockStatus == 1) {
                 /* J13307 */
@@ -21957,13 +21957,13 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13324 */
         var11 = (1 - TCBM_iPlayerNo);
         /* J13325 */
-        if (110 <= JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)) {
+        if (110 <= JAX(JNX(TCBM_tcbNow)->_work, 20)) {
             /* J13326 */
             TCBManajer__TKilx(self, var1, 13632, 13633);
             /* J13327 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = (-1);
             /* J13328 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 3) = (-1);
             /* J13329 */
             if (TCBM_iPlayMode != 8) {
                 /* J13330 */
@@ -22144,9 +22144,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13429 */
         TCBManajer_CreatePanelSingle(self, var1, 12624, 5, 143, (var2 - 10), 0, 0, 0);
         /* J13430 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = (-1);
         /* J13431 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = (-1);
         /* J13432 */
         JNX(JAX(TCBM_tcbPlayer, var10))->md = 429;
         /* J13433 */
@@ -22180,9 +22180,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13449 */
         TCBManajer_CreatePanelSingle(self, var1, 12624, 5, 143, (var2 - 10), 0, 0, 0);
         /* J13450 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = (-1);
         /* J13451 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = (-1);
         /* J13452 */
         JNX(JAX(TCBM_tcbPlayer, var10))->md = 429;
         /* J13453 */
@@ -22241,7 +22241,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13482 */
         var2 = JNX(TCBM_tcbNow)->prio;
         /* J13483 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = (-1);
         /* J13484 */
         TCBManajer_CreatePanel(self, var1, (var2 + 1), 4096, 0, 205, 0, 9109504, 13041664, 0, 0, 0, 0, 0, 0, 13172736, 655360);
         /* J13485 */
@@ -22256,11 +22256,11 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13490 */
         var10 = (JNX(TCBM_tcbNow)->prio + 2);
         /* J13491 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) != JAX(TCBM_pushCounter, var2)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) != JAX(TCBM_pushCounter, var2)) {
             /* J13492 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JAX(TCBM_pushCounter, var2);
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = JAX(TCBM_pushCounter, var2);
             /* J13493 */
-            var3 = ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 200) / 100);
+            var3 = ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 200) / 100);
             /* J13494 */
             TCBManajer__TKilx(self, var1, var10, var10);
             /* J13495 */
@@ -22276,7 +22276,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 646: ;
         /* J13503 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = (TCBM_iPushTimer - 1);
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = (TCBM_iPushTimer - 1);
         /* J13504 */
         JNX(TCBM_tcbNow)->md = 647;
         /* J13505 */
@@ -22287,13 +22287,13 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13508 */
         var2 = (JNX(TCBM_tcbNow)->prio + 1);
         /* J13509 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) != TCBM_iPushTimer) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) != TCBM_iPushTimer) {
             /* J13510 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = TCBM_iPushTimer;
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = TCBM_iPushTimer;
             /* J13511 */
             TCBManajer__TKilx(self, var1, var2, var2);
             /* J13512 */
-            TCBManajer_CreateValueObjectB(self, var1, var2, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), TCBM_iPushTimer, 2, 28, 280, 12348, 0, 5, 0);
+            TCBManajer_CreateValueObjectB(self, var1, var2, JAX(JNX(TCBM_tcbNow)->_work, 2), JAX(JNX(TCBM_tcbNow)->_work, 3), TCBM_iPushTimer, 2, 28, 280, 12348, 0, 5, 0);
         }
         /* J13514 */
         break;
@@ -22325,9 +22325,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13530 */
         TCBManajer__TKilx(self, var1, 12625, 12634);
         /* J13531 */
-        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 0) + 3), 265, 201, 0, (-48), 160))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 0) + 1);
+        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 0) + 3), 265, 201, 0, (-48), 160))->_work, 20) = (JAX(TCBM_iPlayerIndex, 0) + 1);
         /* J13532 */
-        JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 1) + 3), 268, 201, 0, 528, 160))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 1) + 1);
+        JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 1) + 3), 268, 201, 0, 528, 160))->_work, 20) = (JAX(TCBM_iPlayerIndex, 1) + 1);
         /* J13533 */
         TCBManajer_CreatePanelSingle(self, var1, 12626, (JAX(TCBM_iPlayerIndex, 0) + 3), 278, 327, 0, 0, 0);
         /* J13534 */
@@ -22351,27 +22351,27 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13544 */
         JAX(TCBM_tcbEffect, 0) = TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 0) + 3), 266, 201, 0, 240, 160);
         /* J13545 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 0) + 1);
+        JAX(JNX(JAX(TCBM_tcbEffect, 0))->_work, 20) = (JAX(TCBM_iPlayerIndex, 0) + 1);
         /* J13546 */
         JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 12625, (JAX(TCBM_iPlayerIndex, 1) + 3), 269, 201, 0, 240, 160);
         /* J13547 */
-        JAXN(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 1) + 1);
+        JAX(JNX(JAX(TCBM_tcbEffect, 1))->_work, 20) = (JAX(TCBM_iPlayerIndex, 1) + 1);
         /* J13548 */
         TCBManajer__TaskMake(self, var1, 644, 12630);
         /* J13549 */
         TCBManajer__TaskMake(self, var1, 668, 12629);
         /* J13550 */
-        JAXN(JNX(TCBManajer__TaskMake(self, var1, 666, 12628))->_work, 0, 24) = 9;
+        JAX(JNX(TCBManajer__TaskMake(self, var1, 666, 12628))->_work, 0) = 9;
         /* J13551 */
         TCB * var13 = TCBManajer__TaskMake(self, var1, 646, 12633);
         /* J13552 */
-        JAXN(JNX(var13)->_work, 2, 24) = 240;
+        JAX(JNX(var13)->_work, 2) = 240;
         /* J13553 */
-        JAXN(JNX(var13)->_work, 3, 24) = 150;
+        JAX(JNX(var13)->_work, 3) = 150;
         /* J13554 */
         TCBManajer_CreatePanelSingle(self, var1, 12633, 5, 319, 12340, 0, 180, 160);
         /* J13555 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J13556 */
         JNX(TCBM_tcbNow)->md = 651;
         /* J13557 */
@@ -22384,7 +22384,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13561 */
         var2 = TCBM_iPlayerNo;
         /* J13562 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) % 20) == 0) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 9) % 20) == 0) {
             /* J13563 */
             TCBM_iReqSENo = 14;
             /* J13564 */
@@ -22490,10 +22490,10 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J13623 */
             if (JAX(TCBM_pushCounter, var3) <= 50) {
                 /* J13624 */
-                JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12624, ((1 - var2) + 3), 280, 201, 0, 0, 0))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 1) + 1);
+                JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12624, ((1 - var2) + 3), 280, 201, 0, 0, 0))->_work, 20) = (JAX(TCBM_iPlayerIndex, 1) + 1);
             } else {
                 /* J13626 */
-                JAXN(JNX(TCBManajer_CreatePanelSingle(self, var1, 12624, (var3 + 3), 280, 201, 0, 0, 0))->_work, 20, 24) = (JAX(TCBM_iPlayerIndex, 0) + 1);
+                JAX(JNX(TCBManajer_CreatePanelSingle(self, var1, 12624, (var3 + 3), 280, 201, 0, 0, 0))->_work, 20) = (JAX(TCBM_iPlayerIndex, 0) + 1);
             }
             /* J13629 */
             TCBManajer_CreateWipeInOut(self, var1, 0);
@@ -22732,7 +22732,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13757 */
         TCBM_bBackVisible = true;
         /* J13758 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J13759 */
         TCBManajer_CreateWipeInOut(self, var1, 0);
         /* J13760 */
@@ -22782,9 +22782,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13785 */
         var10 = (1 - TCBM_iPlayerNo);
         /* J13786 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) <= 24) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) <= 24) {
             /* J13787 */
-            if ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) % 6) == 0) {
+            if ((JAX(JNX(TCBM_tcbNow)->_work, 10) % 6) == 0) {
                 /* J13788 */
                 if (JAX(TCBM_pushCounter, var2) <= 50) {
                     /* J13789 */
@@ -22895,9 +22895,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 666: ;
         /* J13858 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 60) - 1);
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 60) - 1);
         /* J13859 */
-        TCBM_iPushTimer = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        TCBM_iPushTimer = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J13860 */
         JNX(TCBM_tcbNow)->md = 667;
         /* J13861 */
@@ -22910,14 +22910,14 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13865 */
         var10002 = (JAX(var7, 0)--);
         /* J13866 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) <= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) <= 0) {
             /* J13867 */
             TCBM_iPushTimer = 0;
             /* J13868 */
             TCBManajer__TKill(self, var1);
         } else {
             /* J13870 */
-            TCBM_iPushTimer = ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) / 60) + 1);
+            TCBM_iPushTimer = ((JAX(JNX(TCBM_tcbNow)->_work, 0) / 60) + 1);
         }
         /* J13872 */
         break;
@@ -22927,11 +22927,11 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13875 */
         var3 = TCBM_iPlayerNo;
         /* J13876 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J13877 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J13878 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J13879 */
         JAX(TCBM_bEventValueBuf, 0) = 0;
         /* J13880 */
@@ -22962,9 +22962,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13896 */
         if (TCBM_iPlayMode != 8) {
             /* J13897 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JMOD32(((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 1)), JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 147) + (JAX(JNX(self->pGameData)->piGameDataXSize, 147) * 3)) + JAX(TCBM_CPULevel, var10))));
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = JMOD32(((JAX(JNX(TCBM_tcbNow)->_work, 0) + 1)), JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 147) + (JAX(JNX(self->pGameData)->piGameDataXSize, 147) * 3)) + JAX(TCBM_CPULevel, var10))));
             /* J13898 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
                 /* J13899 */
                 var5 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 147) + (JAX(JNX(self->pGameData)->piGameDataXSize, 147) * 5)) + JAX(TCBM_CPULevel, var10)));
                 /* J13900 */
@@ -23036,12 +23036,12 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13943 */
         TCBManajer_CreatePanelSingle(self, var1, (JNX(TCBM_tcbNow)->prio + 1), 5, 347, 12292, 0, 0, 264);
         /* J13945 */
-        for (var2 = 0; var2 < ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))); ++var2) {
+        for (var2 = 0; var2 < ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))); ++var2) {
             /* J13946 */
-            TCBManajer_CreatePanelSingle(self, var1, ((var3 + 2) + var2), 5, (var2 + 261), 12293, 0, ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2))) & 255)))), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2))) & 255)))));
+            TCBManajer_CreatePanelSingle(self, var1, ((var3 + 2) + var2), 5, (var2 + 261), 12293, 0, ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2))) & 255)))), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2))) & 255)))));
         }
         /* J13949 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J13950 */
         TCBM_iKeylockStatus = 0;
         /* J13951 */
@@ -23054,15 +23054,15 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J13955 */
         var3 = (JNX(TCBM_tcbNow)->prio + 2);
         /* J13957 */
-        for (var2 = 0; var2 < ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))); ++var2) {
+        for (var2 = 0; var2 < ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))); ++var2) {
             /* J13958 */
-            var5 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2))) & 255))));
+            var5 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 2)) * 2))) & 255))));
             /* J13959 */
-            var4 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2))) & 255))));
+            var4 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + ((((JSHL32(var2, 1)) + 3)) * 2))) & 255))));
             /* J13960 */
             if (((((JAX(TCBM_TouchesStatus, 0) != 0) && (JAX(TCBM_TouchesXPos, 0) >= var5)) && (JAX(TCBM_TouchesXPos, 0) <= (var5 + 64))) && (JAX(TCBM_TouchesYPos, 0) >= var4)) && (JAX(TCBM_TouchesYPos, 0) <= (var4 + 64))) {
                 /* J13961 */
-                if (var2 != JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) {
+                if (var2 != JAX(JNX(TCBM_tcbNow)->_work, 10)) {
                     /* J13962 */
                     TCBM_iKeylockStatus = (-1);
                     /* J13963 */
@@ -23071,7 +23071,7 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     return;
                 }
                 /* J13967 */
-                if (var2 >= (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))) - 1)) {
+                if (var2 >= (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 146) + ((JAX(JNX(TCBM_tcbNow)->_work, 0) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 146))) + 2)) & 255)))) - 1)) {
                     /* J13968 */
                     TCBM_iKeylockStatus = 1;
                     /* J13969 */
@@ -23086,9 +23086,9 @@ void TCBManajer_Game15(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     return;
                 }
                 /* J13976 */
-                TCBManajer__TKilx(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var3), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var3));
+                TCBManajer__TKilx(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 10) + var3), (JAX(JNX(TCBM_tcbNow)->_work, 10) + var3));
                 /* J13977 */
-                TCBManajer_CreatePanelSingle(self, var1, (var3 + JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)), 5, 346, 12293, 0, var5, var4);
+                TCBManajer_CreatePanelSingle(self, var1, (var3 + JAX(JNX(TCBM_tcbNow)->_work, 10)), 5, 346, 12293, 0, var5, var4);
                 /* J13978 */
                 var7 = JNX(TCBM_tcbNow)->_work;
                 /* J13979 */
@@ -23140,15 +23140,15 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14010 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, 12329, 0, 0, 0);
             /* J14011 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
             /* J14012 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
             /* J14013 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = TCBManajer_GetCost(self, var1, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 19) = TCBManajer_GetCost(self, var1, 0);
             /* J14014 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
             /* J14015 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = JAX(TCBM_PlayerType, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 21) = JAX(TCBM_PlayerType, 0);
             /* J14016 */
             JNX(TCBM_tcbNow)->md = 1083;
             /* J14017 */
@@ -23160,13 +23160,13 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1083: ;
         /* J14022 */
-        TCBManajer_InitCharCard(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24), JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), false, 0);
+        TCBManajer_InitCharCard(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20), JAX(JNX(TCBM_tcbNow)->_work, 21), false, 0);
         /* J14023 */
-        JAX(TCBM_LoadData, 21) = JAXN(JNX(TCBM_tcbNow)->_work, 21, 24);
+        JAX(TCBM_LoadData, 21) = JAX(JNX(TCBM_tcbNow)->_work, 21);
         /* J14025 */
         for (var2 = 0; var2 < 8; ++var2) {
             /* J14026 */
-            var3 = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2);
+            var3 = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2);
             /* J14027 */
             JAX(TCBM_LoadData, (var2 + 6)) = (var3 + 255);
         }
@@ -23179,22 +23179,22 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14033 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameDataXSize, 3) * 0)) + 9)) + 6), 12338, 0, 16, 215);
         /* J14034 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 100, 221, (TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) + 1), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 100, 221, (TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) + 1), 2, 14, 100, 12338, 0, 0, 0);
         /* J14035 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 21, JAX(self->CharAct_Name, (TCBM_iLanguage + 4)), 12338, 0, 136, 220);
         /* J14036 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 390, 221, TCBManajer_GetExp(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 390, 221, TCBManajer_GetExp(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)), 2, 14, 100, 12338, 0, 0, 0);
         /* J14037 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 140, 12339, 0, 415, 221);
         /* J14038 */
         int16_t var15;
         /* J14039 */
-        if (TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) == 98) {
+        if (TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) == 98) {
             /* J14040 */
             var15 = 0;
         } else {
             /* J14042 */
-            var15 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
+            var15 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
         }
         /* J14045 */
         TCBManajer_CreateValueObjectB(self, var1, 24596, 426, 221, var15, 2, 14, 100, 12338, 0, 0, 0);
@@ -23207,7 +23207,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 250, 12338, 0, 312, 176);
         }
         /* J14052 */
-        if (TCBManajer_CardPutCount(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) > 0) {
+        if (TCBManajer_CardPutCount(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) > 0) {
             /* J14053 */
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 38, 12338, 0, 392, 280);
         } else {
@@ -23215,7 +23215,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 39, 12338, 0, 392, 280);
         }
         /* J14058 */
-        if (JAX(TCBM_PlayerCardFormationCount, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)) > 0) {
+        if (JAX(TCBM_PlayerCardFormationCount, JAX(JNX(TCBM_tcbNow)->_work, 20)) > 0) {
             /* J14059 */
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 225, 12338, 0, 264, 56);
             /* J14060 */
@@ -23225,17 +23225,17 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 240, 12338, 0, 8, 275);
         }
         /* J14065 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardAttackFmALL(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)));
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardAttackFmALL(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20)));
         /* J14066 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardDefenceFmALL(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)));
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardDefenceFmALL(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20)));
         /* J14067 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 92, 249, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 6, 14, 100, 12308, 1, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 92, 249, JAX(JNX(TCBM_tcbNow)->_work, 14), 6, 14, 100, 12308, 1, 0, 0);
         /* J14068 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 330, 249, JAXN(JNX(TCBM_tcbNow)->_work, 15, 24), 6, 14, 100, 12308, 1, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 330, 249, JAX(JNX(TCBM_tcbNow)->_work, 15), 6, 14, 100, 12308, 1, 0, 0);
         /* J14070 */
         for (var2 = 0; var2 < 8; ++var2) {
             /* J14071 */
-            var4 = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2);
+            var4 = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2);
             /* J14072 */
             var3 = TCBManajer_GetCardLevel(self, var1, var4);
             /* J14073 */
@@ -23249,20 +23249,20 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14080 */
         TCBManajer__TKilx(self, var1, 24646, 24646);
         /* J14081 */
-        TCBManajer_CreateValueObjectB(self, var1, 24646, 164, 48, TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24646, 164, 48, TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)), 2, 14, 100, 12338, 0, 0, 0);
         /* J14082 */
         TCBManajer_CreatePanelSingle(self, var1, 24646, 0, 140, 12339, 0, 189, 48);
         /* J14083 */
-        TCBManajer_CreateValueObjectB(self, var1, 24646, 200, 48, JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24646, 200, 48, JAX(JNX(TCBM_tcbNow)->_work, 19), 2, 14, 100, 12338, 0, 0, 0);
         /* J14084 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 8) == 0) {
             /* J14085 */
             JNX(TCBM_tcbNow)->md = 1086;
             /* J14086 */
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
             /* J14088 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
             /* J14090 */
             for (var2 = 0; var2 < 8; ++var2) {
                 /* J14091 */
@@ -23297,7 +23297,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J14109 */
                 if (TCBM_iStage == 2) {
                     /* J14110 */
-                    if (TCBManajer_CardPutCount(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24))) < 2) {
+                    if (TCBManajer_CardPutCount(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0))) < 2) {
                         /* J14111 */
                         JNX(TCBM_tcbNow)->md = 1093;
                         /* J14112 */
@@ -23305,7 +23305,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J14113 */
                         break;
                     }
-                } else if (TCBManajer_CardPutCheck(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)), 1) == 0) {
+                } else if (TCBManajer_CardPutCheck(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)), 1) == 0) {
                     /* J14116 */
                     JNX(TCBM_tcbNow)->md = 1094;
                     /* J14117 */
@@ -23325,7 +23325,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
                 /* J14126 */
                 TCBManajer_CreateWipeInOut(self, var1, 1);
-            } else if (TCBManajer_CardPutCount(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) == 0) {
+            } else if (TCBManajer_CardPutCount(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) == 0) {
                 /* J14128 */
                 JNX(TCBM_tcbNow)->md = 1096;
                 /* J14129 */
@@ -23419,13 +23419,13 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J14181 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J14182 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 11) = var2;
                     /* J14183 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24));
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11));
                     /* J14184 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+                    JAX(JNX(TCBM_tcbNow)->_work, 13) = JAX(JNX(TCBM_tcbNow)->_work, 12);
                     /* J14185 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 17) = 0;
                     /* J14186 */
                     JNX(TCBM_tcbNow)->md = 1091;
                     /* J14187 */
@@ -23443,7 +23443,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J14196 */
                     if (((((JAX(TCBM_TouchesXPos, 0) > var3) && (JAX(TCBM_TouchesXPos, 0) < (var3 + 150))) && (JAX(TCBM_TouchesYPos, 0) > 176)) && (JAX(TCBM_TouchesYPos, 0) < 210)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                         /* J14197 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = var2;
+                        JAX(JNX(TCBM_tcbNow)->_work, 9) = var2;
                         /* J14198 */
                         JNX(TCBM_tcbNow)->md = 1099;
                         /* J14199 */
@@ -23482,7 +23482,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14222 */
         if ((TCBM_iFade == 255) || (TCBM_iFade == 0)) {
             /* J14223 */
-            TCBManajer_InitCharCard(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24), JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), false, 1);
+            TCBManajer_InitCharCard(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20), JAX(JNX(TCBM_tcbNow)->_work, 21), false, 1);
             /* J14224 */
             JNX(TCBM_tcbNow)->md = 1046;
             /* J14225 */
@@ -23492,17 +23492,17 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1089: ;
         /* J14229 */
-        var2 = ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) * 56) + 40);
+        var2 = ((JAX(JNX(TCBM_tcbNow)->_work, 11) * 56) + 40);
         /* J14230 */
-        var3 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+        var3 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 12));
         /* J14231 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = JSHL32(var2, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = JSHL32(var2, 16);
         /* J14232 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = 10747904;
+        JAX(JNX(TCBM_tcbNow)->_work, 23) = 10747904;
         /* J14233 */
         TCBManajer__TKilx(self, var1, 24666, 24666);
         /* J14234 */
-        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24666, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 6), (var3 + 140), 12298, 0, var2, 164);
+        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24666, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 6), (var3 + 140), 12298, 0, var2, 164);
         /* J14235 */
         JNX(TCBM_tcbNow)->md = 1090;
         /* J14236 */
@@ -23511,9 +23511,9 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1090: ;
         /* J14239 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 11);
         /* J14240 */
-        TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+        TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 12));
         /* J14241 */
         int32_t * var10 = JNX(TCBM_tcbNow)->_work;
         /* J14242 */
@@ -23523,9 +23523,9 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14244 */
         JAX(var10, 23) += 65536;
         /* J14245 */
-        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x = JAXN(JNX(TCBM_tcbNow)->_work, 22, 24);
+        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x = JAX(JNX(TCBM_tcbNow)->_work, 22);
         /* J14246 */
-        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y = JAXN(JNX(TCBM_tcbNow)->_work, 23, 24);
+        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y = JAX(JNX(TCBM_tcbNow)->_work, 23);
         /* J14247 */
         TCBManajer__TLoop(self, var1, 9, 1091);
         /* J14248 */
@@ -23631,7 +23631,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1099: ;
         /* J14305 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 8) = 1;
         /* J14306 */
         TCBManajer_CreatePanelSingle(self, var1, 24676, 0, 266, 12368, 0, 0, 0);
         /* J14307 */
@@ -23643,7 +23643,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14310 */
         self->autoCardTask = AutoCardTask_new(self);
         /* J14311 */
-        AutoCardTask_start(self->autoCardTask, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+        AutoCardTask_start(self->autoCardTask, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 19), JAX(JNX(TCBM_tcbNow)->_work, 9));
         /* J14312 */
         JNX(TCBM_tcbNow)->md = 1100;
         /* J14313 */
@@ -23658,7 +23658,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J14318 */
                 for (var2 = 0; var2 < 8; ++var2) {
                     /* J14319 */
-                    TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2, AutoCardTask_get(self->autoCardTask, var2));
+                    TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2, AutoCardTask_get(self->autoCardTask, var2));
                 }
             }
             /* J14323 */
@@ -23697,7 +23697,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_CreatePanelSingle(self, var1, 24576, 5, 275, 12298, 0, 0, 0);
             }
             /* J14344 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 17) = 0;
             /* J14345 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, 12329, 0, 0, 0);
             /* J14346 */
@@ -23714,22 +23714,22 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         switch (TCBM_iCardPreviewMode) {
         case 0: ;
             /* J14354 */
-            TCBManajer_InitAutoCardBuf(self, var1, 10000, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 1));
+            TCBManajer_InitAutoCardBuf(self, var1, 10000, 0, (JAX(JNX(TCBM_tcbNow)->_work, 17) + 1));
             /* J14355 */
             break;
         case 1: ;
             /* J14357 */
-            TCBManajer_InitAutoCardBuf(self, var1, 10000, (-1), (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 1));
+            TCBManajer_InitAutoCardBuf(self, var1, 10000, (-1), (JAX(JNX(TCBM_tcbNow)->_work, 17) + 1));
             /* J14358 */
             break;
         case 2: ;
             /* J14360 */
-            TCBManajer_InitAutoCardBuf(self, var1, 10000, (-2), (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 1));
+            TCBManajer_InitAutoCardBuf(self, var1, 10000, (-2), (JAX(JNX(TCBM_tcbNow)->_work, 17) + 1));
         }
         /* J14363 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 0;
         /* J14364 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = (((TCBM_iCardBufCount + 11)) / 12);
+        JAX(JNX(TCBM_tcbNow)->_work, 16) = (((TCBM_iCardBufCount + 11)) / 12);
         /* J14365 */
         JNX(TCBM_tcbNow)->md = 1103;
         /* J14366 */
@@ -23740,7 +23740,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1103: ;
         /* J14370 */
-        var3 = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) * 12);
+        var3 = (JAX(JNX(TCBM_tcbNow)->_work, 13) * 12);
         /* J14372 */
         for (var2 = 0; var2 < 12; ++var2) {
             /* J14373 */
@@ -23760,21 +23760,21 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14382 */
         if (TCBM_iPlayMode == 7) {
             /* J14383 */
-            TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1), 3, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1), 3, 14, 100, 12338, 0, 0, 0);
             /* J14384 */
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 140, 12339, 0, 412, 16);
             /* J14385 */
-            TCBManajer_CreateValueObjectB(self, var1, 24586, 424, 16, JAXN(JNX(TCBM_tcbNow)->_work, 16, 24), 3, 14, 100, 12338, 1, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24586, 424, 16, JAX(JNX(TCBM_tcbNow)->_work, 16), 3, 14, 100, 12338, 1, 0, 0);
         } else {
             /* J14387 */
-            TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1), 3, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1), 3, 14, 100, 12338, 0, 0, 0);
             /* J14388 */
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 140, 12339, 0, 412, 16);
             /* J14389 */
-            TCBManajer_CreateValueObjectB(self, var1, 24586, 424, 16, JAXN(JNX(TCBM_tcbNow)->_work, 16, 24), 3, 14, 100, 12338, 1, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24586, 424, 16, JAX(JNX(TCBM_tcbNow)->_work, 16), 3, 14, 100, 12338, 1, 0, 0);
         }
         /* J14392 */
-        var4 = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) * 12);
+        var4 = (JAX(JNX(TCBM_tcbNow)->_work, 13) * 12);
         /* J14393 */
         var2 = 100;
         /* J14394 */
@@ -23785,11 +23785,11 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             if (TCBM_iPlayMode == 7) {
                 /* J14398 */
                 TCBManajer_CreatePanelSingle(self, var1, 24586, (var3 + 14), (JAX(TCBM_bCardLevelBuf, var4) + 55), 12338, 0, var2, var14);
-            } else if (TCBManajer_CardPutCheck(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAX(TCBM_iCardBuf, var4)) != 0) {
+            } else if (TCBManajer_CardPutCheck(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(TCBM_iCardBuf, var4)) != 0) {
                 /* J14400 */
                 TCBManajer_CreatePanelSingle(self, var1, 24586, (var3 + 14), (JAX(TCBM_bCardLevelBuf, var4) + 33), 12338, 0, var2, var14);
                 /* J14401 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) == JAX(TCBM_iCardBuf, var4)) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 12) == JAX(TCBM_iCardBuf, var4)) {
                     /* J14402 */
                     TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 244, 12340, 0, var2, var14);
                 } else {
@@ -23840,7 +23840,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 251, 12338, 0, 16, 272);
         }
         /* J14437 */
-        TCBManajer_CreatePanelSingle(self, var1, 24586, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 252), 12338, 0, 296, 272);
+        TCBManajer_CreatePanelSingle(self, var1, 24586, 0, (JAX(JNX(TCBM_tcbNow)->_work, 17) + 252), 12338, 0, 296, 272);
         /* J14438 */
         JNX(TCBM_tcbNow)->md = 1104;
         /* J14439 */
@@ -23864,11 +23864,11 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         } else {
             /* J14451 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) > 1) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 16) > 1) {
                 /* J14452 */
                 if (Controller_GetKey(JNX(self->controller), JAX(self->padID, 1), 0) != 0) {
                     /* J14453 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JMOD32((((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + JAXN(JNX(TCBM_tcbNow)->_work, 16, 24)) - 1)), JAXN(JNX(TCBM_tcbNow)->_work, 16, 24));
+                    JAX(JNX(TCBM_tcbNow)->_work, 13) = JMOD32((((JAX(JNX(TCBM_tcbNow)->_work, 13) + JAX(JNX(TCBM_tcbNow)->_work, 16)) - 1)), JAX(JNX(TCBM_tcbNow)->_work, 16));
                     /* J14454 */
                     JNX(TCBM_tcbNow)->md = 1103;
                     /* J14455 */
@@ -23879,7 +23879,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J14459 */
                 if (Controller_GetKey(JNX(self->controller), JAX(self->padID, 2), 0) != 0) {
                     /* J14460 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JMOD32(((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1)), JAXN(JNX(TCBM_tcbNow)->_work, 16, 24));
+                    JAX(JNX(TCBM_tcbNow)->_work, 13) = JMOD32(((JAX(JNX(TCBM_tcbNow)->_work, 13) + 1)), JAX(JNX(TCBM_tcbNow)->_work, 16));
                     /* J14461 */
                     JNX(TCBM_tcbNow)->md = 1103;
                     /* J14462 */
@@ -23896,14 +23896,14 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             } else if (((((JAX(TCBM_TouchesXPos, 0) > 296) && (JAX(TCBM_TouchesXPos, 0) < 500)) && (JAX(TCBM_TouchesYPos, 0) > 272)) && (JAX(TCBM_TouchesYPos, 0) < 320)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                 /* J14471 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = (((JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) + 1)) % 3);
+                JAX(JNX(TCBM_tcbNow)->_work, 17) = (((JAX(JNX(TCBM_tcbNow)->_work, 17) + 1)) % 3);
                 /* J14472 */
                 JNX(TCBM_tcbNow)->md = 1102;
                 /* J14473 */
                 JNX(TCBM_tcbNow)->lp = 0;
             } else if ((((((TCBM_iPlayMode != 7) && (JAX(TCBM_TouchesXPos, 0) > 16)) && (JAX(TCBM_TouchesXPos, 0) < 220)) && (JAX(TCBM_TouchesYPos, 0) > 272)) && (JAX(TCBM_TouchesYPos, 0) < 320)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                 /* J14475 */
-                TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 0);
+                TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), 0);
                 /* J14476 */
                 JNX(TCBM_tcbNow)->md = 1105;
                 /* J14477 */
@@ -23918,17 +23918,17 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J14483 */
                     if (((((JAX(TCBM_TouchesXPos, 0) > var2) && (JAX(TCBM_TouchesXPos, 0) < (var2 + 56))) && (JAX(TCBM_TouchesYPos, 0) > var4)) && (JAX(TCBM_TouchesYPos, 0) < (var4 + 88))) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                         /* J14484 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) = ((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) * 12) + var3);
+                        JAX(JNX(TCBM_tcbNow)->_work, 18) = ((JAX(JNX(TCBM_tcbNow)->_work, 13) * 12) + var3);
                         /* J14485 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) < TCBM_iCardBufCount) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 18) < TCBM_iCardBufCount) {
                             /* J14486 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = 0;
+                            JAX(JNX(TCBM_tcbNow)->_work, 19) = 0;
                             /* J14487 */
                             if (TCBM_iPlayMode != 7) {
                                 /* J14488 */
-                                JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = TCBManajer_CardPutCheck(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)));
+                                JAX(JNX(TCBM_tcbNow)->_work, 19) = TCBManajer_CardPutCheck(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)));
                                 /* J14489 */
-                                TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)));
+                                TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)));
                             }
                             /* J14492 */
                             JNX(TCBM_tcbNow)->md = 1107;
@@ -24006,71 +24006,71 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14541 */
             var3 = TCBManajer_GetTicket(self, var1);
             /* J14542 */
-            int16_t var13 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
+            int16_t var13 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
             /* J14543 */
-            var2 = TCBManajer_GetCardLevel(self, var1, JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)));
+            var2 = TCBManajer_GetCardLevel(self, var1, JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)));
             /* J14544 */
             switch (TCBM_iCardPreviewMode) {
             case 0: ;
                 /* J14546 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 19) = 1;
                 /* J14547 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 305, 24606, 12369, 340, 236, 16);
                 /* J14548 */
-                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) + 184), 12368, 0, 128, 128);
+                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) + 184), 12368, 0, 128, 128);
                 /* J14549 */
                 break;
             case 1: ;
                 /* J14551 */
                 if ((var3 >= var13) && (var2 < 10)) {
                     /* J14552 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 19) = 0;
                     /* J14553 */
                     TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 306, 24606, 12369, 90, 236, 16);
                 } else {
                     /* J14555 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = 1;
+                    JAX(JNX(TCBM_tcbNow)->_work, 19) = 1;
                     /* J14556 */
                     TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 307, 24606, 12369, 90, 236, 16);
                 }
                 /* J14559 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 305, 24606, 12369, 340, 236, 16);
                 /* J14560 */
-                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) + 184), 12368, 0, 128, 128);
+                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) + 184), 12368, 0, 128, 128);
             }
         } else {
             /* J14563 */
             var2 = TCBManajer_GetCost(self, var1, 0);
             /* J14564 */
-            var3 = TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24));
+            var3 = TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21));
             /* J14565 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 19) != 0) {
                 /* J14566 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 304, 24606, 12369, 90, 236, 16);
                 /* J14567 */
-                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) + 44), 12368, 0, 128, 128);
+                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) + 44), 12368, 0, 128, 128);
                 /* J14568 */
                 TCBManajer_CreatePanelSingle(self, var1, 24606, 0, 245, 12368, 0, 176, 144);
             } else if (var3 > var2) {
                 /* J14570 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 304, 24606, 12369, 90, 236, 16);
                 /* J14571 */
-                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) + 184), 12368, 0, 128, 128);
+                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) + 184), 12368, 0, 128, 128);
                 /* J14572 */
                 TCBManajer_CreatePanelSingle(self, var1, 24606, 0, 246, 12368, 0, 176, 144);
             } else {
                 /* J14574 */
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 303, 24606, 12369, 90, 236, 16);
                 /* J14575 */
-                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) + 184), 12368, 0, 128, 128);
+                TCBManajer_CreatePanelSingle(self, var1, 24606, ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 14), (JAX(TCBM_bCardLevelBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) + 184), 12368, 0, 128, 128);
             }
         }
         /* J14579 */
-        var2 = ((JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) % 12) + 8);
+        var2 = ((JAX(JNX(TCBM_tcbNow)->_work, 18) % 12) + 8);
         /* J14580 */
-        TCBManajer_CardGDTString(self, var1, 0, JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)), var2, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 0)), 24606, 12369, 208, 72, 16);
+        TCBManajer_CardGDTString(self, var1, 0, JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)), var2, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 0)), 24606, 12369, 208, 72, 16);
         /* J14581 */
-        TCBManajer_CardGDTString(self, var1, 0, JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)), var2, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 1)), 24606, 12369, 208, 90, 16);
+        TCBManajer_CardGDTString(self, var1, 0, JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)), var2, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 1)), 24606, 12369, 208, 90, 16);
         /* J14582 */
         JNX(TCBM_tcbNow)->md = 1108;
         /* J14583 */
@@ -24087,7 +24087,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14589 */
             if (TCBM_iPlayMode != 7) {
                 /* J14590 */
-                TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+                TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(JNX(TCBM_tcbNow)->_work, 12));
             }
             /* J14593 */
             JNX(TCBM_tcbNow)->md = 1111;
@@ -24111,10 +24111,10 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J14604 */
                         var3 = TCBManajer_GetCost(self, var1, 0);
                         /* J14605 */
-                        var4 = TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24));
+                        var4 = TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21));
                     }
                     /* J14608 */
-                    if ((var2 != 1) || ((var4 <= var3) && (JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) == 0))) {
+                    if ((var2 != 1) || ((var4 <= var3) && (JAX(JNX(TCBM_tcbNow)->_work, 19) == 0))) {
                         /* J14609 */
                         TCBManajer__TKilx(self, var1, 24616, 24616);
                         /* J14610 */
@@ -24130,7 +24130,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J14617 */
                             if (TCBM_iPlayMode != 7) {
                                 /* J14618 */
-                                TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+                                TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(JNX(TCBM_tcbNow)->_work, 12));
                             }
                             /* J14621 */
                             JNX(TCBM_tcbNow)->md = 1111;
@@ -24178,7 +24178,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14652 */
         TCBManajer__TKilx(self, var1, 24606, 24616);
         /* J14653 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = TCBManajer_GetCost(self, var1, 0);
+        JAX(JNX(TCBM_tcbNow)->_work, 19) = TCBManajer_GetCost(self, var1, 0);
         /* J14654 */
         JNX(TCBM_tcbNow)->md = 1105;
         /* J14655 */
@@ -24196,7 +24196,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14662 */
         if (TCBM_iPlayMode != 7) {
             /* J14663 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = TCBManajer_GetCost(self, var1, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 19) = TCBManajer_GetCost(self, var1, 0);
         }
         /* J14666 */
         JNX(TCBM_tcbNow)->md = 1103;
@@ -24210,15 +24210,15 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1113: ;
         /* J14672 */
-        TCBManajer_AddCard(self, var1, JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)), 1);
+        TCBManajer_AddCard(self, var1, JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)), 1);
         /* J14673 */
-        TCBManajer_AddTicket(self, var1, (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) * (-1)));
+        TCBManajer_AddTicket(self, var1, (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) * (-1)));
         /* J14674 */
         TCBManajer__FILESave(self, var1);
         /* J14675 */
-        if (TCBManajer_GetCardLevel(self, var1, JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24))) >= 0) {
+        if (TCBManajer_GetCardLevel(self, var1, JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18))) >= 0) {
             /* J14676 */
-            TCBM_iGetCardNo = JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 18, 24));
+            TCBM_iGetCardNo = JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 18));
             /* J14677 */
             TCBManajer_CreateWipeInOut(self, var1, 1);
             /* J14678 */
@@ -24246,13 +24246,13 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14691 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J14692 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = TCBM_iBallPreviewPage;
+            JAX(JNX(TCBM_tcbNow)->_work, 13) = TCBM_iBallPreviewPage;
             /* J14693 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(JNX(TCBM_tcbNow)->_work, 13);
             /* J14694 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
             /* J14695 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 16) = 0;
             /* J14697 */
             for (var2 = 1; var2 < 31; ++var2) {
                 /* J14698 */
@@ -24301,13 +24301,13 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14722 */
         TCBManajer__TKilx(self, var1, 24586, 24596);
         /* J14723 */
-        TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 1), 3, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24586, 374, 16, (JAX(JNX(TCBM_tcbNow)->_work, 13) + 1), 3, 14, 100, 12338, 0, 0, 0);
         /* J14724 */
         TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 140, 12339, 0, 412, 16);
         /* J14725 */
         TCBManajer_CreateValueObjectB(self, var1, 24586, 424, 16, 11, 3, 14, 100, 12338, 1, 0, 0);
         /* J14726 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 15, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 15);
         /* J14728 */
         for (var3 = 0; var3 < 2; ++var3) {
             /* J14729 */
@@ -24315,7 +24315,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14730 */
             bool var5 = true;
             /* J14731 */
-            var6 = JAXN(JNX(TCBM_tcbNow)->_work, (14 - var3), 24);
+            var6 = JAX(JNX(TCBM_tcbNow)->_work, (14 - var3));
             /* J14733 */
             for (var4 = 0; var4 < 7; ++var4) {
                 /* J14734 */
@@ -24341,12 +24341,12 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_CreatePanelSingle(self, var1, 24586, 5, 277, 12368, 0, (var2 + 0), 0);
             }
             /* J14749 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 13) == JAX(JNX(TCBM_tcbNow)->_work, 14)) {
                 /* J14750 */
                 break;
             }
             /* J14753 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) > JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 13) > JAX(JNX(TCBM_tcbNow)->_work, 14)) {
                 /* J14754 */
                 var2 += 600;
             } else {
@@ -24355,12 +24355,12 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J14760 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) == JAXN(JNX(TCBM_tcbNow)->_work, 16, 24)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 15) == JAX(JNX(TCBM_tcbNow)->_work, 16)) {
             /* J14761 */
             JNX(TCBM_tcbNow)->md = 1117;
             /* J14762 */
             JNX(TCBM_tcbNow)->lp = 0;
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) > 0) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 16) > 0) {
             /* J14764 */
             var11 = JNX(TCBM_tcbNow)->_work;
             /* J14765 */
@@ -24397,17 +24397,17 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14784 */
             if (Controller_GetKey(JNX(self->controller), JAX(self->padID, 1), 0) != 0) {
                 /* J14785 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) > 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 13) > 0) {
                     /* J14786 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(JNX(TCBM_tcbNow)->_work, 13);
                     /* J14787 */
                     var11 = JNX(TCBM_tcbNow)->_work;
                     /* J14788 */
                     var10002 = (JAX(var11, 13)--);
                     /* J14789 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
                     /* J14790 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 600;
+                    JAX(JNX(TCBM_tcbNow)->_work, 16) = 600;
                     /* J14791 */
                     JNX(TCBM_tcbNow)->md = 1116;
                     /* J14792 */
@@ -24415,17 +24415,17 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             } else if (Controller_GetKey(JNX(self->controller), JAX(self->padID, 2), 0) != 0) {
                 /* J14795 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) < 10) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 13) < 10) {
                     /* J14796 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(JNX(TCBM_tcbNow)->_work, 13);
                     /* J14797 */
                     var11 = JNX(TCBM_tcbNow)->_work;
                     /* J14798 */
                     var10002 = (JAX(var11, 13)++);
                     /* J14799 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
                     /* J14800 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = (-600);
+                    JAX(JNX(TCBM_tcbNow)->_work, 16) = (-600);
                     /* J14801 */
                     JNX(TCBM_tcbNow)->md = 1116;
                     /* J14802 */
@@ -24438,7 +24438,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             }
             /* J14809 */
-            TCBM_iBallPreviewPage = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+            TCBM_iBallPreviewPage = JAX(JNX(TCBM_tcbNow)->_work, 13);
         }
         /* J14811 */
         break;
@@ -24478,7 +24478,7 @@ void TCBManajer_Game16(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14831 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J14832 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+            JAX(JNX(TCBM_tcbNow)->_work, 12) = JAX(JNX(TCBM_tcbNow)->_work, 13);
             /* J14833 */
             JNX(TCBM_tcbNow)->md = 373;
             /* J14834 */
@@ -24535,32 +24535,32 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J14868 */
             TCB * var33 = TCBManajer__TaskMake(self, var1, 4, 16131);
             /* J14869 */
-            JAXN(JNX(var33)->_work, 0, 24) = 0;
+            JAX(JNX(var33)->_work, 0) = 0;
             /* J14870 */
-            JAXN(JNX(var33)->_work, 1, 24) = (JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3);
+            JAX(JNX(var33)->_work, 1) = (JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3);
             /* J14871 */
-            JAXN(JNX(var33)->_work, 2, 24) = (var3 * 512);
+            JAX(JNX(var33)->_work, 2) = (var3 * 512);
             /* J14872 */
             var33 = TCBManajer__TaskMake(self, var1, 4, 16131);
             /* J14873 */
-            JAXN(JNX(var33)->_work, 0, 24) = 2;
+            JAX(JNX(var33)->_work, 0) = 2;
             /* J14874 */
-            JAXN(JNX(var33)->_work, 1, 24) = ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3) + 1);
+            JAX(JNX(var33)->_work, 1) = ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3) + 1);
             /* J14875 */
-            JAXN(JNX(var33)->_work, 2, 24) = (var3 * 512);
+            JAX(JNX(var33)->_work, 2) = (var3 * 512);
             /* J14876 */
             var33 = TCBManajer__TaskMake(self, var1, 4, 16131);
             /* J14877 */
-            JAXN(JNX(var33)->_work, 0, 24) = 1;
+            JAX(JNX(var33)->_work, 0) = 1;
             /* J14878 */
-            JAXN(JNX(var33)->_work, 1, 24) = ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3) + 2);
+            JAX(JNX(var33)->_work, 1) = ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataPos, 0) + (JAX(JNX(JAX(self->ChrGameData, 1))->piGameDataXSize, 0) * 0)) + var3)) * 3) + 2);
             /* J14879 */
-            JAXN(JNX(var33)->_work, 2, 24) = (var3 * 512);
+            JAX(JNX(var33)->_work, 2) = (var3 * 512);
         }
         /* J14882 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J14883 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
         /* J14884 */
         TCBManajer__SetAct(self, var1, 1, 0);
         /* J14885 */
@@ -24641,9 +24641,9 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14932 */
         JNX(var23)->wObjFlag |= 2;
         /* J14933 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J14934 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = TCBM_iBackXOffset;
+        JAX(JNX(TCBM_tcbNow)->_work, 7) = TCBM_iBackXOffset;
         /* J14935 */
         if (TCBM_iZoomBase != 100) {
             /* J14936 */
@@ -24667,9 +24667,9 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J14947 */
         TCBManajer__SetAct(self, var1, 1, 0);
         /* J14948 */
-        TCBManajer__SetObj(self, var1, JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->prio);
+        TCBManajer__SetObj(self, var1, JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->prio);
         /* J14949 */
-        TCBManajer_SpriteSet(self, TCBM_objExec, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer_SpriteSet(self, TCBM_objExec, JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J14950 */
         JNX(TCBM_tcbNow)->md = 5;
         /* J14951 */
@@ -24680,42 +24680,42 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 5: ;
         /* J14955 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J14956 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J14957 */
-        JNX(TCBM_objExec)->img = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->img;
+        JNX(TCBM_objExec)->img = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->img;
         /* J14958 */
-        JNX(TCBM_objExec)->acttype = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->acttype;
+        JNX(TCBM_objExec)->acttype = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->acttype;
         /* J14959 */
-        JNX(TCBM_objExec)->ano = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->ano;
+        JNX(TCBM_objExec)->ano = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->ano;
         /* J14960 */
-        JNX(TCBM_objExec)->wObjFlag = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->wObjFlag;
+        JNX(TCBM_objExec)->wObjFlag = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->wObjFlag;
         /* J14961 */
-        JNX(TCBM_objExec)->prio = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->prio;
+        JNX(TCBM_objExec)->prio = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->prio;
         /* J14962 */
-        JNX(TCBM_objExec)->y = (JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->y - 2621440);
+        JNX(TCBM_objExec)->y = (JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->y - 2621440);
         /* J14963 */
-        JAXN(JNX(TCBM_objExec)->Work, 0, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JAX(JNX(TCBM_objExec)->Work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J14964 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) {
             /* J14965 */
-            var2 = (TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 1) {
+            var2 = (TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAX(JNX(TCBM_tcbNow)->_work, 0)));
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 1) {
             /* J14967 */
-            var2 = (((TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))) / 3);
+            var2 = (((TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAX(JNX(TCBM_tcbNow)->_work, 0)))) / 3);
         } else {
             /* J14969 */
-            var2 = (((TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))) / 2);
+            var2 = (((TCBM_iBackXOffset + JAX(TCBM_iBackXPosSprite, JAX(JNX(TCBM_tcbNow)->_work, 0)))) / 2);
         }
         /* J14972 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J14973 */
         JNX(TCBM_objExec)->x = JSHL32(((var3 - (JSHR32(var2, 16))) - 40), 16);
         /* J14974 */
-        JNX(TCBM_objExec)->iXZoomObj = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->iXZoomObj;
+        JNX(TCBM_objExec)->iXZoomObj = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->iXZoomObj;
         /* J14975 */
-        JNX(TCBM_objExec)->iYZoomObj = JNX(JNX(JAX(TCBM_tcbBack, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)))->obj)->iYZoomObj;
+        JNX(TCBM_objExec)->iYZoomObj = JNX(JNX(JAX(TCBM_tcbBack, JAX(JNX(TCBM_tcbNow)->_work, 0)))->obj)->iYZoomObj;
         /* J14976 */
         if (((!TCBM_bBlackOut) && (!TCBM_bEffectFullScreen)) && TCBM_bBackVisible) {
             /* J14977 */
@@ -24779,7 +24779,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J15012 */
         TCBManajer__ActReq(self, var1);
         /* J15013 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J15014 */
         JNX(TCBM_tcbNow)->md = 9;
         /* J15015 */
@@ -24825,7 +24825,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J15039 */
         JNX(var26)->wObjFlag |= 2;
         /* J15040 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J15041 */
         JNX(TCBM_objExec)->iXZoomObj = TCBM_iZoomBase;
         /* J15042 */
@@ -24840,7 +24840,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J15047 */
         TCBManajer__ActReq(self, var1);
         /* J15048 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J15049 */
         JNX(TCBM_tcbNow)->md = 11;
         /* J15050 */
@@ -24886,7 +24886,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J15074 */
         JNX(var26)->wObjFlag |= 2;
         /* J15075 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J15076 */
         JNX(TCBM_objExec)->iXZoomObj = TCBM_iZoomBase;
         /* J15077 */
@@ -24895,7 +24895,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 12: ;
         /* J15080 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J15081 */
         TCBManajer__SetAct(self, var1, 5, 7);
         /* J15082 */
@@ -24908,7 +24908,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 13: ;
         /* J15087 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J15088 */
         if (((!TCBM_bBlackOut) && (((JAX(TCBM_PlayerState, 0) & 1)) == 0)) && (((JAX(TCBM_PlayerState, 1) & 1)) == 0)) {
             /* J15089 */
@@ -24920,7 +24920,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J15093 */
                 for (var2 = 0; var2 < JNX(TCBM_objExec)->iLinkNum; ++var2) {
                     /* J15094 */
-                    var23 = JAXN(JNX(TCBM_objExec)->lnk, var2, 13);
+                    var23 = JAX(JNX(TCBM_objExec)->lnk, var2);
                     /* J15095 */
                     JNX(var23)->wObjFlag &= (-2);
                 }
@@ -24931,10 +24931,10 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J15100 */
                 if (var3 == 0) {
                     /* J15101 */
-                    var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+                    var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
                 } else {
                     /* J15103 */
-                    var2 = ((-128) - JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+                    var2 = ((-128) - JAX(JNX(TCBM_tcbNow)->_work, 1));
                 }
                 /* J15106 */
                 TCBManajer__SetXY(self, var1, JSHL32(var2, 16), (-524288));
@@ -24943,9 +24943,9 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J15108 */
                 JAX(var27, 1) -= 16;
                 /* J15109 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) <= (-128)) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 1) <= (-128)) {
                     /* J15110 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                 }
             } else {
                 /* J15113 */
@@ -25014,7 +25014,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J15149 */
         TCBManajer__ActReq(self, var1);
         /* J15150 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JSHR32(TCBM_iBackYPos, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JSHR32(TCBM_iBackYPos, 16);
         /* J15151 */
         JNX(TCBM_tcbNow)->md = 18;
         /* J15152 */
@@ -25044,7 +25044,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J15166 */
             for (var2 = 0; var2 < JNX(TCBM_objExec)->iLinkNum; ++var2) {
                 /* J15167 */
-                var23 = JAXN(JNX(TCBM_objExec)->lnk, var2, 13);
+                var23 = JAX(JNX(TCBM_objExec)->lnk, var2);
                 /* J15168 */
                 JNX(var23)->wObjFlag &= (-2);
             }
@@ -25053,7 +25053,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J15172 */
             TCBManajer__ActReq(self, var1);
             /* J15173 */
-            TCBManajer__SetXY(self, var1, JSHL32(((-JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)) * 480), 16), JSHL32(((8 - (JSHR32(var2, 16))) - 4), 16));
+            TCBManajer__SetXY(self, var1, JSHL32(((-JAX(JNX(TCBM_tcbNow)->_work, 0)) * 480), 16), JSHL32(((8 - (JSHR32(var2, 16))) - 4), 16));
         }
         /* J15175 */
         break;
@@ -25837,7 +25837,7 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 22: ;
         /* J15681 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J15682 */
         TCBManajer__SetAct(self, var1, 5, 19);
         /* J15683 */
@@ -25858,11 +25858,11 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J15691 */
             TCBManajer__SetObj(self, var1, 18);
             /* J15692 */
-            TCBManajer__SetXY(self, var1, 0, JSHL32(((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 0) - 96), 16));
+            TCBManajer__SetXY(self, var1, 0, JSHL32(((JAX(JNX(TCBM_tcbNow)->_work, 1) + 0) - 96), 16));
             /* J15694 */
             for (var2 = 0; var2 < JNX(TCBM_objExec)->iLinkNum; ++var2) {
                 /* J15695 */
-                var26 = JAXN(JNX(TCBM_objExec)->lnk, var2, 13);
+                var26 = JAX(JNX(TCBM_objExec)->lnk, var2);
                 /* J15696 */
                 JNX(var26)->wObjFlag &= (-2);
             }
@@ -25871,9 +25871,9 @@ void TCBManajer_Game17(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J15700 */
             JAX(var27, 1) -= 4;
             /* J15701 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) <= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 1) <= 0) {
                 /* J15702 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 48;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 48;
             }
         } else {
             /* J15705 */
@@ -26001,7 +26001,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBM_iTaskSleep = 3;
         }
         /* J15780 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 3;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 3;
         /* J15781 */
         TCBManajer__TLoop(self, var1, 6, 738);
         /* J15782 */
@@ -26018,7 +26018,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 739: ;
         /* J15791 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) != 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) != 0) {
             /* J15792 */
             var11 = JNX(TCBM_tcbNow)->_work;
             /* J15793 */
@@ -26249,13 +26249,13 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J15936 */
                 var13 = JAX(TCBM_TotalDamage, var5);
                 /* J15937 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = JDIV32((((((var12 * ((var7 + 1))) - var13)) * 100) * JAX(TCBM_WinPoint, var5)), ((JAX(TCBM_PlayerLife, var5) * ((TCBM_iRound + 1)))));
+                JAX(JNX(TCBM_tcbNow)->_work, 2) = JDIV32((((((var12 * ((var7 + 1))) - var13)) * 100) * JAX(TCBM_WinPoint, var5)), ((JAX(TCBM_PlayerLife, var5) * ((TCBM_iRound + 1)))));
                 /* J15938 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = ((JAX(TCBM_WinPoint, var5) * 60) - JAX(TCBM_StageTime, var5));
+                JAX(JNX(TCBM_tcbNow)->_work, 3) = ((JAX(TCBM_WinPoint, var5) * 60) - JAX(TCBM_StageTime, var5));
                 /* J15939 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = (JAX(TCBM_StageBonus, 7) + (var6 * 1000));
+                JAX(JNX(TCBM_tcbNow)->_work, 4) = (JAX(TCBM_StageBonus, 7) + (var6 * 1000));
                 /* J15940 */
-                JAX(TCBM_StageBonus, 0) = ((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) / 2) * 100);
+                JAX(TCBM_StageBonus, 0) = ((JAX(JNX(TCBM_tcbNow)->_work, 2) / 2) * 100);
                 /* J15941 */
                 if (JAX(TCBM_StageBonus, 0) < 0) {
                     /* J15942 */
@@ -26269,7 +26269,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     JAX(var18, 0) += (JAX(TCBM_PerfectNum, var5) * 10000);
                 }
                 /* J15950 */
-                JAX(TCBM_StageBonus, 1) = ((JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) / 2) * 100);
+                JAX(TCBM_StageBonus, 1) = ((JAX(JNX(TCBM_tcbNow)->_work, 3) / 2) * 100);
                 /* J15951 */
                 if (JAX(TCBM_StageBonus, 1) < 0) {
                     /* J15952 */
@@ -26291,13 +26291,13 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J15964 */
                 JAX(TCBM_StageBonus, 3) = JAX(TCBM_MaxComboCount, var5);
                 /* J15965 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
                 /* J15966 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                 /* J15967 */
-                var7 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+                var7 = JAX(JNX(TCBM_tcbNow)->_work, 2);
                 /* J15968 */
-                var13 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+                var13 = JAX(JNX(TCBM_tcbNow)->_work, 3);
                 /* J15969 */
                 if (TCBM_iPlayMode != 5) {
                     /* J15970 */
@@ -26426,21 +26426,21 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 747: ;
         /* J16058 */
-        var12 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var12 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J16059 */
         TCBManajer__TKilx(self, var1, (var12 + 20608), (var12 + 20608));
         /* J16060 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) == JAXN(JNX(TCBM_tcbNow)->_work, 5, 24)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 3) == JAX(JNX(TCBM_tcbNow)->_work, 5)) {
             /* J16061 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 6);
         } else {
             /* J16063 */
             var2 = (var12 + 20608);
         }
         /* J16066 */
-        TCBManajer_CreateValueObject(self, var1, var2, JAXN(JNX(TCBM_tcbNow)->_work, 5, 24), JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), JAX(TCBM_StageBonus, var12), JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 8, 153, 12417, 0);
+        TCBManajer_CreateValueObject(self, var1, var2, JAX(JNX(TCBM_tcbNow)->_work, 5), JAX(JNX(TCBM_tcbNow)->_work, 4), JAX(TCBM_StageBonus, var12), JAX(JNX(TCBM_tcbNow)->_work, 2), 8, 153, 12417, 0);
         /* J16067 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) == JAXN(JNX(TCBM_tcbNow)->_work, 5, 24)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 3) == JAX(JNX(TCBM_tcbNow)->_work, 5)) {
             /* J16068 */
             TCBManajer__TKill(self, var1);
         } else {
@@ -26449,9 +26449,9 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16071 */
             JAX(var11, 5) -= 32;
             /* J16072 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) <= JAXN(JNX(TCBM_tcbNow)->_work, 3, 24)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 5) <= JAX(JNX(TCBM_tcbNow)->_work, 3)) {
                 /* J16073 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+                JAX(JNX(TCBM_tcbNow)->_work, 5) = JAX(JNX(TCBM_tcbNow)->_work, 3);
             }
         }
         /* J16076 */
@@ -26514,15 +26514,15 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16115 */
         ++TCBM_iRound;
         /* J16116 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J16117 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J16118 */
         if (TCBM_bWin && (TCBM_iPlayMode != 0)) {
             /* J16119 */
             if (TCBM_iPlayMode != 5) {
                 /* J16120 */
-                JAXN(JNX(TCBM_tcbNow)->_work, var2, 24) = ((TCBM_iTimer * JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 3) + (JAX(JNX(self->pGameData)->piGameDataXSize, 3) * 4)) + JAX(TCBM_CPULevel, 1)))) / 100);
+                JAX(JNX(TCBM_tcbNow)->_work, var2) = ((TCBM_iTimer * JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 3) + (JAX(JNX(self->pGameData)->piGameDataXSize, 3) * 4)) + JAX(TCBM_CPULevel, 1)))) / 100);
             }
             /* J16123 */
             var11 = TCBM_PlayerOrder;
@@ -26539,7 +26539,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var10002 = (JAX(var11, var2)++);
         }
         /* J16132 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 120;
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = 120;
         /* J16133 */
         JNX(TCBM_tcbNow)->md = 750;
         /* J16134 */
@@ -26550,14 +26550,14 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16137 */
         if (TCBM_iPlayMode == 8) {
             /* J16138 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 2) != 0) {
                 /* J16139 */
                 var11 = JNX(TCBM_tcbNow)->_work;
                 /* J16140 */
                 var10002 = (JAX(var11, 2)--);
             }
             /* J16143 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
                 /* J16144 */
                 JAX(TCBM_PlayerLife, 0) = JAX(TCBM_Life, 0);
                 /* J16145 */
@@ -26581,7 +26581,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16156 */
             for (var2 = 0; var2 < 2; ++var2) {
                 /* J16157 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, var2, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, var2) != 0) {
                     /* J16158 */
                     if (JAX(TCBM_Life, var2) < JAX(TCBM_PlayerLife, var2)) {
                         /* J16159 */
@@ -26594,24 +26594,24 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var10002 = (JAX(var11, var2)--);
                     } else {
                         /* J16164 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, var2, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, var2) = 0;
                     }
                     /* J16167 */
-                    if ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) && (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 0)) {
+                    if ((JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) && (JAX(JNX(TCBM_tcbNow)->_work, 1) == 0)) {
                         /* J16168 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 20;
+                        JAX(JNX(TCBM_tcbNow)->_work, 2) = 20;
                     }
                 }
             }
             /* J16173 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 2) != 0) {
                 /* J16174 */
                 var11 = JNX(TCBM_tcbNow)->_work;
                 /* J16175 */
                 var10002 = (JAX(var11, 2)--);
             }
             /* J16178 */
-            if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 0) && (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0)) {
+            if (((JAX(JNX(TCBM_tcbNow)->_work, 0) == 0) && (JAX(JNX(TCBM_tcbNow)->_work, 1) == 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0)) {
                 /* J16179 */
                 JAX(TCBM_PlayerLife, 0) = JAX(TCBM_Life, 0);
                 /* J16180 */
@@ -26751,19 +26751,19 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16261 */
         TCB * var10 = TCBManajer__TaskMake(self, var1, 808, 24576);
         /* J16262 */
-        JAXN(JNX(var10)->_work, 0, 24) = 11;
+        JAX(JNX(var10)->_work, 0) = 11;
         /* J16263 */
         TCBManajer_CREATE_STRING(self, var1, 101, 24576, 0, 40, 12304, 0, 1048576, 7864320, 0, 0, 0, 0, 0, 0, 16);
         /* J16264 */
-        JAXN(JNX(var10)->_work, 1, 24) = 12288;
+        JAX(JNX(var10)->_work, 1) = 12288;
         /* J16265 */
         var10 = TCBManajer__TaskMake(self, var1, 839, 20488);
         /* J16266 */
-        JAXN(JNX(var10)->_work, 0, 24) = 49;
+        JAX(JNX(var10)->_work, 0) = 49;
         /* J16267 */
-        JAXN(JNX(var10)->_work, 1, 24) = 12304;
+        JAX(JNX(var10)->_work, 1) = 12304;
         /* J16268 */
-        JAXN(JNX(var10)->_work, 2, 24) = 0;
+        JAX(JNX(var10)->_work, 2) = 0;
         /* J16269 */
         TCBManajer_CreatePanel(self, var1, 20488, 4096, 16750080, 12289, 0, 0, 9633792, 0, 0, 0, 0, 0, 0, 15728640, 6094848);
         /* J16270 */
@@ -26800,13 +26800,13 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16288 */
         TCBManajer_GdtBGM(self, var1, 28);
         /* J16289 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J16290 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 1;
         /* J16291 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
         /* J16292 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = 0;
         /* J16293 */
         JNX(TCBM_tcbNow)->md = 758;
         /* J16294 */
@@ -26830,17 +26830,17 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
             /* J16305 */
-            if ((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) % 40) == 0) {
+            if ((JAX(JNX(TCBM_tcbNow)->_work, 0) % 40) == 0) {
                 /* J16306 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) < 40) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 2) < 40) {
                     /* J16307 */
-                    var2 = ((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) % 8) + 20480);
+                    var2 = ((JAX(JNX(TCBM_tcbNow)->_work, 1) % 8) + 20480);
                     /* J16308 */
                     TCBManajer__TKilx(self, var1, var2, var2);
                     /* J16309 */
-                    TCBManajer_CreatePanel(self, var1, var2, 8192, (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + 460), 16384, 16777215, 0, 22609920, 0, (-9175040), 0, (-65536), 0, 0, 0, 0);
+                    TCBManajer_CreatePanel(self, var1, var2, 8192, (JAX(JNX(TCBM_tcbNow)->_work, 2) + 460), 16384, 16777215, 0, 22609920, 0, (-9175040), 0, (-65536), 0, 0, 0, 0);
                     /* J16310 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 1)) % 8);
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = (((JAX(JNX(TCBM_tcbNow)->_work, 1) + 1)) % 8);
                     /* J16311 */
                     var11 = JNX(TCBM_tcbNow)->_work;
                     /* J16312 */
@@ -26903,7 +26903,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16346 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, (24576 + 1), (12288 + 25), 340, 236, 16);
         /* J16347 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J16348 */
         TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, 274, (12288 + 23), 0, 0, 0);
         /* J16349 */
@@ -26916,7 +26916,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 761: ;
         /* J16354 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J16355 */
         if (TCBManajer_CheckBack(self, var1, JAX(TCBM_TouchesXPos, 0), JAX(TCBM_TouchesYPos, 0), JAX(TCBM_TouchesStatus, 0))) {
             /* J16356 */
@@ -26943,7 +26943,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J16368 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J16369 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J16370 */
                     JNX(TCBM_tcbNow)->md = 762;
                     /* J16371 */
@@ -26955,11 +26955,11 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var3 = 60;
             }
             /* J16378 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
                 /* J16379 */
                 TCBManajer__TKilx(self, var1, (24576 + 2), (24576 + 2));
                 /* J16380 */
-                TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), (12288 + 23), 0, 0, 0);
+                TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), (12288 + 23), 0, 0, 0);
             }
         }
         /* J16383 */
@@ -26971,7 +26971,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 763: ;
         /* J16388 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 1) {
             /* J16389 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J16390 */
@@ -27184,7 +27184,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16508 */
         TCBManajer_BTDataSet(self, var1, 2);
         /* J16509 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J16511 */
         for (var2 = 0; var2 < 8; ++var2) {
             /* J16512 */
@@ -27224,7 +27224,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 778: ;
         /* J16536 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J16537 */
         TCBManajer_BTDataSet(self, var1, 7);
         /* J16538 */
@@ -27336,7 +27336,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16605 */
         TCBManajer_SetLoad(self, var1, true);
         /* J16606 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J16607 */
         TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, 275, (12288 + 3), 0, 0, 0);
         /* J16608 */
@@ -27361,7 +27361,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 787: ;
         /* J16619 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J16620 */
         var3 = 306;
         /* J16622 */
@@ -27373,7 +27373,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J16625 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J16626 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                 /* J16627 */
                 JNX(TCBM_tcbNow)->md = 788;
                 /* J16628 */
@@ -27385,11 +27385,11 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var3 = 60;
         }
         /* J16635 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J16636 */
             TCBManajer__TKilx(self, var1, (24576 + 2), (24576 + 2));
             /* J16637 */
-            TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 260), (12288 + 3), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, (24576 + 2), 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 260), (12288 + 3), 0, 0, 0);
         }
         /* J16639 */
         break;
@@ -27400,7 +27400,7 @@ void TCBManajer_Game2(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 789: ;
         /* J16644 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 1) {
             /* J16645 */
             TCBM_iPlayMode = 8;
             /* J16646 */
@@ -27670,7 +27670,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16805 */
         TCBM_iChrSelectPlayer = 0;
         /* J16806 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J16807 */
         TCBManajer__TKilx(self, var1, 24576, 24616);
         /* J16808 */
@@ -27687,7 +27687,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J16814 */
         if ((TCBManajer_isMission(self, var1) == 0) && (TCBM_iPlayMode != 8)) {
             /* J16815 */
-            JAX(TCBM_PlayerType, var16) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+            JAX(TCBM_PlayerType, var16) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
             /* J16816 */
             JAX(TCBM_AICtrl, var16) = false;
             /* J16817 */
@@ -27710,9 +27710,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16828 */
             TCBM_iStageMax = 90;
             /* J16829 */
-            TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+            TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
             /* J16830 */
-            JAX(TCBM_PlayerType, TCBM_iPlayerNo) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+            JAX(TCBM_PlayerType, TCBM_iPlayerNo) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
             /* J16831 */
             TCBManajer_CreateWipeInOut(self, var1, 1);
             /* J16832 */
@@ -27723,9 +27723,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16835 */
             if (TCBM_iPlayMode == 2) {
                 /* J16836 */
-                JAX(TCBM_PlayerType, TCBM_iChrSelectPlayer) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+                JAX(TCBM_PlayerType, TCBM_iChrSelectPlayer) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
                 /* J16837 */
-                TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+                TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
                 /* J16838 */
                 if (TCBM_iChrSelectPlayer == 1) {
                     /* J16839 */
@@ -27733,7 +27733,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J16840 */
                     TCBManajer_InitCharCard(self, var1, 0, JAX(TCBM_PlayerType, 0), false, 0);
                     /* J16841 */
-                    TCBManajer_InitCharCard(self, var1, TCBM_iChrSelectPlayer, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)), false, 0);
+                    TCBManajer_InitCharCard(self, var1, TCBM_iChrSelectPlayer, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)), false, 0);
                     /* J16842 */
                     TCBManajer_CreateWipeInOut(self, var1, 1);
                     /* J16843 */
@@ -27749,9 +27749,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             } else {
                 /* J16850 */
-                TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+                TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
                 /* J16851 */
-                JAX(TCBM_PlayerType, var16) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+                JAX(TCBM_PlayerType, var16) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
                 /* J16852 */
                 JAX(TCBM_AICtrl, var16) = false;
                 /* J16853 */
@@ -27767,7 +27767,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J16858 */
                 if (TCBM_iPlayMode == 8) {
                     /* J16859 */
-                    JAX(TCBM_PlayerType, var2) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+                    JAX(TCBM_PlayerType, var2) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
                     /* J16860 */
                     JAX(TCBM_AICtrl, var16) = false;
                     /* J16861 */
@@ -27872,7 +27872,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16925 */
             TCBM_iChrSelectPlayer = 1;
             /* J16926 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
             /* J16927 */
             TCBManajer__TKilx(self, var1, 24576, 24656);
             /* J16928 */
@@ -27888,7 +27888,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J16934 */
             TCBM_iChrSelectPlayer = 0;
             /* J16935 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
             /* J16936 */
             TCBManajer__TKilx(self, var1, 24576, 24626);
             /* J16937 */
@@ -27956,13 +27956,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JAX(self->padID, 4) = Controller_AddPad(JNX(self->controller), 240, 140, 360, 90, 4, 16640);
         }
         /* J16978 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J16979 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J16980 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
         /* J16981 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = 0;
         /* J16982 */
         JAX(TCBM_LoadData, 1) = 0;
         /* J16983 */
@@ -28025,13 +28025,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1012: ;
         /* J17020 */
-        JAX(TCBM_LoadData, 6) = JAX(TCBM_bCharIndex, JMOD32((((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + TCBM_cstatusCount) - 1)), TCBM_cstatusCount));
+        JAX(TCBM_LoadData, 6) = JAX(TCBM_bCharIndex, JMOD32((((JAX(JNX(TCBM_tcbNow)->_work, 0) + TCBM_cstatusCount) - 1)), TCBM_cstatusCount));
         /* J17021 */
-        JAX(TCBM_LoadData, 7) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        JAX(TCBM_LoadData, 7) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J17022 */
-        JAX(TCBM_LoadData, 8) = JAX(TCBM_bCharIndex, JMOD32(((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 1)), TCBM_cstatusCount));
+        JAX(TCBM_LoadData, 8) = JAX(TCBM_bCharIndex, JMOD32(((JAX(JNX(TCBM_tcbNow)->_work, 0) + 1)), TCBM_cstatusCount));
         /* J17023 */
-        JAX(TCBM_LoadData, 3) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        JAX(TCBM_LoadData, 3) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J17024 */
         JAX(TCBM_LoadFilter, 3) = 187;
         /* J17025 */
@@ -28056,9 +28056,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17037 */
         TCBManajer__TKilx(self, var1, 24586, 24626);
         /* J17038 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
             /* J17039 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
             /* J17040 */
             TCBManajer__TKilx(self, var1, 24586, 24606);
             /* J17041 */
@@ -28066,7 +28066,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17042 */
             TCBManajer_CreatePanelSingle(self, var1, 24586, 7, 2, 12298, 0, 630, 56);
             /* J17043 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 7;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 7;
             /* J17044 */
             JNX(TCBM_tcbNow)->md = 1018;
             /* J17045 */
@@ -28079,12 +28079,12 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 15, 24616, 12351, 112, 144, 16);
             }
             /* J17051 */
-            TCBManajer_InitCharCard(self, var1, 0, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)), false, 0);
+            TCBManajer_InitCharCard(self, var1, 0, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)), false, 0);
             /* J17052 */
             TCBManajer_CreateWipeInOut(self, var1, 2);
         } else {
             /* J17054 */
-            TCBManajer_CreateValueObjectB(self, var1, 24626, 374, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 1), 3, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24626, 374, 16, (JAX(JNX(TCBM_tcbNow)->_work, 0) + 1), 3, 14, 100, 12338, 0, 0, 0);
             /* J17055 */
             TCBManajer_CreatePanelSingle(self, var1, 24626, 0, 140, 12339, 0, 412, 16);
             /* J17056 */
@@ -28101,13 +28101,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17063 */
             TCBManajer_CreatePanelSingle(self, var1, 24626, 0, (JAX(JNX(JAX(self->ChrGameData, 3))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, 3))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, 3))->piGameDataXSize, 3) * 0)) + 9)) + 6), 12338, 0, 16, (var23 + 226));
             /* J17064 */
-            var16 = TCBManajer_GetLevel(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+            var16 = TCBManajer_GetLevel(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
             /* J17065 */
             JAX(TCBM_Level, 0) = var16;
             /* J17066 */
             TCBManajer_CreateValueObjectB(self, var1, 24626, 98, (var23 + 231), (var16 + 1), 2, 14, 100, 12338, 0, 0, 0);
             /* J17067 */
-            TCBManajer_CreateValueObjectB(self, var1, 24626, 390, (var23 + 231), TCBManajer_GetExp(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24))), 2, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24626, 390, (var23 + 231), TCBManajer_GetExp(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0))), 2, 14, 100, 12338, 0, 0, 0);
             /* J17068 */
             TCBManajer_CreatePanelSingle(self, var1, 24626, 0, 141, 12339, 0, 415, (var23 + 230));
             /* J17069 */
@@ -28222,7 +28222,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         }
                     } else {
                         /* J17140 */
-                        TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+                        TCBManajer_CardRefresh(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
                         /* J17141 */
                         TCBManajer__TKilx(self, var1, 24586, 24606);
                         /* J17142 */
@@ -28238,11 +28238,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     }
                 } else {
                     /* J17149 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                     /* J17150 */
                     TCBManajer__TKilx(self, var1, 24586, 24606);
                     /* J17151 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JMOD32(((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 1)), TCBM_cstatusCount);
+                    JAX(JNX(TCBM_tcbNow)->_work, 0) = JMOD32(((JAX(JNX(TCBM_tcbNow)->_work, 0) + 1)), TCBM_cstatusCount);
                     /* J17152 */
                     TCBManajer_CreatePanelSingle(self, var1, 24586, 7, 2, 12298, 0, 144, 56);
                     /* J17153 */
@@ -28250,7 +28250,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J17154 */
                     TCBManajer_CreatePanelSingle(self, var1, 24586, 8, 2, 12298, 0, 630, 56);
                     /* J17155 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 8;
+                    JAX(JNX(TCBM_tcbNow)->_work, 2) = 8;
                     /* J17156 */
                     JNX(TCBM_tcbNow)->md = 1017;
                     /* J17157 */
@@ -28262,11 +28262,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             } else {
                 /* J17162 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                 /* J17163 */
                 TCBManajer__TKilx(self, var1, 24586, 24606);
                 /* J17164 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JMOD32((((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + TCBM_cstatusCount) - 1)), TCBM_cstatusCount);
+                JAX(JNX(TCBM_tcbNow)->_work, 0) = JMOD32((((JAX(JNX(TCBM_tcbNow)->_work, 0) + TCBM_cstatusCount) - 1)), TCBM_cstatusCount);
                 /* J17165 */
                 TCBManajer_CreatePanelSingle(self, var1, 24586, 6, 3, 12298, 0, (-342), 56);
                 /* J17166 */
@@ -28274,7 +28274,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17167 */
                 TCBManajer_CreatePanelSingle(self, var1, 24596, 7, 12, 12298, 0, 320, 320);
                 /* J17168 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 6;
+                JAX(JNX(TCBM_tcbNow)->_work, 2) = 6;
                 /* J17169 */
                 JNX(TCBM_tcbNow)->md = 1017;
                 /* J17170 */
@@ -28319,7 +28319,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17194 */
         TCBManajer__TKilx(self, var1, 24626, 24626);
         /* J17195 */
-        JAX(TCBM_LoadData, 4) = JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        JAX(TCBM_LoadData, 4) = JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J17196 */
         JAX(TCBM_LoadFilter, 4) = 251;
         /* J17197 */
@@ -28327,25 +28327,25 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17198 */
         TCBManajer_SetLoad(self, var1, true);
         /* J17199 */
-        TCBManajer_InitCharCard(self, var1, 0, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)), false, 0);
+        TCBManajer_InitCharCard(self, var1, 0, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)), false, 0);
         /* J17200 */
-        TCBManajer_CreateValueObjectB(self, var1, 24626, 374, 16, (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 1), 3, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24626, 374, 16, (JAX(JNX(TCBM_tcbNow)->_work, 0) + 1), 3, 14, 100, 12338, 0, 0, 0);
         /* J17201 */
         TCBManajer_CreatePanelSingle(self, var1, 24626, 0, 140, 12339, 0, 412, 16);
         /* J17202 */
         TCBManajer_CreateValueObjectB(self, var1, 24626, 424, 16, TCBM_cstatusCount, 3, 14, 100, 12338, 1, 0, 0);
         /* J17203 */
-        TCBManajer_CreatePanelSingle(self, var1, 24626, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), JAX(self->CharAct_Name, (TCBM_iLanguage + 4)), 12329, 0, 136, (var23 + 231));
+        TCBManajer_CreatePanelSingle(self, var1, 24626, JAX(JNX(TCBM_tcbNow)->_work, 2), JAX(self->CharAct_Name, (TCBM_iLanguage + 4)), 12329, 0, 136, (var23 + 231));
         /* J17204 */
         TCBManajer_CreatePanelSingle(self, var1, 24626, 0, (JAX(JNX(JAX(self->ChrGameData, ((1 - TCBM_iPlayerNo) + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, ((1 - TCBM_iPlayerNo) + 3)))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, ((1 - TCBM_iPlayerNo) + 3)))->piGameDataXSize, 3) * 0)) + 9)) + 6), 12338, 0, 16, (var23 + 226));
         /* J17205 */
-        var16 = TCBManajer_GetLevel(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)));
+        var16 = TCBManajer_GetLevel(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)));
         /* J17206 */
         JAX(TCBM_Level, 1) = var16;
         /* J17207 */
         TCBManajer_CreateValueObjectB(self, var1, 24626, 98, (var23 + 231), (var16 + 1), 2, 14, 100, 12338, 0, 0, 0);
         /* J17208 */
-        TCBManajer_CreateValueObjectB(self, var1, 24626, 390, (var23 + 231), TCBManajer_GetExp(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24))), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24626, 390, (var23 + 231), TCBManajer_GetExp(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0))), 2, 14, 100, 12338, 0, 0, 0);
         /* J17209 */
         TCBManajer_CreatePanelSingle(self, var1, 24626, 0, 141, 12339, 0, 415, (var23 + 230));
         /* J17210 */
@@ -28372,33 +28372,33 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1018: ;
         /* J17224 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 30) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 30) {
             /* J17225 */
             TCBManajer__TKilx(self, var1, 24596, 24596);
             /* J17226 */
-            TCBManajer_CreatePanelSingle(self, var1, 24596, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 11, 12298, 0, 320, 320);
+            TCBManajer_CreatePanelSingle(self, var1, 24596, JAX(JNX(TCBM_tcbNow)->_work, 2), 11, 12298, 0, 320, 320);
         }
         /* J17229 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 42) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 42) {
             /* J17230 */
             TCBManajer__TKilx(self, var1, 24606, 24606);
         }
         /* J17233 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) >= 60) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) >= 60) {
             /* J17234 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 6) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 6) {
                 /* J17235 */
                 TCBManajer_SwapGameData(self, var1, 7, 8);
                 /* J17236 */
                 TCBManajer_SwapGameData(self, var1, 6, 7);
-            } else if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 8) {
+            } else if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 8) {
                 /* J17238 */
                 TCBManajer_SwapGameData(self, var1, 6, 7);
                 /* J17239 */
                 TCBManajer_SwapGameData(self, var1, 7, 8);
             }
             /* J17242 */
-            if ((TCBM_iChrSelectPlayer == 1) && (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) == 0)) {
+            if ((TCBM_iChrSelectPlayer == 1) && (JAX(JNX(TCBM_tcbNow)->_work, 3) == 0)) {
                 /* J17243 */
                 JNX(TCBM_tcbNow)->md = 1019;
                 /* J17244 */
@@ -28422,7 +28422,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17256 */
         if (JAX(TCBM_TouchesXPos, 0) > 0) {
             /* J17257 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 1;
+            JAX(JNX(TCBM_tcbNow)->_work, 3) = 1;
             /* J17258 */
             TCBManajer__TKilx(self, var1, 24616, 24616);
             /* J17259 */
@@ -28446,15 +28446,15 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17269 */
             TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, 12329, 0, 0, (-8));
             /* J17270 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
             /* J17271 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
             /* J17272 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = TCBManajer_GetCost(self, var1, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 19) = TCBManajer_GetCost(self, var1, 0);
             /* J17273 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
             /* J17274 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = JAX(TCBM_PlayerType, 0);
+            JAX(JNX(TCBM_tcbNow)->_work, 21) = JAX(TCBM_PlayerType, 0);
             /* J17275 */
             JNX(TCBM_tcbNow)->md = 1021;
             /* J17276 */
@@ -28466,13 +28466,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1021: ;
         /* J17281 */
-        TCBManajer_InitCharCard(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24), JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), false, 0);
+        TCBManajer_InitCharCard(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20), JAX(JNX(TCBM_tcbNow)->_work, 21), false, 0);
         /* J17282 */
-        JAX(TCBM_LoadData, 21) = JAXN(JNX(TCBM_tcbNow)->_work, 21, 24);
+        JAX(TCBM_LoadData, 21) = JAX(JNX(TCBM_tcbNow)->_work, 21);
         /* J17284 */
         for (var2 = 0; var2 < 8; ++var2) {
             /* J17285 */
-            var16 = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2);
+            var16 = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2);
             /* J17286 */
             JAX(TCBM_LoadData, (var2 + 6)) = (var16 + 255);
         }
@@ -28483,22 +28483,22 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17291 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, (0 + 3)))->piGameDataXSize, 3) * 0)) + 9)) + 6), 12338, 0, 16, 30);
         /* J17292 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 100, 36, (TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) + 1), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 100, 36, (TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) + 1), 2, 14, 100, 12338, 0, 0, 0);
         /* J17293 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 21, JAX(self->CharAct_Name, (TCBM_iLanguage + 4)), 12338, 0, 136, 35);
         /* J17294 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 390, 36, TCBManajer_GetExp(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 390, 36, TCBManajer_GetExp(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)), 2, 14, 100, 12338, 0, 0, 0);
         /* J17295 */
         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 140, 12339, 0, 415, 36);
         /* J17296 */
         int16_t var22;
         /* J17297 */
-        if (TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) == 98) {
+        if (TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) == 98) {
             /* J17298 */
             var22 = 0;
         } else {
             /* J17300 */
-            var22 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((TCBManajer_GetLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
+            var22 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 43) + ((TCBManajer_GetLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) / 5) * JAX(JNX(self->pGameData)->piGameDataXSize, 43))) + 0));
         }
         /* J17303 */
         TCBManajer_CreateValueObjectB(self, var1, 24596, 426, 36, var22, 2, 14, 100, 12338, 0, 0, 0);
@@ -28513,19 +28513,19 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17308 */
         TCBManajer_CreatePanelSingle(self, var1, 24586, 0, 225, 12338, 0, 8, 88);
         /* J17309 */
-        TCBManajer_CreateValueObjectB(self, var1, 24586, 154, 86, JAX(TCBM_PlayerCardFormationCount, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)), 2, 14, 230, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24586, 154, 86, JAX(TCBM_PlayerCardFormationCount, JAX(JNX(TCBM_tcbNow)->_work, 20)), 2, 14, 230, 12338, 0, 0, 0);
         /* J17310 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardAttackFmALL(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)));
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardAttackFmALL(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20)));
         /* J17311 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardDefenceFmALL(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)));
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardDefenceFmALL(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 20)));
         /* J17312 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 92, 64, JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 6, 14, 100, 12308, 1, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 92, 64, JAX(JNX(TCBM_tcbNow)->_work, 14), 6, 14, 100, 12308, 1, 0, 0);
         /* J17313 */
-        TCBManajer_CreateValueObjectB(self, var1, 24596, 330, 64, JAXN(JNX(TCBM_tcbNow)->_work, 15, 24), 6, 14, 100, 12308, 1, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24596, 330, 64, JAX(JNX(TCBM_tcbNow)->_work, 15), 6, 14, 100, 12308, 1, 0, 0);
         /* J17315 */
         for (var2 = 0; var2 < 8; ++var2) {
             /* J17316 */
-            var4 = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2);
+            var4 = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2);
             /* J17317 */
             var16 = TCBManajer_GetCardLevel(self, var1, var4);
             /* J17318 */
@@ -28539,20 +28539,20 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17325 */
         TCBManajer__TKilx(self, var1, 24646, 24646);
         /* J17326 */
-        TCBManajer_CreateValueObjectB(self, var1, 24646, 390, 248, TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24646, 390, 248, TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)), 2, 14, 100, 12338, 0, 0, 0);
         /* J17327 */
         TCBManajer_CreatePanelSingle(self, var1, 24646, 0, 140, 12339, 0, 415, 248);
         /* J17328 */
-        TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 248, JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), 2, 14, 100, 12338, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 248, JAX(JNX(TCBM_tcbNow)->_work, 19), 2, 14, 100, 12338, 0, 0, 0);
         /* J17329 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 8) == 0) {
             /* J17330 */
             JNX(TCBM_tcbNow)->md = 1024;
             /* J17331 */
             JNX(TCBM_tcbNow)->lp = 0;
         } else {
             /* J17333 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
             /* J17335 */
             for (var2 = 0; var2 < 8; ++var2) {
                 /* J17336 */
@@ -28587,7 +28587,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17354 */
                 if (TCBM_iStage == 2) {
                     /* J17355 */
-                    if (TCBManajer_CardPutCount(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24))) < 2) {
+                    if (TCBManajer_CardPutCount(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0))) < 2) {
                         /* J17356 */
                         JNX(TCBM_tcbNow)->md = 1030;
                         /* J17357 */
@@ -28595,7 +28595,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J17358 */
                         break;
                     }
-                } else if (TCBManajer_CardPutCheck(self, var1, JAX(TCBM_bCharIndex, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)), 1) == 0) {
+                } else if (TCBManajer_CardPutCheck(self, var1, JAX(TCBM_bCharIndex, JAX(JNX(TCBM_tcbNow)->_work, 0)), 1) == 0) {
                     /* J17361 */
                     JNX(TCBM_tcbNow)->md = 1031;
                     /* J17362 */
@@ -28699,17 +28699,17 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J17419 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J17420 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 11) = var2;
                     /* J17421 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24));
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11));
                     /* J17422 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+                    JAX(JNX(TCBM_tcbNow)->_work, 13) = JAX(JNX(TCBM_tcbNow)->_work, 12);
                     /* J17423 */
                     TCBManajer__TKilx(self, var1, 24586, 24586);
                     /* J17425 */
                     for (var2 = 0; var2 < 8; ++var2) {
                         /* J17426 */
-                        var4 = TCBManajer_GetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2);
+                        var4 = TCBManajer_GetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2);
                         /* J17427 */
                         var16 = TCBManajer_GetCardLevel(self, var1, var4);
                         /* J17428 */
@@ -28729,7 +28729,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J17441 */
-            if ((((((JAX(TCBM_TouchesXPos, 0) <= 0) || (JAX(TCBM_TouchesXPos, 0) >= 216)) || (JAX(TCBM_TouchesYPos, 0) <= 80)) || (JAX(TCBM_TouchesYPos, 0) >= 120)) || (JAX(TCBM_TouchesStatus, 0) == 0)) || (JAX(TCBM_PlayerCardFormationCount, JAXN(JNX(TCBM_tcbNow)->_work, 20, 24)) <= 0)) {
+            if ((((((JAX(TCBM_TouchesXPos, 0) <= 0) || (JAX(TCBM_TouchesXPos, 0) >= 216)) || (JAX(TCBM_TouchesYPos, 0) <= 80)) || (JAX(TCBM_TouchesYPos, 0) >= 120)) || (JAX(TCBM_TouchesStatus, 0) == 0)) || (JAX(TCBM_PlayerCardFormationCount, JAX(JNX(TCBM_tcbNow)->_work, 20)) <= 0)) {
                 /* J17442 */
                 var16 = 8;
                 /* J17444 */
@@ -28737,7 +28737,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J17445 */
                     if (((((JAX(TCBM_TouchesXPos, 0) > var16) && (JAX(TCBM_TouchesXPos, 0) < (var16 + 150))) && (JAX(TCBM_TouchesYPos, 0) > 204)) && (JAX(TCBM_TouchesYPos, 0) < 238)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                         /* J17446 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = var2;
+                        JAX(JNX(TCBM_tcbNow)->_work, 9) = var2;
                         /* J17447 */
                         JNX(TCBM_tcbNow)->md = 1033;
                         /* J17448 */
@@ -28784,17 +28784,17 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1027: ;
         /* J17477 */
-        var2 = ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) * 56) + 40);
+        var2 = ((JAX(JNX(TCBM_tcbNow)->_work, 11) * 56) + 40);
         /* J17478 */
-        var16 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+        var16 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 12));
         /* J17479 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = JSHL32(var2, 16);
+        JAX(JNX(TCBM_tcbNow)->_work, 22) = JSHL32(var2, 16);
         /* J17480 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = 10747904;
+        JAX(JNX(TCBM_tcbNow)->_work, 23) = 10747904;
         /* J17481 */
         TCBManajer__TKilx(self, var1, 24666, 24666);
         /* J17482 */
-        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24666, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 6), (var16 + 140), 12298, 0, var2, 164);
+        JAX(TCBM_tcbEffect, 1) = TCBManajer_CreatePanelSingle(self, var1, 24666, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 6), (var16 + 140), 12298, 0, var2, 164);
         /* J17483 */
         JNX(TCBM_tcbNow)->md = 1028;
         /* J17484 */
@@ -28803,9 +28803,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1028: ;
         /* J17487 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 11);
         /* J17488 */
-        TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+        TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 12));
         /* J17489 */
         var9 = JNX(TCBM_tcbNow)->_work;
         /* J17490 */
@@ -28815,9 +28815,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17492 */
         JAX(var9, 23) += 65536;
         /* J17493 */
-        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x = JAXN(JNX(TCBM_tcbNow)->_work, 22, 24);
+        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->x = JAX(JNX(TCBM_tcbNow)->_work, 22);
         /* J17494 */
-        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y = JAXN(JNX(TCBM_tcbNow)->_work, 23, 24);
+        JNX(JNX(JAX(TCBM_tcbEffect, 1))->obj)->y = JAX(JNX(TCBM_tcbNow)->_work, 23);
         /* J17495 */
         TCBManajer__TLoop(self, var1, 9, 1029);
         /* J17496 */
@@ -28873,13 +28873,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1033: ;
         /* J17525 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 8) = 1;
         /* J17526 */
         self->autoCardTask = NULL;
         /* J17527 */
         self->autoCardTask = AutoCardTask_new(self);
         /* J17528 */
-        AutoCardTask_start(self->autoCardTask, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+        AutoCardTask_start(self->autoCardTask, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 19), JAX(JNX(TCBM_tcbNow)->_work, 9));
         /* J17529 */
         JNX(TCBM_tcbNow)->md = 1034;
         /* J17530 */
@@ -28894,7 +28894,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17535 */
                 for (var2 = 0; var2 < 8; ++var2) {
                     /* J17536 */
-                    TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2, AutoCardTask_get(self->autoCardTask, var2));
+                    TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2, AutoCardTask_get(self->autoCardTask, var2));
                 }
             }
             /* J17540 */
@@ -28916,19 +28916,19 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17549 */
         JAX(TCBM_LoadData, 15) = (-1);
         /* J17550 */
-        JAX(TCBM_LoadData, 14) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 255);
+        JAX(TCBM_LoadData, 14) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 255);
         /* J17551 */
         TCBManajer_SetLoad(self, var1, true);
         /* J17552 */
-        var16 = TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24));
+        var16 = TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21));
         /* J17553 */
         TCBManajer__TKilx(self, var1, 24616, 24636);
         /* J17554 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J17555 */
         var2 = TCBManajer_GetCardLevel(self, var1, var4);
         /* J17556 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 13) == 0) {
             /* J17557 */
             var2 = 0;
         }
@@ -28945,7 +28945,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17565 */
         TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 243, 12348, 0, 0, 0);
         /* J17566 */
-        if (var16 > JAXN(JNX(TCBM_tcbNow)->_work, 19, 24)) {
+        if (var16 > JAX(JNX(TCBM_tcbNow)->_work, 19)) {
             /* J17567 */
             TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 246, 12348, 0, 240, 174);
             /* J17568 */
@@ -28955,7 +28955,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17570 */
             TCBManajer_CreatePanelSingle(self, var1, 24646, 0, 140, 12339, 0, 415, 245);
             /* J17571 */
-            TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 245, JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), 2, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 245, JAX(JNX(TCBM_tcbNow)->_work, 19), 2, 14, 100, 12338, 0, 0, 0);
         } else {
             /* J17573 */
             TCBManajer__TKilx(self, var1, 24646, 24646);
@@ -28964,32 +28964,32 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17575 */
             TCBManajer_CreatePanelSingle(self, var1, 24646, 0, 140, 12339, 0, 415, 245);
             /* J17576 */
-            TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 245, JAXN(JNX(TCBM_tcbNow)->_work, 19, 24), 2, 14, 100, 12338, 0, 0, 0);
+            TCBManajer_CreateValueObjectB(self, var1, 24646, 426, 245, JAX(JNX(TCBM_tcbNow)->_work, 19), 2, 14, 100, 12338, 0, 0, 0);
         }
         /* J17579 */
-        var16 = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardAttackFmALL(self, var1, 0));
+        var16 = ((TCBManajer_GetAttackSelect(self, var1, 0) + TCBManajer_GetPutCardAttack(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardAttackFmALL(self, var1, 0));
         /* J17580 */
-        var2 = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24))) + TCBManajer_GetCardDefenceFmALL(self, var1, 0));
+        var2 = ((TCBManajer_GetDeffenceSelect(self, var1, 0) + TCBManajer_GetPutCardDefence(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21))) + TCBManajer_GetCardDefenceFmALL(self, var1, 0));
         /* J17581 */
-        if (var16 > JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+        if (var16 > JAX(JNX(TCBM_tcbNow)->_work, 14)) {
             /* J17582 */
             TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 253, 12348, 0, 403, 186);
-        } else if (var16 < JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) {
+        } else if (var16 < JAX(JNX(TCBM_tcbNow)->_work, 14)) {
             /* J17584 */
             TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 254, 12348, 0, 403, 186);
         }
         /* J17587 */
-        TCBManajer_CreateValueObjectB(self, var1, 24616, 338, 186, JMath_abs((var16 - JAXN(JNX(TCBM_tcbNow)->_work, 14, 24))), 5, 14, 100, 12358, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24616, 338, 186, JMath_abs((var16 - JAX(JNX(TCBM_tcbNow)->_work, 14))), 5, 14, 100, 12358, 0, 0, 0);
         /* J17588 */
-        if (var2 > JAXN(JNX(TCBM_tcbNow)->_work, 15, 24)) {
+        if (var2 > JAX(JNX(TCBM_tcbNow)->_work, 15)) {
             /* J17589 */
             TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 253, 12348, 0, 403, 215);
-        } else if (var2 < JAXN(JNX(TCBM_tcbNow)->_work, 15, 24)) {
+        } else if (var2 < JAX(JNX(TCBM_tcbNow)->_work, 15)) {
             /* J17591 */
             TCBManajer_CreatePanelSingle(self, var1, 24616, 0, 254, 12348, 0, 403, 215);
         }
         /* J17594 */
-        TCBManajer_CreateValueObjectB(self, var1, 24616, 338, 215, JMath_abs((var2 - JAXN(JNX(TCBM_tcbNow)->_work, 15, 24))), 5, 14, 100, 12358, 0, 0, 0);
+        TCBManajer_CreateValueObjectB(self, var1, 24616, 338, 215, JMath_abs((var2 - JAX(JNX(TCBM_tcbNow)->_work, 15))), 5, 14, 100, 12358, 0, 0, 0);
         /* J17595 */
         JNX(TCBM_tcbNow)->md = 1036;
         /* J17596 */
@@ -29008,7 +29008,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17604 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J17605 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = var2;
                 /* J17606 */
                 JNX(TCBM_tcbNow)->md = 1037;
                 /* J17607 */
@@ -29022,7 +29022,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17614 */
         if (((((JAX(TCBM_TouchesXPos, 0) > 192) && (JAX(TCBM_TouchesXPos, 0) < 288)) && (JAX(TCBM_TouchesYPos, 0) > 92)) && (JAX(TCBM_TouchesYPos, 0) < 236)) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
             /* J17615 */
-            if (TCBManajer_GetPutCardCost(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) > JAXN(JNX(TCBM_tcbNow)->_work, 19, 24)) {
+            if (TCBManajer_GetPutCardCost(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21)) > JAX(JNX(TCBM_tcbNow)->_work, 19)) {
                 /* J17616 */
                 TCBM_iReqSENo = 0;
                 /* J17617 */
@@ -29055,7 +29055,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1037: ;
         /* J17634 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J17635 */
         var16 = 0;
         /* J17637 */
@@ -29063,7 +29063,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17638 */
             if (var16 < 90) {
                 /* J17639 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
                     /* J17640 */
                     var4 = (var2 - 1);
                     /* J17641 */
@@ -29078,26 +29078,26 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     var2 = (((var2 + 1)) % 90);
                 }
                 /* J17649 */
-                if ((((TCBManajer_GetCardLevel(self, var1, var2) < 0) || (TCBManajer_CardPutCheck(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), var2) != 0))) && (var2 != 0)) {
+                if ((((TCBManajer_GetCardLevel(self, var1, var2) < 0) || (TCBManajer_CardPutCheck(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), var2) != 0))) && (var2 != 0)) {
                     /* J17650 */
                     ++var16;
                     /* J17651 */
                     continue;
                 }
                 /* J17654 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+                JAX(JNX(TCBM_tcbNow)->_work, 23) = JAX(JNX(TCBM_tcbNow)->_work, 13);
                 /* J17655 */
                 JNX(TCBM_tcbNow)->md = 1039;
                 /* J17656 */
                 JNX(TCBM_tcbNow)->lp = 0;
                 /* J17657 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = var2;
                 /* J17658 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 174;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = 174;
                 /* J17659 */
-                TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAXN(JNX(TCBM_tcbNow)->_work, 13, 24));
+                TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(JNX(TCBM_tcbNow)->_work, 13));
                 /* J17660 */
-                JAX(TCBM_LoadData, 15) = (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) + 255);
+                JAX(TCBM_LoadData, 15) = (JAX(JNX(TCBM_tcbNow)->_work, 13) + 255);
                 /* J17661 */
                 TCBManajer_SetLoad(self, var1, true);
                 /* J17662 */
@@ -29117,7 +29117,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1039: ;
         /* J17673 */
-        var2 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 13, 24));
+        var2 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 13));
         /* J17674 */
         TCBManajer__TKilx(self, var1, 24626, 24636);
         /* J17675 */
@@ -29125,42 +29125,42 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17676 */
         JAX(var9, 22) -= 16;
         /* J17677 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) < 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 22) < 0) {
             /* J17678 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
             /* J17679 */
             JNX(TCBM_tcbNow)->md = 1040;
             /* J17680 */
             JNX(TCBM_tcbNow)->lp = 0;
         }
         /* J17683 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) {
             /* J17684 */
-            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12343, 0, 240, (174 - JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)));
+            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12343, 0, 240, (174 - JAX(JNX(TCBM_tcbNow)->_work, 22)));
             /* J17685 */
-            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12343, 0, 240, (174 - JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)));
+            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12343, 0, 240, (174 - JAX(JNX(TCBM_tcbNow)->_work, 22)));
             /* J17686 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) != 0) {
                 /* J17687 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 22) == 0) {
                 }
                 /* J17690 */
-                TCBManajer_CreatePanelSingle(self, var1, 24636, 14, (TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 23, 24)) + 44), 12338, 0, 240, (348 - JAXN(JNX(TCBM_tcbNow)->_work, 22, 24)));
+                TCBManajer_CreatePanelSingle(self, var1, 24636, 14, (TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 23)) + 44), 12338, 0, 240, (348 - JAX(JNX(TCBM_tcbNow)->_work, 22)));
             }
         } else {
             /* J17693 */
-            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12338, 0, 240, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 174));
+            TCBManajer_CreatePanelSingle(self, var1, 24626, 15, (var2 + 44), 12338, 0, 240, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 174));
             /* J17694 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) != 0) {
                 /* J17695 */
-                var2 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 23, 24));
+                var2 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 23));
                 /* J17696 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 23, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 23) == 0) {
                     /* J17697 */
                     var2 = 0;
                 }
                 /* J17700 */
-                TCBManajer_CreatePanelSingle(self, var1, 24636, 14, (var2 + 44), 12343, 0, 240, (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) + 0));
+                TCBManajer_CreatePanelSingle(self, var1, 24636, 14, (var2 + 44), 12343, 0, 240, (JAX(JNX(TCBM_tcbNow)->_work, 22) + 0));
             }
         }
         /* J17703 */
@@ -29174,7 +29174,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1041: ;
         /* J17709 */
-        TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+        TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(JNX(TCBM_tcbNow)->_work, 12));
         /* J17710 */
         TCBManajer__TKilx(self, var1, 24616, 24636);
         /* J17711 */
@@ -29185,7 +29185,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1042: ;
         /* J17715 */
-        TCBManajer_SetCardNo(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 21, 24), JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), JAXN(JNX(TCBM_tcbNow)->_work, 13, 24));
+        TCBManajer_SetCardNo(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 21), JAX(JNX(TCBM_tcbNow)->_work, 11), JAX(JNX(TCBM_tcbNow)->_work, 13));
         /* J17716 */
         TCBManajer__TKilx(self, var1, 24616, 24636);
         /* J17717 */
@@ -29234,9 +29234,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17741 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 10, 12329, 0, 0, 0);
         /* J17742 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J17743 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = (-1);
         /* J17744 */
         JNX(TCBM_tcbNow)->md = 1047;
         /* J17745 */
@@ -29247,7 +29247,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1047: ;
         /* J17749 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J17750 */
         TCBManajer__TKilx(self, var1, 24586, 24586);
         /* J17751 */
@@ -29315,7 +29315,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J17789 */
                             var11 = var21;
                             /* J17790 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > 0) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 10) > 0) {
                                 /* J17791 */
                                 var9 = JNX(TCBM_tcbNow)->_work;
                                 /* J17792 */
@@ -29327,7 +29327,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J17796 */
                             var11 = var21;
                             /* J17797 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < (JAX(TCBM_PlayerCardFormationCount, 0) - 3)) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 10) < (JAX(TCBM_PlayerCardFormationCount, 0) - 3)) {
                                 /* J17798 */
                                 var9 = JNX(TCBM_tcbNow)->_work;
                                 /* J17799 */
@@ -29352,7 +29352,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J17814 */
                     if (((((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesXPos, 0) < 480)) && (JAX(TCBM_TouchesYPos, 0) > var16)) && (JAX(TCBM_TouchesYPos, 0) < (80 + var16))) && (JAX(TCBM_TouchesStatus, 0) != 0)) {
                         /* J17815 */
-                        if ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var2) < JAX(TCBM_PlayerCardFormationCount, 0)) {
+                        if ((JAX(JNX(TCBM_tcbNow)->_work, 10) + var2) < JAX(TCBM_PlayerCardFormationCount, 0)) {
                             /* J17816 */
                             TCBManajer_CreateWipeInOut(self, var1, 1);
                             /* J17817 */
@@ -29360,7 +29360,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J17818 */
                             TCBManajer_PushSE(self, var1, 0);
                             /* J17819 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var2);
+                            JAX(JNX(TCBM_tcbNow)->_work, 12) = (JAX(JNX(TCBM_tcbNow)->_work, 10) + var2);
                             /* J17820 */
                             JNX(TCBM_tcbNow)->md = 1049;
                             /* J17821 */
@@ -29374,9 +29374,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J17831 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) != JAX(JNX(TCBM_tcbNow)->_work, 11)) {
                 /* J17832 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                 /* J17833 */
                 TCBManajer__TKilx(self, var1, 24596, 24596);
                 /* J17834 */
@@ -29384,11 +29384,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17835 */
                 var16 = 0;
                 /* J17837 */
-                for (var2 = 71; (var16 < 3) && ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16) < JAX(TCBM_PlayerCardFormationCount, 0)); var2 += 80) {
+                for (var2 = 71; (var16 < 3) && ((JAX(JNX(TCBM_tcbNow)->_work, 10) + var16) < JAX(TCBM_PlayerCardFormationCount, 0)); var2 += 80) {
                     /* J17838 */
-                    var4 = (((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)) / 32);
+                    var4 = (((JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)) / 32);
                     /* J17839 */
-                    var5 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                    var5 = JAX(JNX(TCBM_tcbNow)->_work, 10);
                     /* J17840 */
                     if (((JAX(JAX(TCBM_PlayerCardFormationOK, 0), var4) & JSHL32(1, (((var5 + var16)) % 32)))) != 0) {
                         /* J17841 */
@@ -29398,19 +29398,19 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 221, 12338, 0, 0, (var2 - 15));
                     }
                     /* J17846 */
-                    TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, 0), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)), 24596, 12339, 24, (var2 - 9), 16);
+                    TCBManajer_GDTString(self, var1, 0, JAX(self->GameData_TextPage, ((TCBM_iLanguage * 3) + 0)), JAX(JAX(TCBM_PlayerCardFormation, 0), (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)), 24596, 12339, 24, (var2 - 9), 16);
                     /* J17847 */
-                    TCBManajer_CreateValueObjectB(self, var1, 24596, 290, (var2 - 7), TCBManajer_GetCardAttackFm(self, var1, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)), 6, 14, 100, 12379, 1, 0, 0);
+                    TCBManajer_CreateValueObjectB(self, var1, 24596, 290, (var2 - 7), TCBManajer_GetCardAttackFm(self, var1, 0, (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)), 6, 14, 100, 12379, 1, 0, 0);
                     /* J17848 */
-                    TCBManajer_CreateValueObjectB(self, var1, 24596, 396, (var2 - 7), TCBManajer_GetCardDefenceFm(self, var1, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)), 6, 14, 100, 12379, 1, 0, 0);
+                    TCBManajer_CreateValueObjectB(self, var1, 24596, 396, (var2 - 7), TCBManajer_GetCardDefenceFm(self, var1, 0, (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)), 6, 14, 100, 12379, 1, 0, 0);
                     /* J17849 */
                     var6 = 0;
                     /* J17850 */
-                    if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 1)) != 0) {
+                    if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 1)) != 0) {
                         /* J17851 */
                         for (var4 = 0; var4 < 8; ++var4) {
                             /* J17852 */
-                            int16_t var18 = JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 5) + var4));
+                            int16_t var18 = JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 5) + var4));
                             /* J17853 */
                             if (var18 <= 0) {
                                 /* J17854 */
@@ -29429,7 +29429,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J17864 */
                         for (var4 = 0; var4 < 3; ++var4) {
                             /* J17865 */
-                            for (var5 = 0; var5 < JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 2) + var4)); ++var5) {
+                            for (var5 = 0; var5 < JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 50) + (JAX(JAX(TCBM_PlayerCardFormation, 0), (JAX(JNX(TCBM_tcbNow)->_work, 10) + var16)) * JAX(JNX(self->pGameData)->piGameDataXSize, 50))) + 2) + var4)); ++var5) {
                                 /* J17866 */
                                 TCBManajer_CreatePanelSingle(self, var1, 24596, 29, (var4 + 400), 12329, 0, (var6 + 24), (var2 + 15));
                                 /* J17867 */
@@ -29443,12 +29443,12 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J17875 */
                 if (JAX(TCBM_PlayerCardFormationCount, 0) > 3) {
                     /* J17876 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) > 0) {
                         /* J17877 */
                         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 270, 12348, 0, 240, 30);
                     }
                     /* J17880 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < (JAX(TCBM_PlayerCardFormationCount, 0) - 3)) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) < (JAX(TCBM_PlayerCardFormationCount, 0) - 3)) {
                         /* J17881 */
                         TCBManajer_CreatePanelSingle(self, var1, 24596, 0, 271, 12348, 0, 240, 276);
                     }
@@ -29477,7 +29477,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J17897 */
         var4 = 0;
         /* J17898 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 12);
         /* J17899 */
         TCBManajer__TKilx(self, var1, 24586, 24586);
         /* J17900 */
@@ -29566,7 +29566,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J17953 */
             TCBManajer_PushSE(self, var1, 0);
             /* J17954 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 11) = (-1);
             /* J17955 */
             JNX(TCBM_tcbNow)->md = 1052;
             /* J17956 */
@@ -29608,7 +29608,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 1054: ;
         /* J17979 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J17980 */
         JNX(TCBM_tcbNow)->md = 1055;
         /* J17981 */
@@ -29708,31 +29708,31 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18042 */
             JAX(TCBM_LoadData, (var2 + 6)) = (-1);
             /* J18043 */
-            JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 0), 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, (var2 + 0)) = 0;
         }
         /* J18046 */
         JAX(TCBM_LoadData, 5) = 1;
         /* J18047 */
-        JAX(TCBM_LoadData, 10) = (JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) + 255);
+        JAX(TCBM_LoadData, 10) = (JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 10)) + 255);
         /* J18048 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = JAX(TCBM_iCardBuf, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24));
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = JAX(TCBM_iCardBuf, JAX(JNX(TCBM_tcbNow)->_work, 10));
         /* J18050 */
         for (var2 = 0; var2 < 4; ++var2) {
             /* J18051 */
-            var16 = JMOD32((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 1) + var2)), TCBM_iCardBufCount);
+            var16 = JMOD32((((JAX(JNX(TCBM_tcbNow)->_work, 10) + 1) + var2)), TCBM_iCardBufCount);
             /* J18052 */
             JAX(TCBM_LoadData, (var2 + 11)) = (JAX(TCBM_iCardBuf, var16) + 255);
             /* J18053 */
-            JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 5), 24) = JAX(TCBM_iCardBuf, var16);
+            JAX(JNX(TCBM_tcbNow)->_work, (var2 + 5)) = JAX(TCBM_iCardBuf, var16);
         }
         /* J18056 */
         for (var2 = 0; var2 < 4; ++var2) {
             /* J18057 */
-            var16 = JMOD32(((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + TCBM_iCardBufCount) - 1) - var2)), TCBM_iCardBufCount);
+            var16 = JMOD32(((((JAX(JNX(TCBM_tcbNow)->_work, 10) + TCBM_iCardBufCount) - 1) - var2)), TCBM_iCardBufCount);
             /* J18058 */
             JAX(TCBM_LoadData, (9 - var2)) = (JAX(TCBM_iCardBuf, var16) + 255);
             /* J18059 */
-            JAXN(JNX(TCBM_tcbNow)->_work, (3 - var2), 24) = JAX(TCBM_iCardBuf, var16);
+            JAX(JNX(TCBM_tcbNow)->_work, (3 - var2)) = JAX(TCBM_iCardBuf, var16);
         }
         /* J18062 */
         TCBManajer__TKilx(self, var1, (24576 + 10), (24576 + 10));
@@ -29745,14 +29745,14 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18067 */
             var6 = JAX(self->CardSelectPos, (var16 + 1));
             /* J18068 */
-            var16 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 0), 24));
+            var16 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, (var2 + 0)));
             /* J18069 */
-            if ((TCBM_iCardPreviewMode == 1) || (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 0), 24) == 0)) {
+            if ((TCBM_iCardPreviewMode == 1) || (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 0)) == 0)) {
                 /* J18070 */
                 var16 = 0;
             }
             /* J18073 */
-            int16_t var19 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 0), 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
+            int16_t var19 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 0)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
             /* J18074 */
             if ((TCBM_iCardPreviewMode == 1) && (var19 > var4)) {
                 /* J18075 */
@@ -29765,7 +29765,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JAX(TCBM_tcbEffect, var2) = NULL;
         }
         /* J18083 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 20) = 0;
         /* J18084 */
         TCBManajer_SetLoad(self, var1, true);
         /* J18085 */
@@ -29801,7 +29801,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J18102 */
                 if (TCBM_iCardPreviewMode == 1) {
                     /* J18103 */
-                    if (((((JAX(TCBM_TapPullXPos, 0) > 190) && (JAX(TCBM_TapPullXPos, 0) < 290)) && (JAX(TCBM_TapPullYPos, 0) > 40)) && (JAX(TCBM_TapPullYPos, 0) < 200)) && (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) != 0)) {
+                    if (((((JAX(TCBM_TapPullXPos, 0) > 190) && (JAX(TCBM_TapPullXPos, 0) < 290)) && (JAX(TCBM_TapPullYPos, 0) > 40)) && (JAX(TCBM_TapPullYPos, 0) < 200)) && (JAX(JNX(TCBM_tcbNow)->_work, 4) != 0)) {
                         /* J18104 */
                         JNX(TCBM_tcbNow)->md = 1070;
                         /* J18105 */
@@ -29817,7 +29817,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J18111 */
                     if ((((JAX(TCBM_TapPullXPos, 0) > (var2 - 48)) && (JAX(TCBM_TapPullXPos, 0) < (var2 + 48))) && (JAX(TCBM_TapPullYPos, 0) > (var16 - 72))) && (JAX(TCBM_TapPullYPos, 0) < (var16 + 72))) {
                         /* J18112 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 4) != 0) {
                             /* J18113 */
                             JNX(TCBM_tcbNow)->md = 161;
                             /* J18114 */
@@ -29831,7 +29831,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18121 */
             if (TCBM_iCardBufCount > 1) {
                 /* J18122 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 21) == 0) {
                     /* J18123 */
                     if (JAX(TCBM_TouchesXPos, 0) > 0) {
                         /* J18124 */
@@ -29840,31 +29840,31 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var10002 = (JAX(var9, 22)++);
                     } else {
                         /* J18127 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 22) = 0;
                     }
                 }
                 /* J18131 */
-                if ((((JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) >= 11) || (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) == 1)) || (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) > 0)) || (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) < 0)) {
+                if ((((JAX(JNX(TCBM_tcbNow)->_work, 22) >= 11) || (JAX(JNX(TCBM_tcbNow)->_work, 22) == 1)) || (JAX(JNX(TCBM_tcbNow)->_work, 21) > 0)) || (JAX(JNX(TCBM_tcbNow)->_work, 21) < 0)) {
                     /* J18132 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) < 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 21) < 0) {
                         /* J18133 */
                         var9 = JNX(TCBM_tcbNow)->_work;
                         /* J18134 */
                         var10002 = (JAX(var9, 21)++);
                     }
                     /* J18137 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) > 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 21) > 0) {
                         /* J18138 */
                         var9 = JNX(TCBM_tcbNow)->_work;
                         /* J18139 */
                         var10002 = (JAX(var9, 21)--);
                     }
                     /* J18142 */
-                    if (((((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesXPos, 0) < 48)) && (JAX(TCBM_TouchesYPos, 0) > 40)) && (JAX(TCBM_TouchesYPos, 0) < 240)) || (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) < 0)) {
+                    if (((((JAX(TCBM_TouchesXPos, 0) > 0) && (JAX(TCBM_TouchesXPos, 0) < 48)) && (JAX(TCBM_TouchesYPos, 0) > 40)) && (JAX(TCBM_TouchesYPos, 0) < 240)) || (JAX(JNX(TCBM_tcbNow)->_work, 21) < 0)) {
                         /* J18143 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 1;
+                        JAX(JNX(TCBM_tcbNow)->_work, 16) = 1;
                         /* J18144 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 17) = 0;
                         /* J18145 */
                         TCBManajer__TKilx(self, var1, (24576 + 10), (24576 + 10));
                         /* J18146 */
@@ -29877,11 +29877,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         break;
                     }
                     /* J18152 */
-                    if (((((JAX(TCBM_TouchesXPos, 0) > 432) && (JAX(TCBM_TouchesXPos, 0) < 480)) && (JAX(TCBM_TouchesYPos, 0) > 40)) && (JAX(TCBM_TouchesYPos, 0) < 240)) || (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) > 0)) {
+                    if (((((JAX(TCBM_TouchesXPos, 0) > 432) && (JAX(TCBM_TouchesXPos, 0) < 480)) && (JAX(TCBM_TouchesYPos, 0) > 40)) && (JAX(TCBM_TouchesYPos, 0) < 240)) || (JAX(JNX(TCBM_tcbNow)->_work, 21) > 0)) {
                         /* J18153 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 16) = 0;
                         /* J18154 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 17) = 0;
                         /* J18155 */
                         TCBManajer__TKilx(self, var1, (24576 + 10), (24576 + 10));
                         /* J18156 */
@@ -29896,23 +29896,23 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J18164 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 20) == 0) {
                 /* J18165 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 20) = 1;
                 /* J18166 */
                 TCBManajer_DrawTextClear(self, var1, 0);
                 /* J18167 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 4) != 0) {
                     /* J18168 */
-                    TCBManajer_CardGDTString(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 4, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 0)), (24576 + 10), (12288 + 30), 32, 217, 16);
+                    TCBManajer_CardGDTString(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 4), 4, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 0)), (24576 + 10), (12288 + 30), 32, 217, 16);
                     /* J18169 */
-                    TCBManajer_CardGDTString(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 4, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 1)), (24576 + 10), (12288 + 30), 32, 235, 16);
+                    TCBManajer_CardGDTString(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 4), 4, 0, JAX(self->CardData_TextPage, ((TCBM_iLanguage * 2) + 1)), (24576 + 10), (12288 + 30), 32, 235, 16);
                     /* J18170 */
                     if (TCBM_iCardPreviewMode == 1) {
                         /* J18171 */
                         TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), 5, 272, (12288 + 30), 0, 248, 280);
                         /* J18172 */
-                        TCBManajer_CreateValueObjectB(self, var1, (24576 + 10), 400, 280, JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)), 3, 14, 230, (12288 + 30), 0, 0, 0);
+                        TCBManajer_CreateValueObjectB(self, var1, (24576 + 10), 400, 280, JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, 4) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)), 3, 14, 230, (12288 + 30), 0, 0, 0);
                     }
                 }
             }
@@ -29927,16 +29927,16 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18181 */
         int8_t var15 = var14;
         /* J18182 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) != 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 21) != 0) {
             /* J18183 */
-            if (JMath_abs(JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) == 2) {
+            if (JMath_abs(JAX(JNX(TCBM_tcbNow)->_work, 21)) == 2) {
                 /* J18184 */
                 var15 = 12;
             } else {
                 /* J18186 */
                 var15 = var14;
                 /* J18187 */
-                if (JMath_abs(JAXN(JNX(TCBM_tcbNow)->_work, 21, 24)) == 1) {
+                if (JMath_abs(JAX(JNX(TCBM_tcbNow)->_work, 21)) == 1) {
                     /* J18188 */
                     var15 = 16;
                 }
@@ -29947,7 +29947,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18194 */
         var10002 = (JAX(var9, 17)++);
         /* J18195 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) > var15) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 17) > var15) {
             /* J18196 */
             JNX(TCBM_tcbNow)->md = 1059;
             /* J18197 */
@@ -29968,7 +29968,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J18205 */
                     int32_t var7 = JAX(self->CardSelectPos, (var4 + 1));
                     /* J18206 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                         /* J18207 */
                         var4 = JSHL32(var16, 1);
                     } else {
@@ -29976,32 +29976,32 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var4 = JSHL32((var16 + 2), 1);
                     }
                     /* J18212 */
-                    int32_t var8 = ((JDIV32((((JAX(self->CardSelectPos, var4) - var6)) * 500), var15) * JAXN(JNX(TCBM_tcbNow)->_work, 17, 24)) / 500);
+                    int32_t var8 = ((JDIV32((((JAX(self->CardSelectPos, var4) - var6)) * 500), var15) * JAX(JNX(TCBM_tcbNow)->_work, 17)) / 500);
                     /* J18213 */
                     if (JAX(TCBM_tcbEffect, var16) != NULL) {
                         /* J18214 */
                         JNX(JNX(JAX(TCBM_tcbEffect, var16))->obj)->x = JSHL32((var6 + var8), 16);
                     } else {
                         /* J18216 */
-                        var4 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, (var16 + 0), 24));
+                        var4 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, (var16 + 0)));
                         /* J18217 */
-                        if ((TCBM_iCardPreviewMode == 1) || (JAXN(JNX(TCBM_tcbNow)->_work, (var16 + 0), 24) == 0)) {
+                        if ((TCBM_iCardPreviewMode == 1) || (JAX(JNX(TCBM_tcbNow)->_work, (var16 + 0)) == 0)) {
                             /* J18218 */
                             var4 = 0;
                         }
                         /* J18221 */
                         if (TCBM_iCardPreviewMode == 1) {
                             /* J18222 */
-                            if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, (var16 + 0), 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) > var5) {
+                            if (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, (var16 + 0)) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) > var5) {
                                 /* J18223 */
-                                JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, (((var16 + 27) + 9) + (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
+                                JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, (((var16 + 27) + 9) + (JAX(JNX(TCBM_tcbNow)->_work, 16) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
                             } else {
                                 /* J18225 */
-                                JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, ((var16 + 9) + (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
+                                JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, ((var16 + 9) + (JAX(JNX(TCBM_tcbNow)->_work, 16) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
                             }
                         } else {
                             /* J18228 */
-                            JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, ((var16 + 9) + (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
+                            JAX(TCBM_tcbEffect, var16) = TCBManajer_CreatePanelSingle(self, var1, (24576 + 10), (var16 + 6), (JAX(self->CardSelectAno, ((var16 + 9) + (JAX(JNX(TCBM_tcbNow)->_work, 16) * 9))) + var4), (12288 + 20), 0, (var6 + var8), var7);
                         }
                     }
                 }
@@ -30011,9 +30011,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         }
     case 1059: ;
         /* J18237 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
             /* J18238 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JMOD32(((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 1)), TCBM_iCardBufCount);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = JMOD32(((JAX(JNX(TCBM_tcbNow)->_work, 10) + 1)), TCBM_iCardBufCount);
             /* J18240 */
             for (var2 = 0; var2 < 8; ++var2) {
                 /* J18241 */
@@ -30021,7 +30021,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         } else {
             /* J18244 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JMOD32((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + TCBM_iCardBufCount) - 1)), TCBM_iCardBufCount);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = JMOD32((((JAX(JNX(TCBM_tcbNow)->_work, 10) + TCBM_iCardBufCount) - 1)), TCBM_iCardBufCount);
             /* J18246 */
             for (var2 = 0; var2 < 8; ++var2) {
                 /* J18247 */
@@ -30201,13 +30201,13 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18352 */
         TCBManajer_GetTicket(self, var1);
         /* J18353 */
-        int16_t var10000 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
+        int16_t var10000 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, 4) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
         /* J18354 */
-        TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24));
+        TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4));
         /* J18355 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) > 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 4) > 0) {
             /* J18356 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = (-1);
+            JAX(JNX(TCBM_tcbNow)->_work, 21) = (-1);
             /* J18357 */
             TCBManajer_CreatePanelSingle(self, var1, (24576 + 30), 0, 275, (12288 + 105), 0, 0, 0);
             /* J18358 */
@@ -30237,7 +30237,7 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J18372 */
                 TCBManajer_PushSE(self, var1, 0);
                 /* J18373 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 21) = var2;
                 /* J18374 */
                 JNX(TCBM_tcbNow)->md = 1072;
                 /* J18375 */
@@ -30249,11 +30249,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var12 = 60;
         }
         /* J18382 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 21) >= 0) {
             /* J18383 */
             TCBManajer__TKilx(self, var1, (24576 + 30), (24576 + 30));
             /* J18384 */
-            TCBManajer_CreatePanelSingle(self, var1, (24576 + 30), 0, (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) + 260), (12288 + 105), 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, (24576 + 30), 0, (JAX(JNX(TCBM_tcbNow)->_work, 21) + 260), (12288 + 105), 0, 0, 0);
         }
         /* J18386 */
         break;
@@ -30266,11 +30266,11 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18391 */
         var2 = TCBManajer_GetTicket(self, var1);
         /* J18392 */
-        var3 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
+        var3 = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, 4) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2));
         /* J18393 */
-        var4 = TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24));
+        var4 = TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4));
         /* J18394 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 21) == 1) {
             /* J18395 */
             TCBManajer__TKilx(self, var1, (24576 + 20), (24576 + 30));
             /* J18396 */
@@ -30294,15 +30294,15 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             } else {
                 /* J18407 */
-                TCBManajer_AddCard(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 1);
+                TCBManajer_AddCard(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4), 1);
                 /* J18408 */
-                TCBManajer_AddTicket(self, var1, (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) * (-1)));
+                TCBManajer_AddTicket(self, var1, (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 136) + (JAX(JNX(TCBM_tcbNow)->_work, 4) * JAX(JNX(self->pGameData)->piGameDataXSize, 136))) + 2)) * (-1)));
                 /* J18409 */
                 TCBManajer__FILESave(self, var1);
                 /* J18410 */
-                if (TCBManajer_GetCardLevel(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24)) >= 0) {
+                if (TCBManajer_GetCardLevel(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4)) >= 0) {
                     /* J18411 */
-                    TCBM_iGetCardNo = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+                    TCBM_iGetCardNo = JAX(JNX(TCBM_tcbNow)->_work, 4);
                     /* J18412 */
                     TCBManajer_CreateWipeInOut(self, var1, 1);
                     /* J18413 */
@@ -30342,9 +30342,9 @@ void TCBManajer_Game3(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18434 */
         if ((TCBM_iFade == 255) || (TCBM_iFade == 0)) {
             /* J18435 */
-            TCBM_iCardBufVal = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+            TCBM_iCardBufVal = JAX(JNX(TCBM_tcbNow)->_work, 10);
             /* J18436 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(JNX(TCBM_tcbNow)->_work, 4);
             /* J18437 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J18438 */
@@ -30476,23 +30476,23 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18510 */
         for (var2 = 0; var2 <= 1; ++var2) {
             /* J18511 */
-            for (var3 = 0; var3 < 18; JAXN(JNX(var51)->_work, 1, 24) = (var3++)) {
+            for (var3 = 0; var3 < 18; JAX(JNX(var51)->_work, 1) = (var3++)) {
                 /* J18512 */
                 var51 = TCBManajer__TaskMake(self, var1, 799, 14080);
                 /* J18513 */
-                JAXN(JNX(var51)->_work, 0, 24) = var2;
+                JAX(JNX(var51)->_work, 0) = var2;
             }
             /* J18516 */
             if ((TCBM_iPlayMode != 2) && (TCBM_iStagePoint != 0)) {
                 /* J18517 */
-                JAXN(JNX(TCBManajer__TaskMake(self, var1, 803, 14080))->_work, 0, 24) = var2;
+                JAX(JNX(TCBManajer__TaskMake(self, var1, 803, 14080))->_work, 0) = var2;
             }
             /* J18520 */
-            JAXN(JNX(TCBM_tcbNow)->_work, var2, 24) = JAX(TCBM_Life, var2);
+            JAX(JNX(TCBM_tcbNow)->_work, var2) = JAX(TCBM_Life, var2);
             /* J18521 */
             JAX(TCBM_OldLife, var2) = JAX(TCBM_Life, var2);
             /* J18522 */
-            JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24) = JAX(TCBM_Synchro, var2);
+            JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6)) = JAX(TCBM_Synchro, var2);
             /* J18523 */
             var6 = (JAX(TCBM_SynchroMax, var2) / 100);
             /* J18525 */
@@ -30545,7 +30545,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer_CreatePanelSingle(self, var1, 14081, 5, 40, 306, 0, 240, 16);
         } else {
             /* J18561 */
-            for (var2 = 0; var2 < 2; JAXN(JNX(TCBManajer__TaskMake(self, var1, 801, 14081))->_work, 0, 24) = (var2++)) {
+            for (var2 = 0; var2 < 2; JAX(JNX(TCBManajer__TaskMake(self, var1, 801, 14081))->_work, 0) = (var2++)) {
             }
         }
         /* J18565 */
@@ -30574,11 +30574,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18579 */
             if (var3 == TCBM_iPlayerNo) {
                 /* J18580 */
-                for (var2 = 0; var2 < 7; JAXN(JNX(var51)->_work, 3, 24) = (var2++)) {
+                for (var2 = 0; var2 < 7; JAX(JNX(var51)->_work, 3) = (var2++)) {
                     /* J18581 */
                     var51 = TCBManajer__TaskMake(self, var1, 833, 14081);
                     /* J18582 */
-                    JAXN(JNX(var51)->_work, 0, 24) = var3;
+                    JAX(JNX(var51)->_work, 0) = var3;
                 }
             }
             /* J18586 */
@@ -30631,7 +30631,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer_SYNCHRO_ADD(self, var1, var4, 16);
             }
             /* J18619 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, var4, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, var4);
             /* J18620 */
             var3 = var2;
             /* J18621 */
@@ -30689,11 +30689,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J18659 */
-            JAXN(JNX(TCBM_tcbNow)->_work, var4, 24) = var3;
+            JAX(JNX(TCBM_tcbNow)->_work, var4) = var3;
             /* J18660 */
             JAX(JAX(TCBM_GaugeLen, var4), 0) = var3;
             /* J18661 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, (var4 + 6), 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, (var4 + 6));
             /* J18662 */
             var2 = var3;
             /* J18663 */
@@ -30731,7 +30731,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18686 */
             JAX(JAX(TCBM_GaugeLen, var4), 2) = (var3 / 100);
             /* J18687 */
-            JAXN(JNX(TCBM_tcbNow)->_work, (var4 + 6), 24) = var3;
+            JAX(JNX(TCBM_tcbNow)->_work, (var4 + 6)) = var3;
             /* J18688 */
             if (JAX(TCBM_OldLife, var4) > JAX(TCBM_Life, var4)) {
                 /* J18689 */
@@ -30761,7 +30761,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         return;
     case 799: ;
         /* J18708 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J18709 */
         var2 = 0;
         /* J18710 */
@@ -30769,17 +30769,17 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18711 */
         var4 = 304;
         /* J18712 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = 0;
         /* J18713 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = 0;
         /* J18714 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = 0;
         /* J18715 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = 0;
         /* J18716 */
         TCBManajer__SetAct(self, var1, 4096, 0);
         /* J18717 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J18718 */
         switch (var5) {
         case 0: ;
@@ -30961,7 +30961,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18831 */
             var3 = 2228224;
             /* J18832 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
             /* J18833 */
             break;
         case 8: ;
@@ -31007,7 +31007,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J18858 */
             JNX(var50)->wObjFlag |= 1;
             /* J18859 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
             /* J18860 */
             break;
         default: ;
@@ -31065,7 +31065,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 800: ;
         /* J18896 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J18897 */
         if (JAX(JAX(TCBM_GaugeLen, var5), 0) > 100) {
             /* J18898 */
@@ -31077,7 +31077,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J18903 */
         var3 = ((JAX(JAX(TCBM_GaugeLen, var5), 1) * 58) / 100);
         /* J18904 */
-        switch (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) {
+        switch (JAX(JNX(TCBM_tcbNow)->_work, 1)) {
         case 0: ;
             /* J18906 */
             if (JAX(TCBM_Life, var5) > 100) {
@@ -31191,19 +31191,19 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J18977 */
                 TCBManajer__SetSize(self, var1, JSHL32(var4, 16), 1441792, JSHL32((var3 - var2), 16), 524288);
                 /* J18978 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = JAX(TCBM_OldLife, var5);
+                JAX(JNX(TCBM_tcbNow)->_work, 3) = JAX(TCBM_OldLife, var5);
                 /* J18979 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 2) = var2;
             }
             /* J18982 */
             return;
         case 4: ;
             /* J18984 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) != JAX(TCBM_PlayerType, var5)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) != JAX(TCBM_PlayerType, var5)) {
                 /* J18985 */
                 TCBManajer__SetAct(self, var1, 0, 0);
                 /* J18986 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = JAX(TCBM_PlayerType, var5);
+                JAX(JNX(TCBM_tcbNow)->_work, 3) = JAX(TCBM_PlayerType, var5);
             }
             /* J18989 */
             TCBManajer__SetAct(self, var1, JAX(TCBM_PlayerNameType, var5), JAX(self->CharAct_Name, TCBM_iLanguage));
@@ -31213,11 +31213,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             return;
         case 5: ;
             /* J18993 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) != JAX(TCBM_PlayerType, var5)) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) != JAX(TCBM_PlayerType, var5)) {
                 /* J18994 */
                 TCBManajer__SetAct(self, var1, 0, 0);
                 /* J18995 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = JAX(TCBM_PlayerType, var5);
+                JAX(JNX(TCBM_tcbNow)->_work, 3) = JAX(TCBM_PlayerType, var5);
             }
             /* J18998 */
             if ((JAX(TCBM_Angry, var5) < 100) && (!JAX(TCBM_AngryOn, var5))) {
@@ -31266,7 +31266,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             return;
         case 7: ;
             /* J19028 */
-            if (JAX(JAX(TCBM_GaugeLen, var5), 2) == JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) {
+            if (JAX(JAX(TCBM_GaugeLen, var5), 2) == JAX(JNX(TCBM_tcbNow)->_work, 2)) {
                 /* J19029 */
                 if (((JNX(TCBM_objExec)->wObjFlag & 64)) != 0) {
                     /* J19030 */
@@ -31280,7 +31280,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J19035 */
                 JNX(var50)->wObjFlag &= (-65);
                 /* J19036 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = JAX(JAX(TCBM_GaugeLen, var5), 2);
+                JAX(JNX(TCBM_tcbNow)->_work, 2) = JAX(JAX(TCBM_GaugeLen, var5), 2);
             }
             /* J19039 */
             TCBManajer__SetAct(self, var1, 5, (JAX(JAX(TCBM_GaugeLen, var5), 2) + 80));
@@ -31307,9 +31307,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19052 */
                     var10002 = (JAX(var17, 7)++);
                     /* J19053 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) > JAX(TCBM_AngrySubTime, var5)) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 7) > JAX(TCBM_AngrySubTime, var5)) {
                         /* J19054 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
                         /* J19055 */
                         var17 = TCBM_Angry;
                         /* J19056 */
@@ -31333,7 +31333,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             return;
         default: ;
             /* J19071 */
-            var2 = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) - 12);
+            var2 = (JAX(JNX(TCBM_tcbNow)->_work, 1) - 12);
             /* J19072 */
             if (JAX(TCBM_Synchro, var5) >= (((var2 + 1)) * 100)) {
                 /* J19073 */
@@ -31373,9 +31373,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         }
     case 801: ;
         /* J19098 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
         /* J19099 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = (10 - (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 9));
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = (10 - (JAX(JNX(TCBM_tcbNow)->_work, 0) * 9));
         /* J19100 */
         JNX(TCBM_tcbNow)->md = 802;
         /* J19101 */
@@ -31384,21 +31384,21 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 802: ;
         /* J19104 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) != TCBM_iTimer) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) != TCBM_iTimer) {
             /* J19105 */
             if (TCBM_iTimer == 0) {
                 /* J19106 */
                 var2 = 0;
             } else {
                 /* J19108 */
-                var2 = (JDIV32(TCBM_iTimer, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) % 10);
+                var2 = (JDIV32(TCBM_iTimer, JAX(JNX(TCBM_tcbNow)->_work, 2)) % 10);
             }
             /* J19111 */
             TCBManajer__SetAct(self, var1, 5, (var2 + 30));
             /* J19112 */
             TCBManajer__ActReq(self, var1);
             /* J19113 */
-            TCBManajer__SetXY(self, var1, JSHL32(((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 16) + 224), 16), 1048576);
+            TCBManajer__SetXY(self, var1, JSHL32(((JAX(JNX(TCBM_tcbNow)->_work, 0) * 16) + 224), 16), 1048576);
             /* J19114 */
             TCBManajer__SetObj(self, var1, 310);
             /* J19115 */
@@ -31406,13 +31406,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J19116 */
             JNX(var19)->wObjFlag &= (-2);
             /* J19117 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = TCBM_iTimer;
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = TCBM_iTimer;
         }
         /* J19119 */
         break;
     case 803: ;
         /* J19121 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
         /* J19122 */
         JNX(TCBM_tcbNow)->md = 804;
         /* J19123 */
@@ -31423,11 +31423,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 804: ;
         /* J19127 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19128 */
-        if (JAX(TCBM_WinPoint, var5) != JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) {
+        if (JAX(TCBM_WinPoint, var5) != JAX(JNX(TCBM_tcbNow)->_work, 1)) {
             /* J19129 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JAX(TCBM_WinPoint, var5);
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = JAX(TCBM_WinPoint, var5);
             /* J19130 */
             TCBManajer__TKilx(self, var1, (var5 + 14208), (var5 + 14208));
             /* J19132 */
@@ -31456,46 +31456,46 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 805: ;
         /* J19150 */
-        TCBManajer__SetAct(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24), JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer__SetAct(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 0), JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J19151 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 2));
         /* J19152 */
-        if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) & 40960)) != 0) {
+        if (((JAX(JNX(TCBM_tcbNow)->_work, 0) & 40960)) != 0) {
             /* J19153 */
-            JNX(TCBM_objExec)->pal = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
-        } else if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) & 20480)) != 0) {
+            JNX(TCBM_objExec)->pal = JAX(JNX(TCBM_tcbNow)->_work, 3);
+        } else if (((JAX(JNX(TCBM_tcbNow)->_work, 0) & 20480)) != 0) {
             /* J19155 */
-            JNX(TCBM_objExec)->pal = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            JNX(TCBM_objExec)->pal = JAX(JNX(TCBM_tcbNow)->_work, 1);
             /* J19156 */
-            TCBManajer__SetSize(self, var1, 0, 0, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24), JAXN(JNX(TCBM_tcbNow)->_work, 13, 24));
+            TCBManajer__SetSize(self, var1, 0, 0, JAX(JNX(TCBM_tcbNow)->_work, 12), JAX(JNX(TCBM_tcbNow)->_work, 13));
         }
         /* J19159 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 1;
         /* J19160 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 8, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = JAX(JNX(TCBM_tcbNow)->_work, 8);
         /* J19161 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 9, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = JAX(JNX(TCBM_tcbNow)->_work, 9);
         /* J19162 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
         /* J19163 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 21) = 0;
         /* J19164 */
         JNX(TCBM_tcbNow)->md = 806;
         /* J19165 */
         JNX(TCBM_tcbNow)->lp = 0;
         /* J19166 */
-        TCBManajer__SetXY(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), JAXN(JNX(TCBM_tcbNow)->_work, 5, 24));
+        TCBManajer__SetXY(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4), JAX(JNX(TCBM_tcbNow)->_work, 5));
         /* J19167 */
-        if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) & 1044480)) == 0) {
+        if (((JAX(JNX(TCBM_tcbNow)->_work, 0) & 1044480)) == 0) {
             /* J19168 */
             TCBManajer__ActReq(self, var1);
         }
         /* J19171 */
-        if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) & 8192)) == 0) {
+        if (((JAX(JNX(TCBM_tcbNow)->_work, 0) & 8192)) == 0) {
             /* J19172 */
             var19 = TCBM_objExec;
             /* J19173 */
-            JNX(var19)->wObjFlag |= JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+            JNX(var19)->wObjFlag |= JAX(JNX(TCBM_tcbNow)->_work, 3);
         }
         /* J19175 */
         break;
@@ -31523,18 +31523,18 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19189 */
                     JAX(var17, 8) = var2;
                     /* J19190 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = 65535;
+                    JAX(JNX(TCBM_tcbNow)->_work, 6) = 65535;
                     /* J19191 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 1;
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = 1;
                 }
                 /* J19194 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                 /* J19195 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
                 /* J19196 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var4;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var4;
                 /* J19197 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 1;
             }
             /* J19200 */
             var51 = TCBM_tcbNow;
@@ -31545,21 +31545,21 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J19204 */
                 var4 = var3;
                 /* J19205 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 12), 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 12)) != 0) {
                     /* J19206 */
-                    var5 = JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24);
+                    var5 = JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4));
                     /* J19207 */
                     var4 = var3;
                     /* J19208 */
-                    if (var5 != JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24)) {
+                    if (var5 != JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6))) {
                         /* J19209 */
                         var50 = TCBM_objExec;
                         /* J19210 */
                         JNX(var50)->wObjFlag &= (-65);
                         /* J19211 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) += JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 8), 24);
+                        JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) += JAX(JNX(TCBM_tcbNow)->_work, (var2 + 8));
                         /* J19212 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 14) != 0) {
                             /* J19213 */
                             var5 = JNX(TCBM_objExec)->wObjFlag;
                             /* J19215 */
@@ -31567,7 +31567,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 /* J19216 */
                                 var6 = var5;
                                 /* J19217 */
-                                if (((JNX(JAXN(JNX(TCBM_objExec)->lnk, var4, 13))->wObjFlag & 4)) == 0) {
+                                if (((JNX(JAX(JNX(TCBM_objExec)->lnk, var4))->wObjFlag & 4)) == 0) {
                                     /* J19218 */
                                     var6 = (var5 & (-5));
                                 }
@@ -31577,22 +31577,22 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J19224 */
                             if (((var5 & 4)) != 0) {
                                 /* J19225 */
-                                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 12), 24) = 0;
+                                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 12)) = 0;
                             }
-                        } else if (var5 > JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24)) {
+                        } else if (var5 > JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6))) {
                             /* J19228 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) < JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24)) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) < JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6))) {
                                 /* J19229 */
-                                JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) = JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24);
+                                JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) = JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6));
                             }
-                        } else if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) > JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24)) {
+                        } else if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) > JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6))) {
                             /* J19232 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) = JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24);
+                            JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) = JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6));
                         }
                         /* J19235 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10)) != 0) {
                             /* J19236 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 8), 24) += JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 10), 24);
+                            JAX(JNX(TCBM_tcbNow)->_work, (var2 + 8)) += JAX(JNX(TCBM_tcbNow)->_work, (var2 + 10));
                         }
                         /* J19239 */
                         var4 = (var3 + 1);
@@ -31602,16 +31602,16 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 ++var2;
             }
             /* J19246 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 1) != 0) {
                 /* J19247 */
-                TCBManajer__SetXY(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), JAXN(JNX(TCBM_tcbNow)->_work, 5, 24));
+                TCBManajer__SetXY(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 4), JAX(JNX(TCBM_tcbNow)->_work, 5));
             }
             /* J19250 */
             if (var3 == 0) {
                 /* J19251 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                 /* J19252 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 14) != 0) {
                     /* J19253 */
                     JNX(TCBM_tcbNow)->md = 807;
                     /* J19254 */
@@ -31621,21 +31621,21 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J19259 */
-            if (((JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) & 1044480)) == 0) {
+            if (((JAX(JNX(TCBM_tcbNow)->_work, 0) & 1044480)) == 0) {
                 /* J19260 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 21) == 0) {
                     /* J19261 */
                     TCBManajer__ActReq(self, var1);
                 }
                 /* J19264 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) > 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 20) > 0) {
                     /* J19265 */
-                    TCBManajer_ChrSePlay(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) - 1));
+                    TCBManajer_ChrSePlay(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 20) - 1));
                 }
                 /* J19268 */
                 var19 = TCBM_objExec;
                 /* J19269 */
-                JNX(var19)->wObjFlag |= JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+                JNX(var19)->wObjFlag |= JAX(JNX(TCBM_tcbNow)->_work, 3);
             }
         }
         /* J19272 */
@@ -31647,7 +31647,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 808: ;
         /* J19277 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19278 */
         var34 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 2)) & 255))));
         /* J19279 */
@@ -31659,7 +31659,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19282 */
         TCBM_iClrB = 0;
         /* J19283 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J19284 */
         if (var5 == 7) {
             /* J19285 */
@@ -31685,14 +31685,14 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19299 */
         TCBM_wSystemFlag = 0;
         /* J19300 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = 0;
         /* J19301 */
         if (var5 == 0) {
             /* J19302 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
         } else {
             /* J19304 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 10;
+            JAX(JNX(TCBM_tcbNow)->_work, 7) = 10;
         }
         /* J19307 */
         JAX(TCBM_LoadData, 3) = JAX(TCBM_PlayerType, 0);
@@ -31746,9 +31746,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 809: ;
         /* J19341 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19342 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 6);
         /* J19343 */
         if (var5 == 7) {
             /* J19344 */
@@ -31835,13 +31835,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J19399 */
                 var51 = TCBManajer__TaskMake(self, var1, 814, (JNX(TCBM_tcbNow)->prio + 2));
                 /* J19400 */
-                JAXN(JNX(var51)->_work, 0, 24) = var2;
+                JAX(JNX(var51)->_work, 0) = var2;
                 /* J19401 */
-                JAXN(JNX(var51)->_work, 1, 24) = (var2 + 6);
+                JAX(JNX(var51)->_work, 1) = (var2 + 6);
                 /* J19402 */
-                JAXN(JNX(var51)->_work, 2, 24) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 3)) * 2))) & 255))));
+                JAX(JNX(var51)->_work, 2) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 3)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 3)) * 2))) & 255))));
                 /* J19403 */
-                JAXN(JNX(var51)->_work, 3, 24) = (var6 + 13);
+                JAX(JNX(var51)->_work, 3) = (var6 + 13);
             }
         }
         /* J19407 */
@@ -31849,9 +31849,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19408 */
         JAX(TCBM_tcbPlayer, 1) = NULL;
         /* J19409 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 10) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 10)) & 255))));
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 10) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var5 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + 10)) & 255))));
         /* J19410 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 7;
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = 7;
         /* J19411 */
         JNX(TCBM_tcbNow)->md = 810;
         /* J19412 */
@@ -31862,7 +31862,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 810: ;
         /* J19416 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19417 */
         TCBM_iTextEnd = 0;
         /* J19418 */
@@ -31882,17 +31882,17 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J19426 */
                 var51 = TCBManajer__TaskMake(self, var1, 816, (JNX(TCBM_tcbNow)->prio + 1));
                 /* J19427 */
-                JAXN(JNX(var51)->_work, 0, 24) = var3;
+                JAX(JNX(var51)->_work, 0) = var3;
                 /* J19428 */
-                JAXN(JNX(var51)->_work, 1, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + (var2 * 2));
+                JAX(JNX(var51)->_work, 1) = (JAX(JNX(TCBM_tcbNow)->_work, 3) + (var2 * 2));
                 /* J19429 */
-                JAXN(JNX(var51)->_work, 2, 24) = var2;
+                JAX(JNX(var51)->_work, 2) = var2;
                 /* J19430 */
-                JAXN(JNX(var51)->_work, 4, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2);
+                JAX(JNX(var51)->_work, 4) = (JAX(JNX(TCBM_tcbNow)->_work, 2) + var2);
                 /* J19431 */
-                JAXN(JNX(var51)->_work, 10, 24) = JNX(TCBM_tcbNow)->prio;
+                JAX(JNX(var51)->_work, 10) = JNX(TCBM_tcbNow)->prio;
                 /* J19432 */
-                JAXN(JNX(var51)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+                JAX(JNX(var51)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 6);
             }
         }
         /* J19436 */
@@ -31904,9 +31904,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19439 */
         JAX(var17, 3) += 6;
         /* J19440 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = 0;
         /* J19441 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = 0;
         /* J19442 */
         JNX(TCBM_tcbNow)->md = 811;
         /* J19443 */
@@ -31917,7 +31917,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 811: ;
         /* J19447 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 6) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 6) {
             /* J19448 */
             TCBM_bClrBack = true;
             /* J19449 */
@@ -31939,7 +31939,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19459 */
         if (TCBM_iTextEnd == 0) {
             /* J19460 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 7) != 0) {
                 /* J19461 */
                 var17 = JNX(TCBM_tcbNow)->_work;
                 /* J19462 */
@@ -31947,10 +31947,10 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         } else {
             /* J19465 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
         }
         /* J19468 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19469 */
         if (var2 != 9) {
             /* J19470 */
@@ -31986,13 +31986,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBM_iTextEnd = 0;
             }
             /* J19492 */
-            if ((((((var2 != 1) && (var2 != 9)) && (var2 != 15)) && (var2 != 17)) && (TCBM_wSystemFlag == 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 0)) {
+            if ((((((var2 != 1) && (var2 != 9)) && (var2 != 15)) && (var2 != 17)) && (TCBM_wSystemFlag == 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 7) == 0)) {
                 /* J19493 */
-                if ((((((JAX(TCBM_JoyTrig, 0) & 16640)) == 0) && (TCBM_iTouchStatus == 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) != 1)) && (!TCBM_bSceneSkip)) {
+                if ((((((JAX(TCBM_JoyTrig, 0) & 16640)) == 0) && (TCBM_iTouchStatus == 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 5) != 1)) && (!TCBM_bSceneSkip)) {
                     /* J19494 */
                     TCBM_bTaskRepeat = false;
                     /* J19495 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 4) = 0;
                 } else {
                     /* J19497 */
                     if (var2 == 0) {
@@ -32008,7 +32008,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19504 */
                     var10002 = (JAX(var20, 4)++);
                     /* J19505 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = 1;
+                    JAX(JNX(TCBM_tcbNow)->_work, 5) = 1;
                 }
             } else if ((TCBM_iTextEnd != (-1)) || (TCBM_iDemoPushXPos == (-1))) {
                 /* J19508 */
@@ -32021,7 +32021,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     JNX(TCBM_tcbNow)->lp = 0;
                 } else if (TCBM_wSystemFlag == 1) {
                     /* J19513 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 9) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 9) {
                         /* J19514 */
                         TCBM_bClrBack = true;
                         /* J19515 */
@@ -32067,9 +32067,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 814: ;
         /* J19541 */
-        TCBManajer__SetAct(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+        TCBManajer__SetAct(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1), JAX(JNX(TCBM_tcbNow)->_work, 2));
         /* J19542 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 3, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 3));
         /* J19543 */
         JNX(TCBM_tcbNow)->md = 815;
         /* J19544 */
@@ -32080,14 +32080,14 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 815: ;
         /* J19548 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 1) {
             /* J19549 */
             var2 = TCBM_iBackXPos;
             /* J19550 */
             var3 = TCBM_iBackYPos;
         } else {
             /* J19552 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
             /* J19553 */
             var2 = JAX(TCBM_PlayerXPos, var3);
             /* J19554 */
@@ -32098,7 +32098,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19558 */
         TCBManajer__ActReq(self, var1);
         /* J19559 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 4) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 4) {
             /* J19560 */
             var19 = TCBM_objExec;
             /* J19561 */
@@ -32108,11 +32108,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 816: ;
         /* J19565 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19566 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J19567 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 3) {
             /* J19568 */
             var34 = 0;
             /* J19569 */
@@ -32124,25 +32124,25 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var27 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 1)) * 2)) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 9) + ((var4 * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, 9))) + (((var2 + 1)) * 2))) & 255))));
         }
         /* J19575 */
-        TCBManajer__SetAct(self, var1, 5, JAXN(JNX(TCBM_tcbNow)->_work, 4, 24));
+        TCBManajer__SetAct(self, var1, 5, JAX(JNX(TCBM_tcbNow)->_work, 4));
         /* J19576 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 3) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 3) {
             /* J19577 */
-            TCBManajer__SetObj(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 11));
+            TCBManajer__SetObj(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 11) + 11));
         } else {
             /* J19579 */
             TCBManajer__SetObj(self, var1, (-1));
         }
         /* J19582 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = ((JSHL32(var34, 16)) + JNX(TCBM_objExec)->x);
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = ((JSHL32(var34, 16)) + JNX(TCBM_objExec)->x);
         /* J19583 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) = ((JSHL32(var27, 16)) + JNX(TCBM_objExec)->y);
+        JAX(JNX(TCBM_tcbNow)->_work, 6) = ((JSHL32(var27, 16)) + JNX(TCBM_objExec)->y);
         /* J19584 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 7) = (-1);
         /* J19585 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
         /* J19586 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J19587 */
         JNX(TCBM_tcbNow)->md = 817;
         /* J19588 */
@@ -32153,7 +32153,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 817: ;
         /* J19592 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19593 */
         var6 = JNX(TCBM_objExec)->x;
         /* J19594 */
@@ -32161,9 +32161,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19595 */
         TCBManajer__ActReq(self, var1);
         /* J19596 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 7, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 7);
         /* J19597 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = JNX(TCBM_objExec)->pat;
+        JAX(JNX(TCBM_tcbNow)->_work, 7) = JNX(TCBM_objExec)->pat;
         /* J19598 */
         var5 = JNX(TCBM_objExec)->x;
         /* J19599 */
@@ -32177,22 +32177,22 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19603 */
         JAX(var17, 6) += (var4 - var3);
         /* J19604 */
-        switch (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) {
+        switch (JAX(JNX(TCBM_tcbNow)->_work, 2)) {
         case 0: ;
             /* J19606 */
-            TCBM_iBackXPos = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+            TCBM_iBackXPos = JAX(JNX(TCBM_tcbNow)->_work, 5);
             /* J19607 */
-            TCBM_iBackYPos = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+            TCBM_iBackYPos = JAX(JNX(TCBM_tcbNow)->_work, 6);
             /* J19608 */
             break;
         case 1: ;
         case 2: ;
             /* J19612 */
-            var3 = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) - 1);
+            var3 = (JAX(JNX(TCBM_tcbNow)->_work, 2) - 1);
             /* J19613 */
-            JAX(TCBM_PlayerXPos, var3) = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+            JAX(TCBM_PlayerXPos, var3) = JAX(JNX(TCBM_tcbNow)->_work, 5);
             /* J19614 */
-            JAX(TCBM_PlayerYPos, var3) = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+            JAX(TCBM_PlayerYPos, var3) = JAX(JNX(TCBM_tcbNow)->_work, 6);
         case 3: ;
         }
         /* J19618 */
@@ -32202,15 +32202,15 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J19620 */
                 var2 = (var4 * 5);
                 /* J19621 */
-                var3 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 0), 50);
+                var3 = JAX(JNX(TCBM_objExec)->hit, (var2 + 0));
                 /* J19622 */
-                var8 = ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 32) + (var3 / 10));
+                var8 = ((JAX(JNX(TCBM_tcbNow)->_work, 10) + 32) + (var3 / 10));
                 /* J19623 */
                 var10 = (var3 % 10);
                 /* J19624 */
-                var9 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 1), 50);
+                var9 = JAX(JNX(TCBM_objExec)->hit, (var2 + 1));
                 /* J19625 */
-                var37 = JAXN(JNX(TCBM_objExec)->hit, (var2 + 2), 50);
+                var37 = JAX(JNX(TCBM_objExec)->hit, (var2 + 2));
                 /* J19626 */
                 if (var10 == 0) {
                     /* J19627 */
@@ -32220,7 +32220,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19629 */
                     var2 = 0;
                     /* J19630 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 3) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 3) {
                         /* J19631 */
                         if (TCBM_iBossTextType == 3) {
                             /* J19632 */
@@ -32246,7 +32246,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J19646 */
                         int8_t var46;
                         /* J19647 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 1) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 1) {
                             /* J19648 */
                             var46 = 0;
                         } else {
@@ -32299,17 +32299,17 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J19684 */
                         var51 = TCBManajer__TaskMake(self, var1, 820, var8);
                         /* J19685 */
-                        JAXN(JNX(var51)->_work, 0, 24) = var2;
+                        JAX(JNX(var51)->_work, 0) = var2;
                         /* J19686 */
-                        JAXN(JNX(var51)->_work, 1, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 128);
+                        JAX(JNX(var51)->_work, 1) = (JAX(JNX(TCBM_tcbNow)->_work, 11) + 128);
                         /* J19687 */
-                        JAXN(JNX(var51)->_work, 2, 24) = 16777215;
+                        JAX(JNX(var51)->_work, 2) = 16777215;
                         /* J19688 */
-                        JAXN(JNX(var51)->_work, 3, 24) = 0;
+                        JAX(JNX(var51)->_work, 3) = 0;
                         /* J19689 */
-                        JAXN(JNX(var51)->_work, 4, 24) = var9;
+                        JAX(JNX(var51)->_work, 4) = var9;
                         /* J19690 */
-                        JAXN(JNX(var51)->_work, 5, 24) = var37;
+                        JAX(JNX(var51)->_work, 5) = var37;
                         /* J19691 */
                         var17 = JNX(TCBM_tcbNow)->_work;
                         /* J19692 */
@@ -32333,17 +32333,17 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19705 */
                     TCBManajer__TKilx(self, var1, var8, var8);
                     /* J19706 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
                 }
                 /* J19709 */
                 if (var10 == 10) {
                     /* J19710 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 1;
+                    JAX(JNX(TCBM_tcbNow)->_work, 9) = 1;
                 }
             }
         }
         /* J19715 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
             /* J19716 */
             if (((JNX(TCBM_objExec)->wActFlag & 1)) != 0) {
                 /* J19717 */
@@ -32365,7 +32365,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19727 */
         if (TCBM_iTextEnd == 0) {
             /* J19728 */
-            TCBManajer__TKilx(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 32), (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) + 39));
+            TCBManajer__TKilx(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 10) + 32), (JAX(JNX(TCBM_tcbNow)->_work, 10) + 39));
         }
         /* J19731 */
         TCBManajer__TKill(self, var1);
@@ -32378,13 +32378,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 820: ;
         /* J19737 */
-        TCBManajer__SetAct(self, var1, 8192, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        TCBManajer__SetAct(self, var1, 8192, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J19738 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J19739 */
-        TCBManajer__SetXY(self, var1, JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 16), JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 5, 24), 16));
+        TCBManajer__SetXY(self, var1, JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 4), 16), JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 5), 16));
         /* J19740 */
-        JNX(TCBM_objExec)->pal = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JNX(TCBM_objExec)->pal = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J19741 */
         JNX(TCBM_objExec)->ox = 1;
         /* J19742 */
@@ -32437,14 +32437,14 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(TCBM_tcbNow)->md = 823;
             /* J19771 */
             JNX(TCBM_tcbNow)->lp = 0;
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) == 0) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 3) == 0) {
             /* J19773 */
             var19 = TCBM_objExec;
             /* J19774 */
             ++JNX(var19)->ox;
         } else {
             /* J19776 */
-            TCBManajer__TLoop(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), 822);
+            TCBManajer__TLoop(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 3), 822);
         }
         /* J19778 */
         break;
@@ -32463,15 +32463,15 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 824: ;
         /* J19787 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19788 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J19789 */
         var44 = 0;
         /* J19790 */
         TCBM_iSelectMenu = (-1);
         /* J19791 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 16) = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J19792 */
         var3 = 0;
         /* J19794 */
@@ -32482,13 +32482,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             ++var3;
         }
         /* J19799 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = (-1);
         /* J19800 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 7) = (-1);
         /* J19801 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J19802 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
         /* J19803 */
         int16_t * var49 = self->PositionData;
         /* J19804 */
@@ -32528,7 +32528,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19821 */
         JAX(var18, 10) = JAX(var49, var2);
         /* J19822 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = var5;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = var5;
         /* J19823 */
         var26 = 0;
         /* J19824 */
@@ -32550,7 +32550,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J19833 */
             if (var13 == 8192) {
                 /* J19834 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                     /* J19835 */
                     TCBManajer_CreatePanelSingle(self, var1, (var8 + 1), var13, var12, (var6 + 2), 16777215, var11, var33);
                 } else {
@@ -32559,7 +32559,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             } else if (var13 == 102) {
                 /* J19840 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                     /* J19841 */
                     TCBManajer_CREATE_STRING(self, var1, var12, (var8 + 1), 0, var13, (var6 + 2), var36, JSHL32(var11, 16), JSHL32(var33, 16), 0, 0, 0, 0, 0, 0, 12);
                 } else {
@@ -32577,7 +32577,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             } else {
                 {
                     /* J19853 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                         /* J19854 */
                         TCBManajer_CreatePanelSingle(self, var1, (var8 + 1), var13, var12, (var6 + 2), 0, var11, var33);
                     } else {
@@ -32589,17 +32589,17 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J19860 */
                     if (var36 >= 1) {
                         /* J19861 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 4), 24) = var11;
+                        JAX(JNX(TCBM_tcbNow)->_work, (var2 + 4)) = var11;
                         /* J19862 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 5), 24) = var33;
+                        JAX(JNX(TCBM_tcbNow)->_work, (var2 + 5)) = var33;
                         /* J19863 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 6), 24) = (var36 - 1);
+                        JAX(JNX(TCBM_tcbNow)->_work, (var2 + 6)) = (var36 - 1);
                         /* J19864 */
                         var2 += 3;
                         /* J19865 */
                         var3 = var2;
                         /* J19866 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 16) != 0) {
                             /* J19867 */
                             var37 = (var11 + 61);
                             /* J19868 */
@@ -32627,7 +32627,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var5 += 5;
         }
         /* J19887 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 13) == 0) {
             /* J19888 */
             TCBManajer__TKill(self, var1);
         } else {
@@ -32640,7 +32640,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J19893 */
             TCBM_iClrB = 0;
             /* J19894 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                 /* J19895 */
                 JNX(TCBM_tcbNow)->md = 826;
                 /* J19896 */
@@ -32671,23 +32671,23 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 826: ;
         /* J19913 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J19914 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J19915 */
         var2 = JNX(TCBM_tcbNow)->prio;
         /* J19916 */
         var40 = (var2 + 3);
         /* J19917 */
-        var37 = (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 8);
+        var37 = (JAX(JNX(TCBM_tcbNow)->_work, 1) + 8);
         /* J19918 */
         int8_t var30 = (-1);
         /* J19919 */
-        var14 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var14 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J19920 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 11);
         /* J19921 */
-        var41 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var41 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J19922 */
         TCBM_iSelectMenu = (-1);
         /* J19923 */
@@ -32699,15 +32699,15 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J19926 */
         TCBM_iClrB = 0;
         /* J19927 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
             /* J19928 */
             var17 = JNX(TCBM_tcbNow)->_work;
             /* J19929 */
             var10002 = (JAX(var17, 15)--);
             /* J19930 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 15) == 0) {
                 /* J19931 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0) {
                     /* J19932 */
                     TCBM_iSelectMenu = var3;
                     /* J19933 */
@@ -32752,14 +32752,14 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     break;
                 }
                 /* J19960 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 4), 24) == (-1)) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 4)) == (-1)) {
                     /* J19961 */
                     var4 = var30;
                     /* J19962 */
                     break;
                 }
                 /* J19965 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 5), 24) == (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 24))) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 5)) == (JAX(JNX(TCBM_tcbNow)->_work, 3) + (JAX(JNX(TCBM_tcbNow)->_work, 14) * 24))) {
                     /* J19966 */
                     var4 = var3;
                     /* J19967 */
@@ -32791,12 +32791,12 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J19985 */
             if ((((JAX(TCBM_JoyTrig, 0) & 16640)) != 0) && (((JAX(TCBM_JoyTrig, 0) & 32768)) == 0)) {
                 /* J19986 */
-                if ((var5 != (-1)) && (JAXN(JNX(TCBM_tcbNow)->_work, ((var5 * 3) + 4), 24) != (-1))) {
+                if ((var5 != (-1)) && (JAX(JNX(TCBM_tcbNow)->_work, ((var5 * 3) + 4)) != (-1))) {
                     /* J19987 */
                     break;
                 }
                 /* J19990 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 20;
+                JAX(JNX(TCBM_tcbNow)->_work, 15) = 20;
                 /* J19991 */
                 TCBM_iReqSENo = 16;
                 /* J19992 */
@@ -32886,7 +32886,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20044 */
                     if (var5 != (-1)) {
                         /* J20045 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, ((var5 * 3) + 6), 24) == 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, ((var5 * 3) + 6)) == 0) {
                             /* J20046 */
                             if (((JAX(TCBM_JoyTrig, 0) & 132)) != 0) {
                                 /* J20047 */
@@ -32921,7 +32921,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             }
                         }
                         /* J20069 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+                        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
                         /* J20070 */
                         TCBManajer_SaveConfig(self, var1);
                         /* J20071 */
@@ -32930,13 +32930,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J20076 */
-            if (((var2 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) || (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0)) || (((JAX(TCBM_JoyTrig, 0) & 32768)) != 0)) {
+            if (((var2 != JAX(JNX(TCBM_tcbNow)->_work, 14)) || (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0)) || (((JAX(TCBM_JoyTrig, 0) & 32768)) != 0)) {
                 /* J20077 */
                 TCBManajer__TKilx(self, var1, var40, var40);
                 /* J20078 */
                 if (var2 != (-1)) {
                     /* J20079 */
-                    if ((var2 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) && (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != (-1))) {
+                    if ((var2 != JAX(JNX(TCBM_tcbNow)->_work, 14)) && (JAX(JNX(TCBM_tcbNow)->_work, 14) != (-1))) {
                         /* J20080 */
                         TCBM_iReqSENo = 0;
                         /* J20081 */
@@ -32953,15 +32953,15 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20088 */
                     if (var14 == 1) {
                         /* J20089 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != (-1)) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 14) != (-1)) {
                             /* J20090 */
-                            var3 = (((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 5) + var6) + 1);
+                            var3 = (((JAX(JNX(TCBM_tcbNow)->_work, 14) * 5) + var6) + 1);
                             /* J20091 */
                             var22 = JAX(self->PositionData, (var3 + 1));
                             /* J20092 */
                             var29 = JAX(self->PositionData, (var3 + 2));
                             /* J20093 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                                 /* J20094 */
                                 var24 = 137;
                             } else {
@@ -32988,7 +32988,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             TCBManajer_CreatePanel(self, var1, var40, 0, var24, var37, 0, JSHL32((var22 - 60), 16), JSHL32(var29, 16), JSHL32((var36 - 60), 16), JSHL32(var33, 16), var4, var5, 0, 0, 0, 0);
                         } else {
                             /* J20113 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                                 /* J20114 */
                                 var24 = 137;
                             } else {
@@ -33000,9 +33000,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         }
                     } else {
                         /* J20122 */
-                        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+                        var8 = JAX(JNX(TCBM_tcbNow)->_work, 2);
                         /* J20123 */
-                        var7 = JAX(self->PositionData, ((((JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 5) + var6) + 1) + 2));
+                        var7 = JAX(self->PositionData, ((((JAX(JNX(TCBM_tcbNow)->_work, 14) * 5) + var6) + 1) + 2));
                         /* J20124 */
                         int8_t var31;
                         /* J20125 */
@@ -33043,9 +33043,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                         /* J20143 */
                                         if (var41 != 53) {
                                             /* J20144 */
-                                            var5 = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + (var2 * 24));
+                                            var5 = (JAX(JNX(TCBM_tcbNow)->_work, 3) + (var2 * 24));
                                             /* J20145 */
-                                            var6 = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) * 24));
+                                            var6 = (JAX(JNX(TCBM_tcbNow)->_work, 3) + (JAX(JNX(TCBM_tcbNow)->_work, 14) * 24));
                                         }
                                     }
                                 }
@@ -33060,7 +33060,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             var6 = var8;
                         }
                         /* J20157 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != (-1)) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 14) != (-1)) {
                             /* J20158 */
                             if (var24 == 150) {
                                 /* J20159 */
@@ -33070,7 +33070,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 var31 = 1;
                             }
                             /* J20164 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                                 /* J20165 */
                                 var24 = var39;
                             }
@@ -33096,7 +33096,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 var35 = 1;
                             }
                             /* J20183 */
-                            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) == 0) {
+                            if (JAX(JNX(TCBM_tcbNow)->_work, 15) == 0) {
                                 /* J20184 */
                                 var39 = var24;
                             }
@@ -33118,9 +33118,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J20200 */
                 for (var3 = 0; var3 < 2; ++var3) {
                     /* J20201 */
-                    int32_t var10000 = JAXN(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 6), 24);
+                    int32_t var10000 = JAX(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 6));
                     /* J20202 */
-                    var5 = JAXN(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 4), 24);
+                    var5 = JAX(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 4));
                     /* J20203 */
                     if (var5 != (-1)) {
                         /* J20204 */
@@ -33132,13 +33132,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             var4 = (JAX(TCBM_ConfigData, 3) + 187);
                         }
                         /* J20210 */
-                        TCBManajer_CreatePanelSingle(self, var1, var40, 0, var4, var37, 0, (var5 + 61), JAXN(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 5), 24));
+                        TCBManajer_CreatePanelSingle(self, var1, var40, 0, var4, var37, 0, (var5 + 61), JAX(JNX(TCBM_tcbNow)->_work, ((var3 * 3) + 5)));
                     }
                 }
                 /* J20214 */
                 if (var2 != (-1)) {
                     /* J20215 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                 }
             }
         }
@@ -33161,7 +33161,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J20228 */
         var2 = JNX(TCBM_tcbNow)->prio;
         /* J20229 */
-        TCBM_iSelectMenu = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        TCBM_iSelectMenu = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J20230 */
         TCBManajer__TKilx(self, var1, (var2 + 1), (var2 + 4));
         /* J20231 */
@@ -33172,29 +33172,29 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 829: ;
         /* J20235 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J20236 */
         var2 = 1;
         /* J20237 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20238 */
-        var41 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var41 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J20239 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 9, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 9);
         /* J20240 */
-        var9 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var9 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J20241 */
-        var10 = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        var10 = JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J20242 */
-        var40 = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+        var40 = JAX(JNX(TCBM_tcbNow)->_work, 4);
         /* J20243 */
-        var37 = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+        var37 = JAX(JNX(TCBM_tcbNow)->_work, 6);
         /* J20244 */
         var4 = 0;
         /* J20245 */
         if (true) {
             /* J20246 */
-            for (var3 = 0; var3 < (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - 1); ++var3) {
+            for (var3 = 0; var3 < (JAX(JNX(TCBM_tcbNow)->_work, 3) - 1); ++var3) {
                 /* J20247 */
                 var2 *= 10;
             }
@@ -33229,7 +33229,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20269 */
                     if (var4 == 0) {
                         /* J20270 */
-                        TCBManajer__SetAct(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 8, 24), (var10 + var14));
+                        TCBManajer__SetAct(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 8), (var10 + var14));
                         /* J20271 */
                         TCBManajer__ActReq(self, var1);
                         /* J20272 */
@@ -33240,10 +33240,10 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J20275 */
                         TCBManajer__LinkAdd(self, var1, (var10 + var14), var2, var41);
                         /* J20276 */
-                        JNX(JAXN(JNX(TCBM_objExec)->lnk, (var4 - 1), 13))->prio = var37;
+                        JNX(JAX(JNX(TCBM_objExec)->lnk, (var4 - 1)))->prio = var37;
                     }
                     /* J20279 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 7) = 0;
                     /* J20280 */
                     var6 = (var4 + 1);
                 }
@@ -33251,7 +33251,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J20283 */
                 var4 = var2;
                 /* J20284 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 0) {
                     /* J20285 */
                     var4 = (var2 + var40);
                 }
@@ -33276,7 +33276,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 831: ;
         /* J20301 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 0) == 1) {
             /* J20302 */
             TCBM_iFade += 24;
             /* J20303 */
@@ -33312,16 +33312,16 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 833: ;
         /* J20323 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 1;
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = 1;
         /* J20325 */
-        for (var2 = 0; var2 < JAXN(JNX(TCBM_tcbNow)->_work, 3, 24); ++var2) {
+        for (var2 = 0; var2 < JAX(JNX(TCBM_tcbNow)->_work, 3); ++var2) {
             /* J20326 */
             var17 = JNX(TCBM_tcbNow)->_work;
             /* J20327 */
             JAX(var17, 2) *= 10;
         }
         /* J20330 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = (-1);
         /* J20331 */
         TCBManajer__SetAct(self, var1, 5, 90);
         /* J20332 */
@@ -33334,18 +33334,18 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 834: ;
         /* J20337 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20338 */
-        if (JAX(TCBM_Score, var2) != JAXN(JNX(TCBM_tcbNow)->_work, 1, 24)) {
+        if (JAX(TCBM_Score, var2) != JAX(JNX(TCBM_tcbNow)->_work, 1)) {
             /* J20339 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JAX(TCBM_Score, var2);
+            JAX(JNX(TCBM_tcbNow)->_work, 1) = JAX(TCBM_Score, var2);
             /* J20340 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) == 0) {
                 /* J20341 */
                 var2 = (JAX(TCBM_Score, var2) % 10);
             } else {
                 /* J20343 */
-                var2 = (JDIV32(JAX(TCBM_Score, var2), JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) % 10);
+                var2 = (JDIV32(JAX(TCBM_Score, var2), JAX(JNX(TCBM_tcbNow)->_work, 2)) % 10);
             }
             /* J20346 */
             TCBManajer__SetAct(self, var1, 5, (var2 + 90));
@@ -33354,7 +33354,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J20348 */
             TCBManajer__SetObj(self, var1, 310);
             /* J20349 */
-            TCBManajer__SetXY(self, var1, JSHL32((292 - (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) * 10)), 16), 19922944);
+            TCBManajer__SetXY(self, var1, JSHL32((292 - (JAX(JNX(TCBM_tcbNow)->_work, 3) * 10)), 16), 19922944);
             /* J20350 */
             var19 = TCBM_objExec;
             /* J20351 */
@@ -33364,11 +33364,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 835: ;
         /* J20355 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20356 */
         var2 = (1 - var3);
         /* J20357 */
-        TCBManajer__SetXY(self, var1, JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 16), 2621440);
+        TCBManajer__SetXY(self, var1, JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 4), 16), 2621440);
         /* J20358 */
         if (JAX(TCBM_ComboCount, var3) == 1) {
             /* J20359 */
@@ -33388,14 +33388,14 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 836: ;
         /* J20369 */
-        var2 = (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) * 2);
+        var2 = (JAX(JNX(TCBM_tcbNow)->_work, 0) * 2);
         /* J20370 */
         TCBManajer__TKilx(self, var1, (var2 + 13808), ((var2 + 13808) + 1));
         /* J20371 */
         break;
     case 837: ;
         /* J20373 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20374 */
         var17 = JNX(TCBM_tcbNow)->_work;
         /* J20375 */
@@ -33421,7 +33421,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J20389 */
         JAX(var17, 4) = var38;
         /* J20390 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 1) {
             /* J20391 */
             if (JAX(TCBM_ComboCount, var3) < 10) {
                 /* J20392 */
@@ -33435,10 +33435,10 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JAX(var17, 3) -= 48;
         } else {
             /* J20399 */
-            TCBManajer_CreatePanelSingle(self, var1, (((var3 * 2) + 13808) + 1), 0, 82, 12289, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + 32), 40);
+            TCBManajer_CreatePanelSingle(self, var1, (((var3 * 2) + 13808) + 1), 0, 82, 12289, 0, (JAX(JNX(TCBM_tcbNow)->_work, 3) + 32), 40);
         }
         /* J20402 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J20403 */
         JNX(TCBM_tcbNow)->md = 838;
         /* J20404 */
@@ -33449,9 +33449,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 838: ;
         /* J20408 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20409 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 1) {
             /* J20410 */
             TCBManajer__SetAct(self, var1, 0, ((JAX(TCBM_ComboCount, var2) / 10) + 50));
         } else {
@@ -33461,7 +33461,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J20415 */
         TCBManajer__ActReq(self, var1);
         /* J20416 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = JAX(TCBM_ComboCount, var2);
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = JAX(TCBM_ComboCount, var2);
         /* J20417 */
         TCBManajer__SetObj(self, var1, 12288);
         /* J20418 */
@@ -33474,9 +33474,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 839: ;
         /* J20423 */
-        var10 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var10 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20424 */
-        var37 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var37 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J20425 */
         var9 = JAX(JNX(self->pGameData)->piGameDataYSize, (var10 + 100));
         /* J20426 */
@@ -33484,13 +33484,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J20427 */
         TCBM_iSelectMenu = (-1);
         /* J20428 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JAX(JNX(TCBM_tcbNow)->_work, 16) = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J20429 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J20430 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
         /* J20431 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 0;
         /* J20433 */
         for (var3 = 0; var3 < 2; ++var3) {
             /* J20434 */
@@ -33514,9 +33514,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20443 */
                     if (var27 == 100) {
                         /* J20444 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = var22;
+                        JAX(JNX(TCBM_tcbNow)->_work, 2) = var22;
                         /* J20445 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = var21;
+                        JAX(JNX(TCBM_tcbNow)->_work, 13) = var21;
                     }
                 } else if (var27 != 100) {
                     /* J20448 */
@@ -33542,7 +33542,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var21 = var27;
                     } else if (var27 == 8192) {
                         /* J20461 */
-                        if (((((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 0) || (var4 < JAXN(JNX(TCBM_tcbNow)->_work, 2, 24))) || (var4 >= (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + JAXN(JNX(TCBM_tcbNow)->_work, 13, 24))))) && (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0)) {
+                        if (((((JAX(JNX(TCBM_tcbNow)->_work, 13) == 0) || (var4 < JAX(JNX(TCBM_tcbNow)->_work, 2))) || (var4 >= (JAX(JNX(TCBM_tcbNow)->_work, 2) + JAX(JNX(TCBM_tcbNow)->_work, 13))))) && (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0)) {
                             /* J20462 */
                             TCBManajer_CreatePanelSingle(self, var1, (var8 + 1), var27, var22, var40, JAX(self->FillRectColor, var15), var21, var13);
                         } else {
@@ -33556,7 +33556,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             continue;
                         }
                         /* J20471 */
-                        if (((((JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 0) || (var4 < JAXN(JNX(TCBM_tcbNow)->_work, 2, 24))) || (var4 >= (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + JAXN(JNX(TCBM_tcbNow)->_work, 13, 24))))) && (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) == 0)) {
+                        if (((((JAX(JNX(TCBM_tcbNow)->_work, 13) == 0) || (var4 < JAX(JNX(TCBM_tcbNow)->_work, 2))) || (var4 >= (JAX(JNX(TCBM_tcbNow)->_work, 2) + JAX(JNX(TCBM_tcbNow)->_work, 13))))) && (JAX(JNX(TCBM_tcbNow)->_work, 16) == 0)) {
                             /* J20472 */
                             TCBManajer_CreatePanelSingle(self, var1, (var8 + 1), var27, var22, var40, 0, var21, var13);
                         } else if ((((var10 < 73) || (var10 > 79))) && (((var10 < 87) || (var10 > 90)))) {
@@ -33591,13 +33591,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             var2 = (JAX(TCBM_ConfigData, 5) + 29);
                         }
                         /* J20494 */
-                        TCBManajer_CreatePanel(self, var1, (((var8 + 4) + JAXN(JNX(TCBM_tcbNow)->_work, 13, 24)) + var4), 8192, var2, var40, 16777215, JSHL32(((var21 + 480) + 80), 16), JSHL32(var13, 16), JSHL32((var21 + 80), 16), JSHL32(var13, 16), (-1048576), 0, 0, 0, 0, 0);
+                        TCBManajer_CreatePanel(self, var1, (((var8 + 4) + JAX(JNX(TCBM_tcbNow)->_work, 13)) + var4), 8192, var2, var40, 16777215, JSHL32(((var21 + 480) + 80), 16), JSHL32(var13, 16), JSHL32((var21 + 80), 16), JSHL32(var13, 16), (-1048576), 0, 0, 0, 0, 0);
                     }
                 }
             }
         }
         /* J20500 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 13) == 0) {
             /* J20501 */
             TCBManajer__TKill(self, var1);
         } else {
@@ -33625,15 +33625,15 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 841: ;
         /* J20518 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J20519 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 13, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 13);
         /* J20520 */
         var7 = JNX(TCBM_tcbNow)->prio;
         /* J20521 */
         var9 = (var7 + 3);
         /* J20522 */
-        var10 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var10 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20523 */
         TCBM_iSelectMenu = (-1);
         /* J20524 */
@@ -33642,13 +33642,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JAX(TCBM_JoyTrig, 0) = 0;
         }
         /* J20528 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
             /* J20529 */
             var17 = JNX(TCBM_tcbNow)->_work;
             /* J20530 */
             var10002 = (JAX(var17, 15)--);
             /* J20531 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 15) == 0) {
                 /* J20532 */
                 if (var10 == 120) {
                     /* J20533 */
@@ -33657,7 +33657,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20535 */
                     TCBManajer__TFlag(self, var1, (var7 + 4), ((var7 + 4) + (var8 * 2)), 770);
                     /* J20536 */
-                    TCBManajer__TFlag(self, var1, (((var7 + 4) + JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) + var3), (((var7 + 4) + JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) + var3), 0);
+                    TCBManajer__TFlag(self, var1, (((var7 + 4) + JAX(JNX(TCBM_tcbNow)->_work, 2)) + var3), (((var7 + 4) + JAX(JNX(TCBM_tcbNow)->_work, 2)) + var3), 0);
                 }
                 /* J20539 */
                 JNX(TCBM_tcbNow)->md = 842;
@@ -33670,10 +33670,10 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J20544 */
             if (var3 == (-1)) {
                 /* J20545 */
-                var2 = JAXN(JNX(TCBM_tcbNow)->_work, 12, 24);
+                var2 = JAX(JNX(TCBM_tcbNow)->_work, 12);
             }
             /* J20548 */
-            var5 = (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16)) & 255)))) - 1);
+            var5 = (((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16)) & 255)))) - 1);
             /* J20549 */
             var4 = var5;
             /* J20550 */
@@ -33729,7 +33729,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J20580 */
                         if ((((JAX(TCBM_TouchesXPos, var5) > var12) && (JAX(TCBM_TouchesXPos, var5) < (var12 + var13))) && (JAX(TCBM_TouchesYPos, var5) > var22)) && (JAX(TCBM_TouchesYPos, var5) < (var22 + var11))) {
                             /* J20581 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 20;
+                            JAX(JNX(TCBM_tcbNow)->_work, 15) = 20;
                             /* J20582 */
                             TCBM_iReqSENo = 16;
                             /* J20583 */
@@ -33755,7 +33755,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J20598 */
                 if (var4 == (-1)) {
                     /* J20599 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 20;
+                    JAX(JNX(TCBM_tcbNow)->_work, 15) = 20;
                     /* J20600 */
                     TCBM_iReqSENo = 16;
                     /* J20601 */
@@ -33839,7 +33839,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             TCBManajer_PushSE(self, var1, 0);
                         }
                         /* J20654 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+                        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
                         /* J20655 */
                         TCBManajer_SaveConfig(self, var1);
                         /* J20656 */
@@ -33850,9 +33850,9 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J20661 */
             var3 = JAX(JNX(self->pGameData)->piGameDataYSize, (var2 + 100));
             /* J20662 */
-            var6 = ((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + (var3 * 8)) + 8);
+            var6 = ((JAX(JNX(TCBM_tcbNow)->_work, 1) + (var3 * 8)) + 8);
             /* J20663 */
-            if (((var2 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) || (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0)) || ((((JAX(TCBM_JoyTrig, 0) & 32768)) != 0) && (var10 == 4))) {
+            if (((var2 != JAX(JNX(TCBM_tcbNow)->_work, 14)) || (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0)) || ((((JAX(TCBM_JoyTrig, 0) & 32768)) != 0) && (var10 == 4))) {
                 /* J20664 */
                 TCBManajer__TKilx(self, var1, var9, var9);
                 /* J20665 */
@@ -33860,18 +33860,18 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20666 */
                     var37 = (var6 + 128);
                     /* J20667 */
-                    if ((var2 != JAXN(JNX(TCBM_tcbNow)->_work, 14, 24)) && (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != (-1))) {
+                    if ((var2 != JAX(JNX(TCBM_tcbNow)->_work, 14)) && (JAX(JNX(TCBM_tcbNow)->_work, 14) != (-1))) {
                         /* J20668 */
                         TCBM_iReqSENo = 0;
                         /* J20669 */
                         TCBManajer_PushSE(self, var1, 0);
                     }
                     /* J20672 */
-                    var12 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4)) & 255))));
+                    var12 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4)) & 255))));
                     /* J20673 */
-                    var21 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255))));
+                    var21 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255))));
                     /* J20674 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                         /* J20675 */
                         var24 = 137;
                     } else {
@@ -33889,13 +33889,13 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J20686 */
                     TCBManajer_CreatePanelSingle(self, var1, var9, 0, var24, var37, 0, (var12 + 0), var4);
                     /* J20687 */
-                    int16_t var25 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2)) & 255))));
+                    int16_t var25 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2)) & 255))));
                     /* J20688 */
-                    var13 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0)) & 255))));
+                    var13 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var2)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0)) & 255))));
                     /* J20689 */
                     if (var13 == 8192) {
                         /* J20690 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                             /* J20691 */
                             var3 = 16711680;
                         } else {
@@ -33906,11 +33906,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         TCBManajer_CreatePanelSingle(self, var1, var9, var13, var25, var37, var3, var12, var21);
                     } else if ((JAX(TCBM_LoadData, var13) != (-1)) && (((var13 != 1) || (JAX(TCBM_LoadData, 1) == 0)))) {
                         /* J20698 */
-                        var14 = (((var7 + 4) + JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) + var2);
+                        var14 = (((var7 + 4) + JAX(JNX(TCBM_tcbNow)->_work, 2)) + var2);
                         /* J20699 */
                         TCBManajer__TKilx(self, var1, var14, var14);
                         /* J20700 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 15) != 0) {
                             /* J20701 */
                             var26 = 2;
                         } else {
@@ -33924,22 +33924,22 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J20710 */
                 for (var4 = 0; var4 < var8; ++var4) {
                     /* J20711 */
-                    var5 = (((var7 + 4) + JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) + var4);
+                    var5 = (((var7 + 4) + JAX(JNX(TCBM_tcbNow)->_work, 2)) + var4);
                     /* J20712 */
-                    var11 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4)) & 255))));
+                    var11 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 4)) & 255))));
                     /* J20713 */
-                    var34 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255))));
+                    var34 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255))));
                     /* J20714 */
-                    var12 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0)) & 255))));
+                    var12 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 0)) & 255))));
                     /* J20715 */
                     if ((var12 != 8192) && (var2 != var4)) {
                         /* J20716 */
                         TCBManajer__TKilx(self, var1, var5, var5);
                         /* J20717 */
-                        TCBManajer_CreatePanelSingle(self, var1, var9, var12, ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2)) & 255)))), (var6 + 64), 0, var11, var34);
+                        TCBManajer_CreatePanelSingle(self, var1, var9, var12, ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 2)) & 255)))), (var6 + 64), 0, var11, var34);
                     }
                     /* J20720 */
-                    var34 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16)) & 255))));
+                    var34 = ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 16)) & 255))));
                     /* J20721 */
                     if (var34 != 0) {
                         /* J20722 */
@@ -33968,11 +33968,11 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             var5 = 16777215;
                         }
                         /* J20739 */
-                        TCBManajer_CreatePanelSingle(self, var1, var40, 8192, var3, var6, var5, (var11 + 80), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255)))));
+                        TCBManajer_CreatePanelSingle(self, var1, var40, 8192, var3, var6, var5, (var11 + 80), ((int16_t)((JSHL32(((JAX(JNX(self->pGameData)->piGameData, (((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6) + 1)) & 255)), 8) | (JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, (var10 + 100)) + ((((JAX(JNX(TCBM_tcbNow)->_work, 2) + var4)) * 2) * JAX(JNX(self->pGameData)->piGameDataXSize, (var10 + 100)))) + 6)) & 255)))));
                     }
                 }
                 /* J20743 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
             }
         }
         /* J20746 */
@@ -33984,7 +33984,7 @@ void TCBManajer_Game4(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 843: ;
         /* J20751 */
-        TCBM_iSelectMenu = JAXN(JNX(TCBM_tcbNow)->_work, 14, 24);
+        TCBM_iSelectMenu = JAX(JNX(TCBM_tcbNow)->_work, 14);
         /* J20752 */
         TCBManajer__TKill(self, var1);
         /* J20753 */
@@ -34034,7 +34034,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 863: ;
         /* J20781 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20782 */
         JAX(TCBM_Footwork, var2) = 0;
         /* J20783 */
@@ -34077,7 +34077,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 864: ;
         /* J20807 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20808 */
         TCBManajer_AttackEnd(self, var1);
         /* J20809 */
@@ -34127,7 +34127,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 865: ;
         /* J20838 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20839 */
         var5 = (1 - var4);
         /* J20840 */
@@ -34135,7 +34135,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J20841 */
         if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
             /* J20842 */
-            var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+            var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
             /* J20843 */
             int8_t var21;
             /* J20844 */
@@ -34188,7 +34188,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 866: ;
         /* J20872 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20873 */
         TCBManajer_PlayerTail(self, var1);
         /* J20874 */
@@ -34206,7 +34206,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 867: ;
         /* J20882 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20883 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 87);
         /* J20884 */
@@ -34221,7 +34221,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 868: ;
         /* J20890 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20891 */
         TCBManajer_PlayerTail(self, var1);
         /* J20892 */
@@ -34245,7 +34245,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 869: ;
         /* J20903 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20904 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 87);
         /* J20905 */
@@ -34260,7 +34260,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 870: ;
         /* J20911 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20912 */
         TCBManajer_PlayerTail(self, var1);
         /* J20913 */
@@ -34288,7 +34288,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 871: ;
         /* J20926 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20927 */
         TCBManajer_PlayerTail(self, var1);
         /* J20928 */
@@ -34306,7 +34306,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 872: ;
         /* J20936 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J20937 */
         var6 = (1 - var4);
         /* J20938 */
@@ -34443,7 +34443,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 875: ;
         /* J21027 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21028 */
         if ((((JNX(TCBM_objExec)->wActFlag & 2)) != 0) || (JAX(TCBM_PlayerYPos, var2) > 15728640)) {
             /* J21029 */
@@ -34471,7 +34471,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 876: ;
         /* J21045 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21046 */
         var5 = (1 - var4);
         /* J21047 */
@@ -34785,7 +34785,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J21238 */
                     TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 13);
                     /* J21239 */
-                    JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)) = 15728640;
+                    JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 0)) = 15728640;
                     /* J21240 */
                     TCBManajer_DamageEnd(self, var1);
                     /* J21241 */
@@ -34916,7 +34916,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 877: ;
         /* J21321 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21322 */
         var5 = (1 - var4);
         /* J21323 */
@@ -35237,7 +35237,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J21519 */
                     TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 13);
                     /* J21520 */
-                    JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)) = 15728640;
+                    JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 0)) = 15728640;
                     /* J21521 */
                     TCBManajer_DamageEnd(self, var1);
                     /* J21522 */
@@ -35362,7 +35362,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 878: ;
         /* J21597 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J21598 */
         JNX(TCBM_tcbNow)->md = 879;
         /* J21599 */
@@ -35373,7 +35373,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 879: ;
         /* J21603 */
-        var15 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var15 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21604 */
         TCBManajer_PlayerTail(self, var1);
         /* J21605 */
@@ -35609,7 +35609,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 880: ;
         /* J21761 */
-        var15 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var15 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21762 */
         if ((JAX(TCBM_SpecialType, var15) != 18) && (JAX(TCBM_SpecialType, var15) != 19)) {
             /* J21763 */
@@ -35657,9 +35657,9 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 881: ;
         /* J21790 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J21791 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J21792 */
         JNX(TCBM_tcbNow)->md = 882;
         /* J21793 */
@@ -35670,7 +35670,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 882: ;
         /* J21797 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J21798 */
         var5 = (1 - var4);
         /* J21799 */
@@ -35895,18 +35895,18 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J21950 */
             if (((JNX(JAX(TCBM_tcbPlayer, var4))->wFlag & 1)) != 0) {
                 /* J21951 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
                 /* J21952 */
                 var23 = JAX(TCBM_tcbPlayer, var4);
                 /* J21953 */
                 JNX(var23)->wFlag &= (-2);
             }
             /* J21956 */
-            if ((((JAX(TCBM_DamageHitActNo, var5) == JNX(TCBM_objExec)->ano) || (var2 == JNX(TCBM_objExec)->ano))) && (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 1)) {
+            if ((((JAX(TCBM_DamageHitActNo, var5) == JNX(TCBM_objExec)->ano) || (var2 == JNX(TCBM_objExec)->ano))) && (JAX(JNX(TCBM_tcbNow)->_work, 10) == 1)) {
                 /* J21957 */
                 if (((JAX(TCBM_PlayerState, var4) & 8388608)) != 0) {
                     /* J21958 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                 } else {
                     /* J21960 */
                     if (JAX(TCBM_PlayerYPos, var4) == 15728640) {
@@ -35946,7 +35946,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J21980 */
                         if (var19 != 0) {
                             /* J21981 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                         }
                     }
                 }
@@ -35957,7 +35957,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J21989 */
             var19 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataPos, 4) + ((var6 * 2) * JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataXSize, 4))) + 0) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataPos, 4) + ((var6 * 2) * JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataXSize, 4))) + 0)))));
             /* J21990 */
-            if ((((((var19 & 8)) != 0) || (((((var19 & 128)) != 0) && (JAX(TCBM_DamageHitSpecialType, var5) == JAX(TCBM_SpecialType, var4))) && (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 1)))) && (((((JNX(TCBM_objExec)->wActFlag & 2)) != 0) || (((JNX(TCBM_objExec)->wOptFlag & 512)) != 0)))) {
+            if ((((((var19 & 8)) != 0) || (((((var19 & 128)) != 0) && (JAX(TCBM_DamageHitSpecialType, var5) == JAX(TCBM_SpecialType, var4))) && (JAX(JNX(TCBM_tcbNow)->_work, 10) == 1)))) && (((((JNX(TCBM_objExec)->wActFlag & 2)) != 0) || (((JNX(TCBM_objExec)->wOptFlag & 512)) != 0)))) {
                 /* J21991 */
                 var2 = JSHL32(JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataXSize, 3) * 0)) + 5)), 16);
                 /* J21992 */
@@ -35979,7 +35979,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J22002 */
                 TCBM_bScrollLock = true;
                 /* J22003 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
                 /* J22004 */
                 TCBManajer_PlayerTail(self, var1);
                 /* J22005 */
@@ -35992,7 +35992,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 883: ;
         /* J22012 */
-        var15 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var15 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22013 */
         if (((((JNX(TCBM_objExec)->wActFlag & 2)) != 0) && (JAX(TCBM_PlayerYPos, var15) < 15728640)) && (!JAX(TCBM_PlayerAir, var15))) {
             /* J22014 */
@@ -36015,7 +36015,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J22023 */
             var4 = JAX(JNX(JAX(self->ChrGameData, (var15 + 3)))->piGameDataXSize, 4);
             /* J22024 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) != 0) {
                 /* J22025 */
                 var16 = 11;
             } else {
@@ -36033,7 +36033,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J22034 */
             var5 = JAX(JNX(JAX(self->ChrGameData, (var15 + 3)))->piGameDataXSize, 4);
             /* J22035 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) != 0) {
                 /* J22036 */
                 var16 = 11;
             } else {
@@ -36093,7 +36093,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         TCBManajer_ChrSePlay(self, var1, var15);
                     }
                     /* J22071 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
                 }
             } else if ((((JAX(TCBM_SpecialBulletNumber, var15) < var19) && (((JNX(TCBM_objExec)->wOptFlag & 512)) != 0)) && ((((JAX(TCBM_SpecialType, var15) == 0) || (JAX(TCBM_SpecialType, var15) == 3)) || (JAX(TCBM_SpecialType, var15) == 6)))) && (((JAX(TCBM_JoyTrig, var15) & 16640)) != 0)) {
                 /* J22074 */
@@ -36121,7 +36121,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J22087 */
                 var10002 = (JAX(var13, var15)++);
                 /* J22088 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = 1;
                 /* J22089 */
                 JNX(TCBM_tcbNow)->md = 882;
                 /* J22090 */
@@ -36137,7 +36137,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 885: ;
         /* J22098 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J22099 */
         TCBManajer_PlayerTail(self, var1);
         /* J22100 */
@@ -36148,7 +36148,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 886: ;
         /* J22104 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22105 */
         bool var10 = false;
         /* J22106 */
@@ -36320,7 +36320,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22214 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 13);
         /* J22215 */
-        JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)) = 15728640;
+        JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 0)) = 15728640;
         /* J22216 */
         TCBManajer_AttackEnd(self, var1);
         /* J22217 */
@@ -36333,7 +36333,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 888: ;
         /* J22222 */
-        JAX(TCBM_PlayerYPos, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24)) = 15728640;
+        JAX(TCBM_PlayerYPos, JAX(JNX(TCBM_tcbNow)->_work, 0)) = 15728640;
         /* J22223 */
         JNX(TCBM_tcbNow)->md = 889;
         /* J22224 */
@@ -36344,7 +36344,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 889: ;
         /* J22228 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22229 */
         TCBManajer_PlayerTail(self, var1);
         /* J22230 */
@@ -36361,7 +36361,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 890: ;
         /* J22238 */
-        var15 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var15 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22239 */
         var2 = (1 - var15);
         /* J22240 */
@@ -36402,7 +36402,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 891: ;
         /* J22262 */
-        var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22263 */
         int16_t var3;
         /* J22264 */
@@ -36483,7 +36483,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 892: ;
         /* J22314 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22315 */
         TCBManajer_PlayerTail(self, var1);
         /* J22316 */
@@ -36507,7 +36507,7 @@ void TCBManajer_Game5(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 893: ;
         /* J22329 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22330 */
         var2 = JAX(TCBM_PlayerKey, var2);
         /* J22331 */
@@ -36592,7 +36592,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 897: ;
         /* J22379 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22380 */
         var4 = JSHL32(JAX(JNX(JAX(self->ChrGameData, (var5 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var5 + 3)))->piGameDataPos, 3) + (JAX(JNX(JAX(self->ChrGameData, (var5 + 3)))->piGameDataXSize, 3) * 0)) + 7)), 16);
         /* J22381 */
@@ -36705,7 +36705,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 898: ;
         /* J22452 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22453 */
         var2 = (1 - var3);
         /* J22454 */
@@ -36723,11 +36723,11 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22460 */
         var19 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J22461 */
-        JAXN(JNX(var19)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var2))->md;
+        JAX(JNX(var19)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var2))->md;
         /* J22462 */
-        JAXN(JNX(var19)->_work, 2, 24) = var3;
+        JAX(JNX(var19)->_work, 2) = var3;
         /* J22463 */
-        JAXN(JNX(var19)->_work, 3, 24) = 10;
+        JAX(JNX(var19)->_work, 3) = 10;
         /* J22464 */
         JNX(JAX(TCBM_tcbPlayer, var2))->md = 925;
         /* J22465 */
@@ -36764,7 +36764,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 901: ;
         /* J22483 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22484 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 84);
         /* J22485 */
@@ -36785,7 +36785,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 902: ;
         /* J22496 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22497 */
         if ((((JAX(TCBM_PlayerKey, var2) & 16640)) != 0) && (JAX(TCBM_Synchro, var2) < JAX(TCBM_SynchroMax, var2))) {
             /* J22498 */
@@ -36838,7 +36838,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 904: ;
         /* J22528 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22529 */
         TCBManajer_PlayerTail(self, var1);
         /* J22530 */
@@ -36862,7 +36862,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 906: ;
         /* J22541 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22542 */
         TCBManajer_PlayerTail(self, var1);
         /* J22543 */
@@ -36900,7 +36900,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 908: ;
         /* J22564 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22565 */
         var27 = (1 - var6);
         /* J22566 */
@@ -37181,7 +37181,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 909: ;
         /* J22749 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22750 */
         var4 = (1 - var3);
         /* J22751 */
@@ -37197,13 +37197,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22756 */
         var36 = TCBManajer__TaskMake(self, var1, 965, (var3 + 13632));
         /* J22757 */
-        JAXN(JNX(var36)->_work, 0, 24) = 398;
+        JAX(JNX(var36)->_work, 0) = 398;
         /* J22758 */
-        JAXN(JNX(var36)->_work, 3, 24) = JAX(TCBM_PlayerXPos, var3);
+        JAX(JNX(var36)->_work, 3) = JAX(TCBM_PlayerXPos, var3);
         /* J22759 */
-        JAXN(JNX(var36)->_work, 4, 24) = JAX(TCBM_PlayerYPos, var3);
+        JAX(JNX(var36)->_work, 4) = JAX(TCBM_PlayerYPos, var3);
         /* J22760 */
-        JAXN(JNX(var36)->_work, 5, 24) = 0;
+        JAX(JNX(var36)->_work, 5) = 0;
         /* J22761 */
         TCBManajer__TaskMake(self, var1, 967, (var3 + 13632));
         /* J22762 */
@@ -37270,18 +37270,18 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22797 */
         var19 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J22798 */
-        JAXN(JNX(var19)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var4))->md;
+        JAX(JNX(var19)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var4))->md;
         /* J22799 */
-        JAXN(JNX(var19)->_work, 2, 24) = var3;
+        JAX(JNX(var19)->_work, 2) = var3;
         /* J22800 */
-        JAXN(JNX(var19)->_work, 3, 24) = 10;
+        JAX(JNX(var19)->_work, 3) = 10;
         /* J22801 */
         JNX(JAX(TCBM_tcbPlayer, var4))->md = 925;
         /* J22802 */
         break;
     case 910: ;
         /* J22804 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22805 */
         TCBManajer_PlayerTail(self, var1);
         /* J22806 */
@@ -37318,7 +37318,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 911: ;
         /* J22827 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22828 */
         var3 = (1 - var2);
         /* J22829 */
@@ -37334,13 +37334,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22834 */
         var36 = TCBManajer__TaskMake(self, var1, 965, (var2 + 13632));
         /* J22835 */
-        JAXN(JNX(var36)->_work, 0, 24) = 398;
+        JAX(JNX(var36)->_work, 0) = 398;
         /* J22836 */
-        JAXN(JNX(var36)->_work, 3, 24) = JAX(TCBM_PlayerXPos, var2);
+        JAX(JNX(var36)->_work, 3) = JAX(TCBM_PlayerXPos, var2);
         /* J22837 */
-        JAXN(JNX(var36)->_work, 4, 24) = JAX(TCBM_PlayerYPos, var2);
+        JAX(JNX(var36)->_work, 4) = JAX(TCBM_PlayerYPos, var2);
         /* J22838 */
-        JAXN(JNX(var36)->_work, 5, 24) = 0;
+        JAX(JNX(var36)->_work, 5) = 0;
         /* J22839 */
         TCBManajer_SYNCHRO_DEC(self, var1, var2, 100);
         /* J22840 */
@@ -37397,18 +37397,18 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22868 */
         var19 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J22869 */
-        JAXN(JNX(var19)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
+        JAX(JNX(var19)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
         /* J22870 */
-        JAXN(JNX(var19)->_work, 2, 24) = var2;
+        JAX(JNX(var19)->_work, 2) = var2;
         /* J22871 */
-        JAXN(JNX(var19)->_work, 3, 24) = 360;
+        JAX(JNX(var19)->_work, 3) = 360;
         /* J22872 */
         JNX(JAX(TCBM_tcbPlayer, var3))->md = 925;
         /* J22873 */
         break;
     case 912: ;
         /* J22875 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22876 */
         var3 = (1 - var2);
         /* J22877 */
@@ -37446,7 +37446,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 913: ;
         /* J22897 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22898 */
         var3 = (1 - var2);
         /* J22899 */
@@ -37482,7 +37482,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 914: ;
         /* J22918 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22919 */
         TCBManajer_PlayerTail(self, var1);
         /* J22920 */
@@ -37527,7 +37527,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 915: ;
         /* J22946 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22947 */
         var3 = (1 - var2);
         /* J22948 */
@@ -37542,15 +37542,15 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J22954 */
         if (JAX(TCBM_PlayerXPos, var2) < JAX(TCBM_PlayerXPos, var3)) {
             /* J22955 */
-            JAXN(JNX(var19)->_work, 0, 24) = 1;
+            JAX(JNX(var19)->_work, 0) = 1;
         } else {
             /* J22957 */
-            JAXN(JNX(var19)->_work, 0, 24) = 0;
+            JAX(JNX(var19)->_work, 0) = 0;
         }
         /* J22960 */
-        JAXN(JNX(var19)->_work, 1, 24) = var2;
+        JAX(JNX(var19)->_work, 1) = var2;
         /* J22961 */
-        JAXN(JNX(var19)->_work, 2, 24) = var3;
+        JAX(JNX(var19)->_work, 2) = var3;
         /* J22962 */
         var3 = (((JSHR32(JAX(TCBM_PlayerYPos, var3), 16)) * 100) / 260);
         /* J22963 */
@@ -37561,11 +37561,11 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var2 = 0;
         }
         /* J22968 */
-        JAXN(JNX(var19)->_work, 3, 24) = (150 - var2);
+        JAX(JNX(var19)->_work, 3) = (150 - var2);
         /* J22969 */
-        JAXN(JNX(var19)->_work, 20, 24) = 0;
+        JAX(JNX(var19)->_work, 20) = 0;
         /* J22970 */
-        JAXN(JNX(var19)->_work, 21, 24) = 0;
+        JAX(JNX(var19)->_work, 21) = 0;
         /* J22971 */
         TCBM_iEventStatus |= 1025;
         /* J22972 */
@@ -37574,7 +37574,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 916: ;
         /* J22975 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J22976 */
         TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, 16);
         /* J22977 */
@@ -37631,7 +37631,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 918: ;
         /* J23007 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23008 */
         if ((((JNX(TCBM_objExec)->wObjFlag & 4)) == 0) && ((TCBM_iBackXPos + TCBM_iBackXOffset) == (JAX(TCBM_PlayerXPos, var2) - 15728640))) {
             /* J23009 */
@@ -37650,7 +37650,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 921: ;
         /* J23019 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23020 */
         var3 = (1 - var2);
         /* J23021 */
@@ -37673,11 +37673,11 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23032 */
         var36 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J23033 */
-        JAXN(JNX(var36)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
+        JAX(JNX(var36)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
         /* J23034 */
-        JAXN(JNX(var36)->_work, 2, 24) = var2;
+        JAX(JNX(var36)->_work, 2) = var2;
         /* J23035 */
-        JAXN(JNX(var36)->_work, 3, 24) = 10;
+        JAX(JNX(var36)->_work, 3) = 10;
         /* J23036 */
         JAX(TCBM_PlayerAttack, var2) = 1;
         /* J23037 */
@@ -37685,7 +37685,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23038 */
         JNX(TCBM_tcbNow)->lp = 0;
         /* J23039 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
+        JAX(JNX(TCBM_tcbNow)->_work, 20) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
         /* J23040 */
         JNX(JAX(TCBM_tcbPlayer, var3))->md = 925;
         /* J23041 */
@@ -37694,7 +37694,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 922: ;
         /* J23044 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23045 */
         if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
             /* J23046 */
@@ -37710,7 +37710,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 923: ;
         /* J23053 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23054 */
         var5 = (1 - var6);
         /* J23055 */
@@ -37798,29 +37798,29 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23109 */
         var36 = TCBManajer__TaskMake(self, var1, 965, (var6 + 13588));
         /* J23110 */
-        JAXN(JNX(var36)->_work, 0, 24) = var31;
+        JAX(JNX(var36)->_work, 0) = var31;
         /* J23111 */
-        JAXN(JNX(var36)->_work, 3, 24) = JAX(TCBM_PlayerXPos, var6);
+        JAX(JNX(var36)->_work, 3) = JAX(TCBM_PlayerXPos, var6);
         /* J23112 */
-        JAXN(JNX(var36)->_work, 4, 24) = JAX(TCBM_PlayerYPos, var6);
+        JAX(JNX(var36)->_work, 4) = JAX(TCBM_PlayerYPos, var6);
         /* J23113 */
-        JAXN(JNX(var36)->_work, 5, 24) = 0;
+        JAX(JNX(var36)->_work, 5) = 0;
         /* J23114 */
         var36 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J23115 */
-        JAXN(JNX(var36)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var5))->md;
+        JAX(JNX(var36)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var5))->md;
         /* J23116 */
-        JAXN(JNX(var36)->_work, 2, 24) = var6;
+        JAX(JNX(var36)->_work, 2) = var6;
         /* J23117 */
-        JAXN(JNX(var36)->_work, 3, 24) = 10;
+        JAX(JNX(var36)->_work, 3) = 10;
         /* J23118 */
         TCBM__cameraPrio = 1;
         /* J23119 */
         var36 = TCBManajer__TaskMake(self, var1, 974, (var6 + 13632));
         /* J23120 */
-        JAXN(JNX(var36)->_work, 0, 24) = var6;
+        JAX(JNX(var36)->_work, 0) = var6;
         /* J23121 */
-        JAXN(JNX(var36)->_work, 1, 24) = (JNX(TCBM_objExec)->wObjFlag & 16);
+        JAX(JNX(var36)->_work, 1) = (JNX(TCBM_objExec)->wObjFlag & 16);
         /* J23122 */
         JNX(TCBM_tcbNow)->md = 926;
         /* J23123 */
@@ -37828,7 +37828,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23124 */
         TCBM_iCameraLock = var6;
         /* J23125 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = JNX(JAX(TCBM_tcbPlayer, var5))->md;
+        JAX(JNX(TCBM_tcbNow)->_work, 20) = JNX(JAX(TCBM_tcbPlayer, var5))->md;
         /* J23126 */
         JNX(JAX(TCBM_tcbPlayer, var5))->md = 925;
         /* J23127 */
@@ -37837,7 +37837,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 924: ;
         /* J23130 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J23131 */
         var2 = (1 - var3);
         /* J23132 */
@@ -37850,7 +37850,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 break;
             }
             /* J23138 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) != 0) {
                 /* J23139 */
                 var16 = JNX(TCBM_tcbNow)->_work;
                 /* J23140 */
@@ -37859,7 +37859,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 break;
             }
             /* J23144 */
-            JNX(JAX(TCBM_tcbPlayer, var2))->md = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            JNX(JAX(TCBM_tcbPlayer, var2))->md = JAX(JNX(TCBM_tcbNow)->_work, 1);
         }
         /* J23147 */
         TCBManajer__TKill(self, var1);
@@ -37867,7 +37867,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 925: ;
         /* J23150 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23151 */
         TCBManajer_PlayerTail(self, var1);
         /* J23152 */
@@ -37880,7 +37880,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 926: ;
         /* J23157 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23158 */
         TCBM__cameraPrio = 1;
         /* J23159 */
@@ -37891,7 +37891,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 927: ;
         /* J23163 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23164 */
         TCBM__cameraPrio = 0;
         /* J23165 */
@@ -37906,7 +37906,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 928: ;
         /* J23171 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23172 */
         JAX(TCBM_PlayerAttack, var2) = 1;
         /* J23173 */
@@ -37919,17 +37919,17 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 929: ;
         /* J23178 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23179 */
         var3 = (1 - var2);
         /* J23180 */
         var19 = TCBManajer__TaskMake(self, var1, 924, 13066);
         /* J23181 */
-        JAXN(JNX(var19)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
+        JAX(JNX(var19)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, var3))->md;
         /* J23182 */
-        JAXN(JNX(var19)->_work, 2, 24) = var2;
+        JAX(JNX(var19)->_work, 2) = var2;
         /* J23183 */
-        JAXN(JNX(var19)->_work, 3, 24) = 10;
+        JAX(JNX(var19)->_work, 3) = 10;
         /* J23184 */
         JNX(JAX(TCBM_tcbPlayer, var3))->md = 925;
         /* J23185 */
@@ -37945,7 +37945,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 931: ;
         /* J23192 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23193 */
         if ((JAX(TCBM_SpecialType, var3) != 18) && (JAX(TCBM_SpecialType, var3) != 19)) {
             /* J23194 */
@@ -37982,7 +37982,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 932: ;
         /* J23215 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23216 */
         var13 = TCBM_objExec;
         /* J23217 */
@@ -38003,7 +38003,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 933: ;
         /* J23226 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23227 */
         var13 = TCBM_objExec;
         /* J23228 */
@@ -38024,7 +38024,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 934: ;
         /* J23237 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23238 */
         var13 = TCBM_objExec;
         /* J23239 */
@@ -38106,13 +38106,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 /* J23284 */
                                 var15 = TCBManajer__TaskMake(self, var1, 995, 13066);
                                 /* J23285 */
-                                JAXN(JNX(var15)->_work, 0, 24) = var2;
+                                JAX(JNX(var15)->_work, 0) = var2;
                                 /* J23286 */
-                                JAXN(JNX(var15)->_work, 1, 24) = JNX(JAX(TCBM_tcbPlayer, 0))->md;
+                                JAX(JNX(var15)->_work, 1) = JNX(JAX(TCBM_tcbPlayer, 0))->md;
                                 /* J23287 */
-                                JAXN(JNX(var15)->_work, 2, 24) = JNX(JAX(TCBM_tcbPlayer, 1))->md;
+                                JAX(JNX(var15)->_work, 2) = JNX(JAX(TCBM_tcbPlayer, 1))->md;
                                 /* J23288 */
-                                JAXN(JNX(var15)->_work, 3, 24) = 0;
+                                JAX(JNX(var15)->_work, 3) = 0;
                                 /* J23289 */
                                 JNX(JAX(TCBM_tcbPlayer, var2))->md = 994;
                             }
@@ -38169,7 +38169,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                     /* J23321 */
                                     if (((JAX(TCBM_PlayerState, var6) & 1048576)) != 0) {
                                         /* J23322 */
-                                        TCBManajer_SelfDamage(self, var1, var6, JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->OptData, 0, 4), JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->OptData, 1, 4));
+                                        TCBManajer_SelfDamage(self, var1, var6, JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->OptData, 0), JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->OptData, 1));
                                         /* J23323 */
                                         JNX(JAX(TCBM_tcbPlayer, var6))->iHitCount = 0;
                                         /* J23324 */
@@ -38388,7 +38388,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                             /* J23457 */
                                             var2 = var9;
                                             /* J23458 */
-                                            if ((JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var10))->obj)->OptData, 0, 4) % 50) != 0) {
+                                            if ((JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var10))->obj)->OptData, 0) % 50) != 0) {
                                                 /* J23459 */
                                                 var22 = true;
                                                 /* J23460 */
@@ -38404,7 +38404,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                     /* J23469 */
                                     if (var2 != 0) {
                                         /* J23470 */
-                                        var2 = JAXN(JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->OptData, 1, 4);
+                                        var2 = JAX(JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->OptData, 1);
                                         /* J23471 */
                                         var5 = (var2 / 50);
                                         /* J23472 */
@@ -38431,11 +38431,11 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                         /* J23484 */
                                         if (!var22) {
                                             /* J23485 */
-                                            TCBManajer_DamageChange(self, var1, var6, var10, true, false, JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->ano, JAXN(JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->OptData, 0, 4), var2, JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->wOptFlag);
+                                            TCBManajer_DamageChange(self, var1, var6, var10, true, false, JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->ano, JAX(JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->OptData, 0), var2, JNX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->obj)->wOptFlag);
                                             /* J23486 */
                                             JAX(TCBM_ThrowDamage, var10) = false;
                                             /* J23487 */
-                                            JAX(TCBM_DamageHitSpecialType, var10) = JAXN(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->_work, 11, 24);
+                                            JAX(TCBM_DamageHitSpecialType, var10) = JAX(JNX(JAX(TCBM_tcbReqHit, ((var6 * 16) + var3)))->_work, 11);
                                         }
                                     }
                                     /* J23491 */
@@ -38488,12 +38488,12 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 var5 = 0;
                             } else {
                                 /* J23521 */
-                                var5 = (JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->OptData, 1, 4) & 255);
+                                var5 = (JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->OptData, 1) & 255);
                             }
                             /* J23524 */
                             var9 = (var5 / 50);
                             /* J23525 */
-                            TCBManajer_DamageChange(self, var1, var28, var4, true, true, JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->ano, JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->OptData, 0, 4), var5, JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->wOptFlag);
+                            TCBManajer_DamageChange(self, var1, var28, var4, true, true, JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->ano, JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->OptData, 0), var5, JNX(JNX(JAX(TCBM_tcbPlayer, var28))->obj)->wOptFlag);
                             /* J23526 */
                             JAX(TCBM_ThrowDamage, var4) = false;
                             /* J23527 */
@@ -38581,13 +38581,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J23580 */
                         var36 = TCBManajer__TaskMake(self, var1, 965, 13598);
                         /* J23581 */
-                        JAXN(JNX(var36)->_work, 0, 24) = 69;
+                        JAX(JNX(var36)->_work, 0) = 69;
                         /* J23582 */
-                        JAXN(JNX(var36)->_work, 3, 24) = (TCBM_iBackXPos + TCBM_iHitXPos);
+                        JAX(JNX(var36)->_work, 3) = (TCBM_iBackXPos + TCBM_iHitXPos);
                         /* J23583 */
-                        JAXN(JNX(var36)->_work, 4, 24) = (TCBM_iBackYPos + TCBM_iHitYPos);
+                        JAX(JNX(var36)->_work, 4) = (TCBM_iBackYPos + TCBM_iHitYPos);
                         /* J23584 */
-                        JAXN(JNX(var36)->_work, 5, 24) = 0;
+                        JAX(JNX(var36)->_work, 5) = 0;
                         /* J23585 */
                         TCBM_iReqSENo = 9;
                         /* J23586 */
@@ -38602,13 +38602,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J23592 */
                         var36 = TCBManajer__TaskMake(self, var1, 965, 13598);
                         /* J23593 */
-                        JAXN(JNX(var36)->_work, 0, 24) = 3;
+                        JAX(JNX(var36)->_work, 0) = 3;
                         /* J23594 */
-                        JAXN(JNX(var36)->_work, 3, 24) = (TCBM_iBackXPos + TCBM_iHitXPos);
+                        JAX(JNX(var36)->_work, 3) = (TCBM_iBackXPos + TCBM_iHitXPos);
                         /* J23595 */
-                        JAXN(JNX(var36)->_work, 4, 24) = (TCBM_iBackYPos + TCBM_iHitYPos);
+                        JAX(JNX(var36)->_work, 4) = (TCBM_iBackYPos + TCBM_iHitYPos);
                         /* J23596 */
-                        JAXN(JNX(var36)->_work, 5, 24) = 0;
+                        JAX(JNX(var36)->_work, 5) = 0;
                         /* J23597 */
                         TCBM_iReqSENo = 9;
                         /* J23598 */
@@ -38636,7 +38636,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 936: ;
         /* J23615 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23616 */
         if (((JAX(TCBM_PlayerState, var3) & 16777216)) != 0) {
             /* J23617 */
@@ -38680,7 +38680,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 938: ;
         /* J23639 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23640 */
         var3 = (1 - var2);
         /* J23641 */
@@ -38747,7 +38747,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 940: ;
         /* J23678 */
-        var3 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var3 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23679 */
         var2 = (1 - var3);
         /* J23680 */
@@ -38761,9 +38761,9 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23684 */
         if (((JAX(TCBM_PlayerState, var3) & 16777216)) == 0) {
             /* J23685 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J23686 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = JAX(TCBM_DamageHitSpecialType, var3);
+            JAX(JNX(TCBM_tcbNow)->_work, 9) = JAX(TCBM_DamageHitSpecialType, var3);
             /* J23687 */
             if ((((((var4 == 876) || (var4 == 877)) || (var5 == 0))) && (var5 >= 40)) && (var5 <= 62)) {
                 /* J23688 */
@@ -38775,13 +38775,13 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J23691 */
                     TCBManajer__SetAct(self, var1, (var2 + 3), var21);
                     /* J23692 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
+                    JAX(JNX(TCBM_tcbNow)->_work, 4) = JNX(JNX(JAX(TCBM_tcbPlayer, var3))->obj)->ano;
                     /* J23693 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
                     /* J23694 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 3) = 0;
                     /* J23695 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
                     /* J23696 */
                     var13 = TCBM_objExec;
                     /* J23697 */
@@ -38799,7 +38799,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 941: ;
         /* J23706 */
-        var5 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var5 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23707 */
         var4 = (1 - var5);
         /* J23708 */
@@ -38807,7 +38807,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J23709 */
         int16_t var18 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_DamageHitSpecialType, var5) * 2) * JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataXSize, 4))) + 24) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_DamageHitSpecialType, var5) * 2) * JAX(JNX(JAX(self->ChrGameData, (var4 + 3)))->piGameDataXSize, 4))) + 24)))));
         /* J23710 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) != JNX(JNX(JAX(TCBM_tcbPlayer, var5))->obj)->ano) && (JAX(TCBM_DamageHitActNo, var5) < 40)) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 4) != JNX(JNX(JAX(TCBM_tcbPlayer, var5))->obj)->ano) && (JAX(TCBM_DamageHitActNo, var5) < 40)) {
             /* J23711 */
             var13 = TCBM_objExec;
             /* J23712 */
@@ -38819,7 +38819,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             JNX(var13)->wObjFlag &= (-2);
         }
         /* J23718 */
-        if (((((var3 == 876) || (var3 == 877)) || (var3 == 925))) && (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) == JAX(TCBM_DamageHitSpecialType, var5))) {
+        if (((((var3 == 876) || (var3 == 877)) || (var3 == 925))) && (JAX(JNX(TCBM_tcbNow)->_work, 9) == JAX(TCBM_DamageHitSpecialType, var5))) {
             /* J23719 */
             if ((((JNX(TCBM_tcbNow)->iHitStop == 0) && (JNX(JAX(TCBM_tcbPlayer, var4))->iHitStop == 0)) && (JNX(JAX(TCBM_tcbPlayer, var4))->md != 925)) && (JNX(JAX(TCBM_tcbPlayer, var5))->md != 925)) {
                 /* J23720 */
@@ -38837,7 +38837,7 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(var13)->wActFlag |= 4;
             }
             /* J23729 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 12) == 0) {
                 /* J23730 */
                 var33 = JNX(TCBM_tcbNow)->_work;
                 /* J23731 */
@@ -38874,9 +38874,9 @@ void TCBManajer_Game6(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 var10002 = (JAX(var16, var4)++);
             }
             /* J23752 */
-            if ((((((JNX(TCBM_objExec)->wActFlag & 4)) != 0) && (((JNX(TCBM_tcbNow)->wFlag & 1)) != 0)) && (JAX(TCBM_CancelTime, var4) == 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0)) {
+            if ((((((JNX(TCBM_objExec)->wActFlag & 4)) != 0) && (((JNX(TCBM_tcbNow)->wFlag & 1)) != 0)) && (JAX(TCBM_CancelTime, var4) == 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0)) {
                 /* J23753 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
                 /* J23754 */
                 JAX(TCBM_CancelTime, var4) = 20;
             }
@@ -38938,7 +38938,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 946: ;
         /* J23792 */
-        var20 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var20 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J23793 */
         var23 = (1 - var20);
         /* J23794 */
@@ -38946,15 +38946,15 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J23795 */
             var22 = JAX(TCBM_Joy, var20);
             /* J23796 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) > 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 2) > 0) {
                 /* J23797 */
                 var30 = JNX(TCBM_tcbNow)->_work;
                 /* J23798 */
                 var10002 = (JAX(var30, 2)--);
                 /* J23799 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
                     /* J23800 */
-                    var2 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+                    var2 = JAX(JNX(TCBM_tcbNow)->_work, 3);
                     /* J23801 */
                     var30 = TCBM_JoyTrig;
                     /* J23802 */
@@ -38975,11 +38975,11 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J23811 */
                         var2 = var22;
                         /* J23812 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) == 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 2) == 0) {
                             /* J23813 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 8;
+                            JAX(JNX(TCBM_tcbNow)->_work, 2) = 8;
                             /* J23814 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = JAX(TCBM_JoyTrig, var20);
+                            JAX(JNX(TCBM_tcbNow)->_work, 3) = JAX(TCBM_JoyTrig, var20);
                             /* J23815 */
                             var2 = (var22 & (-569376769));
                         }
@@ -39022,17 +39022,17 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J23841 */
                             var19 = TCBManajer__TaskMake(self, var1, 947, ((var20 + 13184) + 2));
                             /* J23842 */
-                            JAXN(JNX(var19)->_work, 0, 24) = var20;
+                            JAX(JNX(var19)->_work, 0) = var20;
                             /* J23843 */
-                            JAXN(JNX(var19)->_work, 1, 24) = var23;
+                            JAX(JNX(var19)->_work, 1) = var23;
                             /* J23844 */
-                            JAXN(JNX(var19)->_work, 2, 24) = 0;
+                            JAX(JNX(var19)->_work, 2) = 0;
                             /* J23845 */
-                            JAXN(JNX(var19)->_work, 3, 24) = 0;
+                            JAX(JNX(var19)->_work, 3) = 0;
                             /* J23846 */
-                            JAXN(JNX(var19)->_work, 4, 24) = 3;
+                            JAX(JNX(var19)->_work, 4) = 3;
                             /* J23847 */
-                            JAXN(JNX(var19)->_work, 5, 24) = JAX(TCBM__commandButton, var20);
+                            JAX(JNX(var19)->_work, 5) = JAX(TCBM__commandButton, var20);
                             /* J23848 */
                             JAX(TCBM_AICtrl, var20) = true;
                         }
@@ -39202,17 +39202,17 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J23956 */
                         var19 = TCBManajer__TaskMake(self, var1, 947, ((var20 + 13184) + 2));
                         /* J23957 */
-                        JAXN(JNX(var19)->_work, 0, 24) = var20;
+                        JAX(JNX(var19)->_work, 0) = var20;
                         /* J23958 */
-                        JAXN(JNX(var19)->_work, 1, 24) = var23;
+                        JAX(JNX(var19)->_work, 1) = var23;
                         /* J23959 */
-                        JAXN(JNX(var19)->_work, 2, 24) = 0;
+                        JAX(JNX(var19)->_work, 2) = 0;
                         /* J23960 */
-                        JAXN(JNX(var19)->_work, 3, 24) = 0;
+                        JAX(JNX(var19)->_work, 3) = 0;
                         /* J23961 */
-                        JAXN(JNX(var19)->_work, 4, 24) = 3;
+                        JAX(JNX(var19)->_work, 4) = 3;
                         /* J23962 */
-                        JAXN(JNX(var19)->_work, 5, 24) = JAX(TCBM__commandButton, var20);
+                        JAX(JNX(var19)->_work, 5) = JAX(TCBM__commandButton, var20);
                         /* J23963 */
                         JAX(TCBM_AICtrl, var20) = true;
                     }
@@ -39318,7 +39318,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 947: ;
         /* J24031 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24032 */
         JNX(JAX(TCBM_tcbPlayer, var2))->md = 864;
         /* J24033 */
@@ -39332,7 +39332,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J24037 */
         JAX(TCBM_CancelTime, var2) = 0;
         /* J24038 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
         /* J24039 */
         JNX(TCBM_tcbNow)->md = 948;
         /* J24040 */
@@ -39343,9 +39343,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 948: ;
         /* J24044 */
-        var22 = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        var22 = JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J24045 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24046 */
         var20 = (1 - var2);
         /* J24047 */
@@ -39375,7 +39375,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JAX(TCBM_CPUSeqNo, var2) = 7;
             }
             /* J24065 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = 3;
+            JAX(JNX(TCBM_tcbNow)->_work, 7) = 3;
             /* J24066 */
             int32_t var10000 = JAX(TCBM_CPULevel, var2);
             /* J24067 */
@@ -39395,7 +39395,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 949: ;
         /* J24079 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24080 */
         JAX(TCBM_CPUCount, var2) = 0;
         /* J24081 */
@@ -39414,9 +39414,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 950: ;
         /* J24089 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J24090 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24091 */
         JAX(TCBM_PlayerKey, var2) = 0;
         /* J24092 */
@@ -39436,7 +39436,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 951: ;
         /* J24102 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24103 */
         JAX(TCBM_CPUCount, var2) = 0;
         /* J24104 */
@@ -39455,7 +39455,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 952: ;
         /* J24112 */
-        var20 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var20 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24113 */
         var23 = (1 - var20);
         /* J24114 */
@@ -39625,7 +39625,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J24218 */
                             var23 = (var34 * 4);
                             /* J24219 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = var23;
+                            JAX(JNX(TCBM_tcbNow)->_work, 7) = var23;
                             /* J24220 */
                             var22 = JAX(TCBM_CPULevel, var20);
                             /* J24221 */
@@ -39640,10 +39640,10 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J24227 */
                             if (var24 <= 0) {
                                 /* J24228 */
-                                JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = 0;
+                                JAX(JNX(TCBM_tcbNow)->_work, 8) = 0;
                             } else {
                                 /* J24230 */
-                                JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = JMOD32(JAX(TCBM_CPURand, var20), var24);
+                                JAX(JNX(TCBM_tcbNow)->_work, 8) = JMOD32(JAX(TCBM_CPURand, var20), var24);
                             }
                             /* J24233 */
                             var22 = JAX(TCBM_CPURand, var20);
@@ -39692,7 +39692,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 953: ;
         /* J24266 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24267 */
         var22 = JNX(JAX(TCBM_tcbPlayer, var2))->md;
         /* J24268 */
@@ -39700,7 +39700,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J24269 */
         if (((TCBM_iPlayMode == 8) || (var2 != 1)) || ((var22 != 876) && (var22 != 908))) {
             /* J24270 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 8) != 0) {
                 /* J24271 */
                 var17 = JNX(TCBM_tcbNow)->_work;
                 /* J24272 */
@@ -39763,7 +39763,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 954: ;
         /* J24309 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24310 */
         JAX(TCBM_JoyTrig, var2) = 0;
         /* J24311 */
@@ -39835,7 +39835,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 955: ;
         /* J24352 */
-        var20 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var20 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24353 */
         JAX(TCBM_JoyTrig, var20) = 0;
         /* J24354 */
@@ -39867,7 +39867,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 JNX(TCBM_tcbNow)->lp = 0;
             } else if (var2 == 0) {
                 /* J24372 */
-                var2 = JAXN(JNX(TCBM_tcbNow)->_work, 7, 24);
+                var2 = JAX(JNX(TCBM_tcbNow)->_work, 7);
                 /* J24373 */
                 var22 = JAX(TCBM_CPUCount, var20);
                 /* J24374 */
@@ -39878,7 +39878,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J24378 */
                 JAX(TCBM_CPUCount, var20) = var22;
                 /* J24379 */
-                if (((TCBM_iPlayMode != 8) && (var20 == 1)) && (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) != var2)) {
+                if (((TCBM_iPlayMode != 8) && (var20 == 1)) && (JAX(JNX(TCBM_tcbNow)->_work, 7) != var2)) {
                     /* J24380 */
                     JAX(TCBM_CPUCount, var20) = 0;
                     /* J24381 */
@@ -39904,7 +39904,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 956: ;
         /* J24395 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24396 */
         JAX(TCBM_JoyTrig, var2) = 0;
         /* J24397 */
@@ -39915,7 +39915,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 957: ;
         /* J24401 */
-        var22 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var22 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24402 */
         JAX(TCBM_JoyTrig, var22) = 0;
         /* J24403 */
@@ -39953,7 +39953,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 958: ;
         /* J24425 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24426 */
         if (JAX(TCBM_CancelTime, var2) <= 0) {
             /* J24427 */
@@ -39967,7 +39967,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 959: ;
         /* J24433 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24434 */
         JAX(TCBM_PlayerKey, var2) = 0;
         /* J24435 */
@@ -39993,7 +39993,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 960: ;
         /* J24448 */
-        var22 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var22 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24449 */
         var20 = (1 - var22);
         /* J24450 */
@@ -40082,13 +40082,13 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 961: ;
         /* J24505 */
-        TCBManajer__SetAct(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 6, 24), JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        TCBManajer__SetAct(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 6), JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J24506 */
         TCBManajer__SetObj(self, var1, 200);
         /* J24507 */
         var32 = TCBM_objExec;
         /* J24508 */
-        JNX(var32)->wObjFlag |= JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        JNX(var32)->wObjFlag |= JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J24509 */
         JNX(TCBM_tcbNow)->md = 962;
         /* J24510 */
@@ -40103,19 +40103,19 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J24515 */
         var2 = TCBM_iBackYPos;
         /* J24516 */
-        TCBManajer__SetXY(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - var22), (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) - var2));
+        TCBManajer__SetXY(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 3) - var22), (JAX(JNX(TCBM_tcbNow)->_work, 4) - var2));
         /* J24517 */
         TCBManajer__ActReq(self, var1);
         /* J24518 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = ((JNX(TCBM_objExec)->x + var22) + TCBM_iBackXAdd);
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = ((JNX(TCBM_objExec)->x + var22) + TCBM_iBackXAdd);
         /* J24519 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = (JNX(TCBM_objExec)->y + var2);
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = (JNX(TCBM_objExec)->y + var2);
         /* J24521 */
         for (var2 = 0; var2 < JNX(TCBM_objExec)->iHitNum; ++var2) {
             /* J24522 */
             var23 = (var2 * 5);
             /* J24523 */
-            var22 = JAXN(JNX(TCBM_objExec)->hit, (var23 + 0), 50);
+            var22 = JAX(JNX(TCBM_objExec)->hit, (var23 + 0));
             /* J24524 */
             if (var22 != (-1)) {
                 /* J24525 */
@@ -40127,26 +40127,26 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J24528 */
                 var15 = TCBManajer__TaskMake(self, var1, 961, var20);
                 /* J24529 */
-                JAXN(JNX(var15)->_work, 0, 24) = (var22 + 70);
+                JAX(JNX(var15)->_work, 0) = (var22 + 70);
                 /* J24530 */
-                var20 = JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var23 + 1), 50), 16);
+                var20 = JSHL32(JAX(JNX(TCBM_objExec)->hit, (var23 + 1)), 16);
                 /* J24531 */
                 var22 = var20;
                 /* J24532 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) != 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 5) != 0) {
                     /* J24533 */
                     var22 = (-var20);
                 }
                 /* J24536 */
-                JAXN(JNX(var15)->_work, 3, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + var22);
+                JAX(JNX(var15)->_work, 3) = (JAX(JNX(TCBM_tcbNow)->_work, 3) + var22);
                 /* J24537 */
-                JAXN(JNX(var15)->_work, 4, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var23 + 2), 50), 16)));
+                JAX(JNX(var15)->_work, 4) = (JAX(JNX(TCBM_tcbNow)->_work, 4) + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var23 + 2)), 16)));
                 /* J24538 */
-                JAXN(JNX(var15)->_work, 5, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+                JAX(JNX(var15)->_work, 5) = JAX(JNX(TCBM_tcbNow)->_work, 5);
                 /* J24539 */
-                JAXN(JNX(var15)->_work, 6, 24) = 2;
+                JAX(JNX(var15)->_work, 6) = 2;
                 /* J24540 */
-                JAXN(JNX(TCBM_objExec)->hit, (var23 + 0), 50) = (-1);
+                JAX(JNX(TCBM_objExec)->hit, (var23 + 0)) = (-1);
             }
         }
         /* J24544 */
@@ -40158,7 +40158,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 965: ;
         /* J24549 */
-        TCBManajer__SetAct(self, var1, 5, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        TCBManajer__SetAct(self, var1, 5, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J24550 */
         if (JNX(TCBM_objExec)->ano == 2) {
             /* J24551 */
@@ -40174,7 +40174,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J24558 */
             var32 = TCBM_objExec;
             /* J24559 */
-            JNX(var32)->wObjFlag |= JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+            JNX(var32)->wObjFlag |= JAX(JNX(TCBM_tcbNow)->_work, 5);
         }
         /* J24562 */
         JNX(TCBM_tcbNow)->md = 966;
@@ -40192,7 +40192,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J24569 */
         JAX(var30, 3) += TCBM_iBackXAdd;
         /* J24570 */
-        TCBManajer__SetXY(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - TCBM_iBackXPos), (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) - TCBM_iBackYPos));
+        TCBManajer__SetXY(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 3) - TCBM_iBackXPos), (JAX(JNX(TCBM_tcbNow)->_work, 4) - TCBM_iBackYPos));
         /* J24571 */
         if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
             /* J24572 */
@@ -40231,25 +40231,25 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 970: ;
         /* J24592 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24593 */
         var30 = TCBM_BulletNum;
         /* J24594 */
         var10002 = (JAX(var30, var2)++);
         /* J24595 */
-        TCBManajer__SetAct(self, var1, (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 3), JAXN(JNX(TCBM_tcbNow)->_work, 4, 24));
+        TCBManajer__SetAct(self, var1, (JAX(JNX(TCBM_tcbNow)->_work, 0) + 3), JAX(JNX(TCBM_tcbNow)->_work, 4));
         /* J24596 */
         TCBManajer__SetObj(self, var1, ((var2 * 4) + 153));
         /* J24597 */
         var32 = TCBM_objExec;
         /* J24598 */
-        JNX(var32)->wObjFlag |= JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+        JNX(var32)->wObjFlag |= JAX(JNX(TCBM_tcbNow)->_work, 6);
         /* J24599 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J24600 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 0;
         /* J24601 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 16) = 0;
         /* J24602 */
         JNX(TCBM_tcbNow)->md = 971;
         /* J24603 */
@@ -40260,15 +40260,15 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 971: ;
         /* J24607 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24608 */
         var23 = (1 - var6);
         /* J24609 */
-        var20 = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+        var20 = JAX(JNX(TCBM_tcbNow)->_work, 11);
         /* J24610 */
         if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
             /* J24611 */
-            if ((JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) != 0) && (JAX(TCBM_ExtremeObject, var6) >= 1)) {
+            if ((JAX(JNX(TCBM_tcbNow)->_work, 8) != 0) && (JAX(TCBM_ExtremeObject, var6) >= 1)) {
                 /* J24612 */
                 var30 = TCBM_ExtremeObject;
                 /* J24613 */
@@ -40282,41 +40282,41 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             TCBManajer__TKill(self, var1);
         } else {
             /* J24620 */
-            if (((((JNX(TCBM_tcbNow)->wFlag & 1)) != 0) && (JAX(TCBM_CancelTime, var6) == 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0)) {
+            if (((((JNX(TCBM_tcbNow)->wFlag & 1)) != 0) && (JAX(TCBM_CancelTime, var6) == 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 10) == 0)) {
                 /* J24621 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) == JAX(TCBM_SpecialType, var6)) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 11) == JAX(TCBM_SpecialType, var6)) {
                     /* J24622 */
                     var15 = JAX(TCBM_tcbPlayer, var6);
                     /* J24623 */
                     JNX(var15)->wFlag |= 4096;
                 }
                 /* J24626 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = 1;
                 /* J24627 */
                 JAX(TCBM_CancelTime, var6) = 20;
             }
             /* J24630 */
-            if (((((JNX(TCBM_tcbNow)->wFlag & 1)) != 0) && (((((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 0) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 0))))) & 1)) == 0)) || (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) > 15728640)) {
+            if (((((JNX(TCBM_tcbNow)->wFlag & 1)) != 0) && (((((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 0) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 0))))) & 1)) == 0)) || (JAX(JNX(TCBM_tcbNow)->_work, 3) > 15728640)) {
                 /* J24631 */
                 var15 = TCBM_tcbNow;
                 /* J24632 */
                 JNX(var15)->wFlag &= (-2);
                 /* J24633 */
-                if ((((JNX(TCBM_objExec)->ano != JAXN(JNX(TCBM_tcbNow)->_work, 12, 24)) && (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) != 0)) && (JNX(JAX(TCBM_tcbPlayer, var23))->md != 876)) && (JNX(JAX(TCBM_tcbPlayer, var23))->md != 877)) {
+                if ((((JNX(TCBM_objExec)->ano != JAX(JNX(TCBM_tcbNow)->_work, 12)) && (JAX(JNX(TCBM_tcbNow)->_work, 12) != 0)) && (JNX(JAX(TCBM_tcbPlayer, var23))->md != 876)) && (JNX(JAX(TCBM_tcbPlayer, var23))->md != 877)) {
                     /* J24634 */
-                    TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAXN(JNX(TCBM_tcbNow)->_work, 12, 24));
+                    TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAX(JNX(TCBM_tcbNow)->_work, 12));
                     /* J24635 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
-                } else if (((JNX(TCBM_objExec)->ano != JAXN(JNX(TCBM_tcbNow)->_work, 13, 24)) && (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) > 15728640)) && (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) != 0)) {
+                    JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
+                } else if (((JNX(TCBM_objExec)->ano != JAX(JNX(TCBM_tcbNow)->_work, 13)) && (JAX(JNX(TCBM_tcbNow)->_work, 3) > 15728640)) && (JAX(JNX(TCBM_tcbNow)->_work, 13) != 0)) {
                     /* J24637 */
-                    TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAXN(JNX(TCBM_tcbNow)->_work, 13, 24));
+                    TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAX(JNX(TCBM_tcbNow)->_work, 13));
                     /* J24638 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+                    JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
                 }
                 /* J24641 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) == 1) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 9) == 1) {
                     /* J24642 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) == 0) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 5) == 0) {
                         /* J24643 */
                         JNX(TCBM_tcbNow)->md = 973;
                         /* J24644 */
@@ -40325,17 +40325,17 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         break;
                     }
                     /* J24648 */
-                    if (JNX(TCBM_objExec)->ano != JAXN(JNX(TCBM_tcbNow)->_work, 5, 24)) {
+                    if (JNX(TCBM_objExec)->ano != JAX(JNX(TCBM_tcbNow)->_work, 5)) {
                         /* J24649 */
-                        TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAXN(JNX(TCBM_tcbNow)->_work, 5, 24));
+                        TCBManajer__SetAct(self, var1, JNX(TCBM_objExec)->acttype, JAX(JNX(TCBM_tcbNow)->_work, 5));
                     }
                 }
                 /* J24653 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) > 15728640) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 3) > 15728640) {
                     /* J24654 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 15728640;
+                    JAX(JNX(TCBM_tcbNow)->_work, 3) = 15728640;
                     /* J24655 */
-                    JNX(TCBM_objExec)->y = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - TCBM_iBackYPos);
+                    JNX(TCBM_objExec)->y = (JAX(JNX(TCBM_tcbNow)->_work, 3) - TCBM_iBackYPos);
                 }
                 /* J24658 */
                 var32 = TCBM_objExec;
@@ -40361,12 +40361,12 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J24672 */
                 var24 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 28) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 28)))));
                 /* J24673 */
-                if ((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == 0) && (JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) != 0)) {
+                if ((JAX(JNX(TCBM_tcbNow)->_work, 10) == 0) && (JAX(JNX(TCBM_tcbNow)->_work, 16) != 0)) {
                     /* J24674 */
-                    if ((((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) && (JAX(TCBM_PlayerXPos, var23) < JAXN(JNX(TCBM_tcbNow)->_work, 2, 24))) {
+                    if ((((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) && (JAX(TCBM_PlayerXPos, var23) < JAX(JNX(TCBM_tcbNow)->_work, 2))) {
                         /* J24675 */
                         var2 = (JAX(TCBM_PlayerXPos, var6) + 31457280);
-                    } else if ((((JNX(TCBM_objExec)->wObjFlag & 16)) != 0) && (JAX(TCBM_PlayerXPos, var23) > JAXN(JNX(TCBM_tcbNow)->_work, 2, 24))) {
+                    } else if ((((JNX(TCBM_objExec)->wObjFlag & 16)) != 0) && (JAX(TCBM_PlayerXPos, var23) > JAX(JNX(TCBM_tcbNow)->_work, 2))) {
                         /* J24677 */
                         var2 = (JAX(TCBM_PlayerXPos, var6) - 31457280);
                     } else {
@@ -40374,7 +40374,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         var2 = JAX(TCBM_PlayerXPos, var23);
                     }
                     /* J24682 */
-                    var7 = ((TCBManajer_GetAtanTable(self, (var2 - JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)), (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - JAX(TCBM_PlayerYPos, var23))) * 360) / 512);
+                    var7 = ((TCBManajer_GetAtanTable(self, (var2 - JAX(JNX(TCBM_tcbNow)->_work, 2)), (JAX(JNX(TCBM_tcbNow)->_work, 3) - JAX(TCBM_PlayerYPos, var23))) * 360) / 512);
                     /* J24683 */
                     var18 = JAX(self->SinTable, (((var7 + 90)) % 360));
                     /* J24684 */
@@ -40390,27 +40390,27 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J24692 */
-            JNX(TCBM_objExec)->x = ((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) - TCBM_iBackXPos) - TCBM_iBackXOffset);
+            JNX(TCBM_objExec)->x = ((JAX(JNX(TCBM_tcbNow)->_work, 2) - TCBM_iBackXPos) - TCBM_iBackXOffset);
             /* J24693 */
-            JNX(TCBM_objExec)->y = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - TCBM_iBackYPos);
+            JNX(TCBM_objExec)->y = (JAX(JNX(TCBM_tcbNow)->_work, 3) - TCBM_iBackYPos);
             /* J24694 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) == 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 15) == 0) {
                 /* J24695 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = JNX(TCBM_objExec)->x;
+                JAX(JNX(TCBM_tcbNow)->_work, 15) = JNX(TCBM_objExec)->x;
             }
             /* J24698 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != JNX(TCBM_objExec)->x) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 15) != JNX(TCBM_objExec)->x) {
                 /* J24699 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 16) = 1;
             }
             /* J24702 */
             TCBManajer__ActReq(self, var1);
             /* J24703 */
             TCBManajer_ChrSePlay(self, var1, var6);
             /* J24704 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = ((JNX(TCBM_objExec)->x + TCBM_iBackXPos) + TCBM_iBackXOffset);
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = ((JNX(TCBM_objExec)->x + TCBM_iBackXPos) + TCBM_iBackXOffset);
             /* J24705 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
+            JAX(JNX(TCBM_tcbNow)->_work, 3) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
             /* J24706 */
             if (JAX(TCBM_iTCBReqNum, var6) < 16) {
                 /* J24707 */
@@ -40423,7 +40423,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J24712 */
             if (((JNX(TCBM_objExec)->wActFlag & 4)) == 0) {
                 /* J24713 */
-                if ((JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) == 0) && (((JNX(JAX(TCBM_tcbPlayer, var6))->md == 876) || (JNX(JAX(TCBM_tcbPlayer, var6))->md == 877)))) {
+                if ((JAX(JNX(TCBM_tcbNow)->_work, 9) == 0) && (((JNX(JAX(TCBM_tcbPlayer, var6))->md == 876) || (JNX(JAX(TCBM_tcbPlayer, var6))->md == 877)))) {
                     /* J24714 */
                     JNX(TCBM_tcbNow)->md = 973;
                     /* J24715 */
@@ -40434,57 +40434,57 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J24719 */
                     for (var2 = 0; var2 < JNX(TCBM_objExec)->iHitNum; ++var2) {
                         /* J24720 */
-                        if (JAXN(JNX(TCBM_objExec)->hit, ((var2 * 5) + 0), 50) == 0) {
+                        if (JAX(JNX(TCBM_objExec)->hit, ((var2 * 5) + 0)) == 0) {
                             /* J24721 */
                             var26 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 18) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 18)))));
                             /* J24722 */
                             if ((var26 != 0) && (JAX(TCBM_BulletNum, var6) < 8)) {
                                 /* J24723 */
-                                var22 = JSHL32(JAXN(JNX(TCBM_objExec)->hit, ((var2 * 5) + 1), 50), 16);
+                                var22 = JSHL32(JAX(JNX(TCBM_objExec)->hit, ((var2 * 5) + 1)), 16);
                                 /* J24724 */
                                 var15 = TCBManajer__TaskMake(self, var1, 970, (var6 + 13312));
                                 /* J24725 */
-                                JAXN(JNX(var15)->_work, 0, 24) = var6;
+                                JAX(JNX(var15)->_work, 0) = var6;
                                 /* J24726 */
-                                JAXN(JNX(var15)->_work, 1, 24) = var23;
+                                JAX(JNX(var15)->_work, 1) = var23;
                                 /* J24727 */
                                 if (((JNX(TCBM_objExec)->wObjFlag & 16)) != 0) {
                                     /* J24728 */
-                                    var22 = (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) - var22);
+                                    var22 = (JAX(JNX(TCBM_tcbNow)->_work, 2) - var22);
                                 } else {
                                     /* J24730 */
-                                    var22 += JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+                                    var22 += JAX(JNX(TCBM_tcbNow)->_work, 2);
                                 }
                                 /* J24733 */
-                                JAXN(JNX(var15)->_work, 2, 24) = var22;
+                                JAX(JNX(var15)->_work, 2) = var22;
                                 /* J24734 */
-                                JAXN(JNX(var15)->_work, 3, 24) = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, ((var2 * 5) + 2), 50), 16)));
+                                JAX(JNX(var15)->_work, 3) = (JAX(JNX(TCBM_tcbNow)->_work, 3) + (JSHL32(JAX(JNX(TCBM_objExec)->hit, ((var2 * 5) + 2)), 16)));
                                 /* J24735 */
-                                JAXN(JNX(var15)->_work, 4, 24) = var26;
+                                JAX(JNX(var15)->_work, 4) = var26;
                                 /* J24736 */
-                                JAXN(JNX(var15)->_work, 5, 24) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 20) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 20)))));
+                                JAX(JNX(var15)->_work, 5) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 20) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 20)))));
                                 /* J24737 */
-                                JAXN(JNX(var15)->_work, 6, 24) = (JNX(TCBM_objExec)->wObjFlag & 16);
+                                JAX(JNX(var15)->_work, 6) = (JNX(TCBM_objExec)->wObjFlag & 16);
                                 /* J24738 */
-                                JAXN(JNX(var15)->_work, 7, 24) = 1;
+                                JAX(JNX(var15)->_work, 7) = 1;
                                 /* J24739 */
-                                JAXN(JNX(var15)->_work, 8, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 8, 24);
+                                JAX(JNX(var15)->_work, 8) = JAX(JNX(TCBM_tcbNow)->_work, 8);
                                 /* J24740 */
-                                if (JAXN(JNX(var15)->_work, 5, 24) == 0) {
+                                if (JAX(JNX(var15)->_work, 5) == 0) {
                                     /* J24741 */
-                                    JAXN(JNX(var15)->_work, 9, 24) = 0;
+                                    JAX(JNX(var15)->_work, 9) = 0;
                                 } else {
                                     /* J24743 */
-                                    JAXN(JNX(var15)->_work, 9, 24) = 1;
+                                    JAX(JNX(var15)->_work, 9) = 1;
                                 }
                                 /* J24746 */
-                                JAXN(JNX(var15)->_work, 11, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 11, 24);
+                                JAX(JNX(var15)->_work, 11) = JAX(JNX(TCBM_tcbNow)->_work, 11);
                                 /* J24747 */
-                                JAXN(JNX(var15)->_work, 12, 24) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 38) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 38)))));
+                                JAX(JNX(var15)->_work, 12) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((JAX(JNX(TCBM_tcbNow)->_work, 11) * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 38) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((JAX(JNX(TCBM_tcbNow)->_work, 11) * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 38)))));
                                 /* J24748 */
-                                JAXN(JNX(var15)->_work, 13, 24) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 42) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 42)))));
+                                JAX(JNX(var15)->_work, 13) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 42) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataPos, 4) + ((var20 * 2) * JAX(JNX(JAX(self->ChrGameData, (var6 + 3)))->piGameDataXSize, 4))) + 42)))));
                                 /* J24749 */
-                                if (JAXN(JNX(var15)->_work, 8, 24) != 0) {
+                                if (JAX(JNX(var15)->_work, 8) != 0) {
                                     /* J24750 */
                                     var30 = TCBM_ExtremeObject;
                                     /* J24751 */
@@ -40492,7 +40492,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 }
                             }
                             /* J24755 */
-                            JAXN(JNX(TCBM_objExec)->hit, ((var2 * 5) + 0), 50) = (-1);
+                            JAX(JNX(TCBM_objExec)->hit, ((var2 * 5) + 0)) = (-1);
                         }
                     }
                 }
@@ -40502,17 +40502,17 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 972: ;
         /* J24763 */
-        JNX(TCBM_objExec)->x = ((JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) - TCBM_iBackXPos) - TCBM_iBackXOffset);
+        JNX(TCBM_objExec)->x = ((JAX(JNX(TCBM_tcbNow)->_work, 2) - TCBM_iBackXPos) - TCBM_iBackXOffset);
         /* J24764 */
-        JNX(TCBM_objExec)->y = (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) - TCBM_iBackYPos);
+        JNX(TCBM_objExec)->y = (JAX(JNX(TCBM_tcbNow)->_work, 3) - TCBM_iBackYPos);
         /* J24765 */
         TCBManajer__ActReq(self, var1);
         /* J24766 */
         TCBManajer_CheckOptFlag(self, var1);
         /* J24767 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = ((JNX(TCBM_objExec)->x + TCBM_iBackXPos) + TCBM_iBackXOffset);
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = ((JNX(TCBM_objExec)->x + TCBM_iBackXPos) + TCBM_iBackXOffset);
         /* J24768 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = (JNX(TCBM_objExec)->y + TCBM_iBackYPos);
         /* J24769 */
         if (((JNX(TCBM_objExec)->wActFlag & 2)) != 0) {
             /* J24770 */
@@ -40526,9 +40526,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 973: ;
         /* J24776 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24777 */
-        if ((JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) != 0) && (JAX(TCBM_ExtremeObject, var2) >= 1)) {
+        if ((JAX(JNX(TCBM_tcbNow)->_work, 8) != 0) && (JAX(TCBM_ExtremeObject, var2) >= 1)) {
             /* J24778 */
             var30 = TCBM_ExtremeObject;
             /* J24779 */
@@ -40544,7 +40544,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 974: ;
         /* J24787 */
-        if (((JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) & 16)) != 0) {
+        if (((JAX(JNX(TCBM_tcbNow)->_work, 1) & 16)) != 0) {
             /* J24788 */
             var22 = 23592960;
             /* J24789 */
@@ -40564,7 +40564,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             var21 = 178;
         }
         /* J24799 */
-        TCBManajer_CreatePanel(self, var1, JNX(TCBM_tcbNow)->prio, (JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) + 3), var21, 12291, JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), var22, 6422528, var20, 6422528, var23, 0, 0, 0, 0, 0);
+        TCBManajer_CreatePanel(self, var1, JNX(TCBM_tcbNow)->prio, (JAX(JNX(TCBM_tcbNow)->_work, 0) + 3), var21, 12291, JAX(JNX(TCBM_tcbNow)->_work, 1), var22, 6422528, var20, 6422528, var23, 0, 0, 0, 0, 0);
         /* J24800 */
         TCBManajer__SetAct(self, var1, 5, 6);
         /* J24801 */
@@ -40586,9 +40586,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 977: ;
         /* J24812 */
-        int32_t acttype = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        int32_t acttype = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24813 */
-        int32_t flagmenos63 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        int32_t flagmenos63 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J24814 */
         int32_t pWObjFlag = JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->wObjFlag;
         /* J24817 */
@@ -40608,7 +40608,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J24825 */
                         if ((rTask != NULL) && JNX(rTask)->act) {
                             /* J24826 */
-                            int32_t hFlag = JAXN(JNX(JNX(rTask)->obj)->hit, 0, 50);
+                            int32_t hFlag = JAX(JNX(JNX(rTask)->obj)->hit, 0);
                             /* J24827 */
                             if ((((hFlag >= 10) && (hFlag <= 17))) || (((hFlag >= 71) && (hFlag <= 125)))) {
                                 /* J24828 */
@@ -40616,7 +40616,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 /* J24829 */
                                 JAX(JAX(TCBM_AuraAction, acttype), slot) = 1;
                                 /* J24831 */
-                                int32_t offX = JAXN(JNX(JNX(rTask)->obj)->hit, 1, 50);
+                                int32_t offX = JAX(JNX(JNX(rTask)->obj)->hit, 1);
                                 /* J24833 */
                                 if (((((JNX(JNX(rTask)->obj)->wActFlag & 16)) ^ ((JNX(JNX(rTask)->obj)->wObjFlag & 16)))) != 0) {
                                     /* J24833 */
@@ -40625,7 +40625,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                 /* J24835 */
                                 JAX(JAX(TCBM_AuraPosition, acttype), ((slot * 2) + 0)) = offX;
                                 /* J24836 */
-                                JAX(JAX(TCBM_AuraPosition, acttype), ((slot * 2) + 1)) = JAXN(JNX(JNX(rTask)->obj)->hit, 2, 50);
+                                JAX(JAX(TCBM_AuraPosition, acttype), ((slot * 2) + 1)) = JAX(JNX(JNX(rTask)->obj)->hit, 2);
                             }
                         }
                         /* J24839 */
@@ -40635,7 +40635,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     break;
                 }
                 /* J24845 */
-                int32_t hFlagB = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 0), 50);
+                int32_t hFlagB = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 0));
                 /* J24846 */
                 if ((((hFlagB >= 10) && (hFlagB <= 17))) || (((hFlagB >= 71) && (hFlagB <= 125)))) {
                     /* J24847 */
@@ -40643,7 +40643,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J24848 */
                     JAX(JAX(TCBM_AuraAction, acttype), slotB) = 1;
                     /* J24849 */
-                    int32_t offXB = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 1), 50);
+                    int32_t offXB = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 1));
                     /* J24850 */
                     if (((((JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->wActFlag & 16)) ^ ((JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->wObjFlag & 16)))) != 0) {
                         /* J24850 */
@@ -40652,7 +40652,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J24852 */
                     JAX(JAX(TCBM_AuraPosition, acttype), ((slotB * 2) + 0)) = offXB;
                     /* J24853 */
-                    JAX(JAX(TCBM_AuraPosition, acttype), ((slotB * 2) + 1)) = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 2), 50);
+                    JAX(JAX(TCBM_AuraPosition, acttype), ((slotB * 2) + 1)) = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, acttype))->obj)->hit, ((hIdx * 5) + 2));
                 }
                 /* J24855 */
                 hIdx++;
@@ -40706,13 +40706,13 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 978: ;
         /* J24900 */
-        var6 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var6 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24901 */
         var23 = JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->wObjFlag;
         /* J24902 */
-        var20 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var20 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J24903 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) != JAX(TCBM_PlayerType, var6)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) != JAX(TCBM_PlayerType, var6)) {
             /* J24904 */
             TCBManajer__SetAct(self, var1, 0, 0);
             /* J24905 */
@@ -40720,14 +40720,14 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J24906 */
             TCBManajer_ChrSePlay(self, var1, var6);
             /* J24907 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = JAX(TCBM_PlayerType, var6);
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = JAX(TCBM_PlayerType, var6);
         }
         /* J24910 */
         if (var20 == 29) {
             /* J24911 */
             for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->iHitNum; ++var2) {
                 /* J24912 */
-                var22 = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 0), 50);
+                var22 = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 0));
                 /* J24913 */
                 if ((var22 >= 41) && (var22 <= 70)) {
                     /* J24914 */
@@ -40739,7 +40739,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J24917 */
                     JAX(JAX(TCBM_BubbleAction, var6), var7) = 1;
                     /* J24918 */
-                    var22 = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 1), 50);
+                    var22 = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 1));
                     /* J24919 */
                     var30 = JAX(TCBM_BubblePosition, var6);
                     /* J24920 */
@@ -40750,7 +40750,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J24924 */
                     JAX(var30, ((var7 * 2) + 0)) = var22;
                     /* J24925 */
-                    JAX(JAX(TCBM_BubblePosition, var6), ((var7 * 2) + 1)) = JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 2), 50);
+                    JAX(JAX(TCBM_BubblePosition, var6), ((var7 * 2) + 1)) = JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var6))->obj)->hit, ((var2 * 5) + 2));
                 }
             }
         }
@@ -40801,7 +40801,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 980: ;
         /* J24957 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24958 */
         JNX(TCBM_objExec)->ano = 0;
         /* J24959 */
@@ -40822,7 +40822,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 981: ;
         /* J24968 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24969 */
         JNX(TCBM_objExec)->ano = 0;
         /* J24970 */
@@ -40843,7 +40843,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 982: ;
         /* J24979 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J24980 */
         TCBManajer_AttackEnd(self, var1);
         /* J24981 */
@@ -40875,7 +40875,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 983: ;
         /* J24999 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25000 */
         TCBManajer_AttackEnd(self, var1);
         /* J25001 */
@@ -40923,13 +40923,13 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 988: ;
         /* J25028 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25029 */
         if (((JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->wActFlag & 2)) != 0) {
             /* J25030 */
             TCBM_bActionStop = true;
             /* J25031 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
             /* J25032 */
             JNX(TCBM_tcbNow)->md = 989;
             /* J25033 */
@@ -40949,21 +40949,21 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25041 */
         JAX(var17, 2) += 10;
         /* J25042 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) >= 255) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) >= 255) {
             /* J25043 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 255;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 255;
             /* J25044 */
             JNX(TCBM_tcbNow)->md = 990;
             /* J25045 */
             JNX(TCBM_tcbNow)->lp = 0;
         }
         /* J25048 */
-        JNX(TCBM_objExec)->pal = (16777215 | JSHL32((255 - JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)), 24));
+        JNX(TCBM_objExec)->pal = (16777215 | JSHL32((255 - JAX(JNX(TCBM_tcbNow)->_work, 2)), 24));
         /* J25049 */
         break;
     case 990: ;
         /* J25051 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25052 */
         JAX(TCBM_PlayerType, var2) = JAX(JNX(self->pGameData)->piGameData, ((JAX(JNX(self->pGameData)->piGameDataPos, 54) + (JAX(TCBM_PlayerType, var2) * JAX(JNX(self->pGameData)->piGameDataXSize, 54))) + 0));
         /* J25053 */
@@ -40984,7 +40984,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 991: ;
         /* J25062 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25063 */
         JAX(TCBM_Angry, var2) = 0;
         /* J25064 */
@@ -40999,13 +40999,13 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 992: ;
         /* J25070 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25071 */
         if (((JNX(JNX(JAX(TCBM_tcbPlayer, var2))->obj)->wActFlag & 2)) != 0) {
             /* J25072 */
             JNX(JAX(TCBM_tcbPlayer, var2))->md = 864;
             /* J25073 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
             /* J25074 */
             JNX(TCBM_tcbNow)->md = 993;
             /* J25075 */
@@ -41015,7 +41015,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 993: ;
         /* J25079 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25080 */
         TCBM_bActionStop = true;
         /* J25081 */
@@ -41023,24 +41023,24 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25082 */
         JAX(var30, 2) += 10;
         /* J25083 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) >= 255) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 2) >= 255) {
             /* J25084 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 255;
+            JAX(JNX(TCBM_tcbNow)->_work, 2) = 255;
             /* J25085 */
-            JNX(JAX(TCBM_tcbPlayer, (1 - var2)))->md = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+            JNX(JAX(TCBM_tcbPlayer, (1 - var2)))->md = JAX(JNX(TCBM_tcbNow)->_work, 1);
             /* J25086 */
             TCBM_bActionStop = false;
             /* J25087 */
             TCBManajer__TKill(self, var1);
         } else {
             /* J25089 */
-            JNX(TCBM_objExec)->pal = (16777215 | JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 24));
+            JNX(TCBM_objExec)->pal = (16777215 | JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 2), 24));
         }
         /* J25091 */
         break;
     case 994: ;
         /* J25093 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25094 */
         TCBManajer_PlayerTail(self, var1);
         /* J25095 */
@@ -41053,7 +41053,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 995: ;
         /* J25100 */
-        var22 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var22 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25101 */
         var23 = (TCBM_iBackXPos + 15728640);
         /* J25102 */
@@ -41065,9 +41065,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J25105 */
             JAX(var17, 3) += 5;
             /* J25106 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) >= 100) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) >= 100) {
                 /* J25107 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 100;
+                JAX(JNX(TCBM_tcbNow)->_work, 3) = 100;
                 /* J25108 */
                 var17 = TCBM_HitFocusTime;
                 /* J25109 */
@@ -41079,11 +41079,11 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J25113 */
             JAX(var30, 3) -= 5;
             /* J25114 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) <= 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 3) <= 0) {
                 /* J25115 */
                 for (var2 = 0; var2 <= 1; ++var2) {
                     /* J25116 */
-                    JNX(JAX(TCBM_tcbPlayer, var2))->md = JAXN(JNX(TCBM_tcbNow)->_work, (var2 + 1), 24);
+                    JNX(JAX(TCBM_tcbPlayer, var2))->md = JAX(JNX(TCBM_tcbNow)->_work, (var2 + 1));
                 }
                 /* J25119 */
                 TCBM_iFocusTarget = (-1);
@@ -41092,20 +41092,20 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J25124 */
-        TCBM_iZoomBase = (((((JAX(TCBM_FocusZoom, var22) - 100)) * JAXN(JNX(TCBM_tcbNow)->_work, 3, 24)) / 100) + 100);
+        TCBM_iZoomBase = (((((JAX(TCBM_FocusZoom, var22) - 100)) * JAX(JNX(TCBM_tcbNow)->_work, 3)) / 100) + 100);
         /* J25125 */
-        TCBM_iZoomXCenter = (((((JAX(TCBM_FocusXPos, var22) - var23)) * JAXN(JNX(TCBM_tcbNow)->_work, 3, 24)) / 100) + var23);
+        TCBM_iZoomXCenter = (((((JAX(TCBM_FocusXPos, var22) - var23)) * JAX(JNX(TCBM_tcbNow)->_work, 3)) / 100) + var23);
         /* J25126 */
-        TCBM_iZoomYCenter = (((((JAX(TCBM_FocusYPos, var22) - var20)) * JAXN(JNX(TCBM_tcbNow)->_work, 3, 24)) / 100) + var20);
+        TCBM_iZoomYCenter = (((((JAX(TCBM_FocusYPos, var22) - var20)) * JAX(JNX(TCBM_tcbNow)->_work, 3)) / 100) + var20);
         /* J25127 */
         break;
     case 996: ;
         /* J25129 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25130 */
         var15 = JNX(TCBM_tcbNow)->ptr;
         /* J25131 */
-        var7 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        var7 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J25132 */
         int16_t var10 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 6) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 6)))));
         /* J25133 */
@@ -41129,7 +41129,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 TCBManajer__TKill(self, var1);
             } else {
                 /* J25144 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 4) == 0) {
                     /* J25145 */
                     if (var10 != 0) {
                         /* J25146 */
@@ -41218,7 +41218,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J25201 */
                     if (((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12))))) != 0) {
                         /* J25202 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) = JNX(JAX(TCBM_tcbPlayer, var6))->md;
+                        JAX(JNX(TCBM_tcbNow)->_work, 7) = JNX(JAX(TCBM_tcbPlayer, var6))->md;
                         /* J25203 */
                         if (JNX(JAX(TCBM_tcbPlayer, var6))->md != 925) {
                             /* J25204 */
@@ -41228,12 +41228,12 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J25208 */
                     if (var9 == 3) {
                         /* J25209 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) == 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 9) == 0) {
                             /* J25210 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = (JAX(TCBM_PlayerXPos, var8) + JAXN(JNX(TCBM_tcbNow)->_work, 7, 24));
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = (JAX(TCBM_PlayerXPos, var8) + JAX(JNX(TCBM_tcbNow)->_work, 7));
                         } else {
                             /* J25212 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = ((JAX(TCBM_PlayerXPos, var8) + JAXN(JNX(TCBM_tcbNow)->_work, 7, 24)) - 31457280);
+                            JAX(JNX(TCBM_tcbNow)->_work, 10) = ((JAX(TCBM_PlayerXPos, var8) + JAX(JNX(TCBM_tcbNow)->_work, 7)) - 31457280);
                         }
                     }
                 }
@@ -41244,18 +41244,18 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J25219 */
                         if (TCBM_iZoomBase != 100) {
                             /* J25220 */
-                            var22 = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+                            var22 = JAX(JNX(TCBM_tcbNow)->_work, 5);
                             /* J25221 */
                             var2 = TCBM_iZoomXCenter;
                             /* J25222 */
-                            int32_t var28 = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+                            int32_t var28 = JAX(JNX(TCBM_tcbNow)->_work, 6);
                             /* J25223 */
                             var11 = TCBM_iZoomYCenter;
                             /* J25224 */
                             TCBManajer__SetXY(self, var1, (15728640 + (JSHL32((((JSHR32((var22 - var2), 16)) * TCBM_iZoomBase) / 100), 16))), (10485760 + (JSHL32((((JSHR32((var28 - var11), 16)) * TCBM_iZoomBase) / 100), 16))));
                         } else {
                             /* J25226 */
-                            TCBManajer__SetXY(self, var1, ((JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) - TCBM_iBackXPos) - TCBM_iBackXOffset), ((JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) - TCBM_iBackYPos) - TCBM_iBackYOffset));
+                            TCBManajer__SetXY(self, var1, ((JAX(JNX(TCBM_tcbNow)->_work, 5) - TCBM_iBackXPos) - TCBM_iBackXOffset), ((JAX(JNX(TCBM_tcbNow)->_work, 6) - TCBM_iBackYPos) - TCBM_iBackYOffset));
                         }
                     } else {
                         /* J25229 */
@@ -41347,7 +41347,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J25286 */
                     if ((var9 >= 13) && (var9 <= 15)) {
                         /* J25287 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) == 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 4) == 0) {
                             /* J25288 */
                             switch (var9) {
                             case 13: ;
@@ -41373,7 +41373,7 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     /* J25305 */
                     if ((var9 >= 10) && (var9 <= 12)) {
                         /* J25306 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) == 0) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 4) == 0) {
                             /* J25307 */
                             switch (var9) {
                             case 10: ;
@@ -41408,22 +41408,22 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     }
                 }
                 /* J25333 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 1;
+                JAX(JNX(TCBM_tcbNow)->_work, 4) = 1;
                 /* J25334 */
                 if (var9 == 3) {
                     /* J25335 */
                     if (((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 10) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 10))))) == 0) {
                         /* J25336 */
-                        TCBM_iBackXPos = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        TCBM_iBackXPos = JAX(JNX(TCBM_tcbNow)->_work, 10);
                         /* J25337 */
-                        JAX(TCBM_iBackXPosSprite, 0) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        JAX(TCBM_iBackXPosSprite, 0) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                         /* J25338 */
-                        JAX(TCBM_iBackXPosSprite, 1) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        JAX(TCBM_iBackXPosSprite, 1) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                         /* J25339 */
-                        JAX(TCBM_iBackXPosSprite, 2) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                        JAX(TCBM_iBackXPosSprite, 2) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                     }
                     /* J25342 */
-                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < TCBM_iBackXPos) {
+                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) < TCBM_iBackXPos) {
                         /* J25343 */
                         TCBM_iBackXPos -= 655360;
                         /* J25344 */
@@ -41441,19 +41441,19 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J25350 */
                         var25 = var4;
                         /* J25351 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > TCBM_iBackXPos) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 10) > TCBM_iBackXPos) {
                             /* J25352 */
-                            TCBM_iBackXPos = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            TCBM_iBackXPos = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25353 */
-                            JAX(TCBM_iBackXPosSprite, 0) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 0) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25354 */
-                            JAX(TCBM_iBackXPosSprite, 1) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 1) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25355 */
-                            JAX(TCBM_iBackXPosSprite, 2) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 2) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25356 */
                             var25 = var4;
                         }
-                    } else if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) > TCBM_iBackXPos) {
+                    } else if (JAX(JNX(TCBM_tcbNow)->_work, 10) > TCBM_iBackXPos) {
                         /* J25359 */
                         TCBM_iBackXPos += 655360;
                         /* J25360 */
@@ -41471,15 +41471,15 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J25366 */
                         var25 = var4;
                         /* J25367 */
-                        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < TCBM_iBackXPos) {
+                        if (JAX(JNX(TCBM_tcbNow)->_work, 10) < TCBM_iBackXPos) {
                             /* J25368 */
-                            TCBM_iBackXPos = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            TCBM_iBackXPos = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25369 */
-                            JAX(TCBM_iBackXPosSprite, 0) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 0) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25370 */
-                            JAX(TCBM_iBackXPosSprite, 1) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 1) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25371 */
-                            JAX(TCBM_iBackXPosSprite, 2) = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+                            JAX(TCBM_iBackXPosSprite, 2) = JAX(JNX(TCBM_tcbNow)->_work, 10);
                             /* J25372 */
                             var25 = var4;
                         }
@@ -41492,11 +41492,11 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J25379 */
                         var24 = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 2) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 2)))));
                         /* J25380 */
-                        if (JNX(JNX(var15)->obj)->ano == JAXN(JNX(TCBM_tcbNow)->_work, 2, 24)) {
+                        if (JNX(JNX(var15)->obj)->ano == JAX(JNX(TCBM_tcbNow)->_work, 2)) {
                             /* J25381 */
                             var25 = var4;
                             /* J25382 */
-                            if (JNX(JNX(var15)->obj)->pat < (JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) + var24)) {
+                            if (JNX(JNX(var15)->obj)->pat < (JAX(JNX(TCBM_tcbNow)->_work, 3) + var24)) {
                                 /* J25383 */
                                 goto L12_label1404_brk;
                             }
@@ -41509,9 +41509,9 @@ void TCBManajer_Game7(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             }
                         }
                         /* J25392 */
-                        if ((((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12))))) != 0) && (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) != 925)) {
+                        if ((((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataPos, 13) + ((var7 * 2) * JAX(JNX(JAX(self->ChrGameData, (var8 + 3)))->piGameDataXSize, 13))) + 12))))) != 0) && (JAX(JNX(TCBM_tcbNow)->_work, 7) != 925)) {
                             /* J25393 */
-                            JNX(JAX(TCBM_tcbPlayer, var6))->md = JAXN(JNX(TCBM_tcbNow)->_work, 7, 24);
+                            JNX(JAX(TCBM_tcbPlayer, var6))->md = JAX(JNX(TCBM_tcbNow)->_work, 7);
                         }
                         /* J25396 */
                         var25 = true;
@@ -41594,7 +41594,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25457 */
         TCBManajer__SetAct(self, var1, 65536, 0);
         /* J25458 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 10));
         /* J25459 */
         JNX(TCBM_tcbNow)->md = 27;
         /* J25460 */
@@ -41605,7 +41605,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 27: ;
         /* J25464 */
-        JAXN(JNX(TCBM_objExec)->Work, 6, 7) = 0;
+        JAX(JNX(TCBM_objExec)->Work, 6) = 0;
         /* J25465 */
         break;
     case 28: ;
@@ -41634,29 +41634,29 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25478 */
         JAX(TCBM__screenoffect_frame, 5) = 100;
         /* J25479 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 0) = 0;
         /* J25480 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J25481 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 2) = 0;
         /* J25482 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = 12800;
+        JAX(JNX(TCBM_tcbNow)->_work, 3) = 12800;
         /* J25483 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = 12800;
+        JAX(JNX(TCBM_tcbNow)->_work, 4) = 12800;
         /* J25484 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = 12800;
+        JAX(JNX(TCBM_tcbNow)->_work, 5) = 12800;
         /* J25485 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J25486 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 11) = 0;
         /* J25487 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
         /* J25488 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 100;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 100;
         /* J25489 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 100;
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = 100;
         /* J25490 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = 100;
+        JAX(JNX(TCBM_tcbNow)->_work, 15) = 100;
         /* J25491 */
         JAX(TCBM__screeneffect, 0) = 0;
         /* J25492 */
@@ -41913,95 +41913,95 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J25638 */
-            if ((((((JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != JAX(TCBM__screeneffect, 0)) || (JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) != JAX(TCBM__screeneffect, 1))) || (JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) != JAX(TCBM__screeneffect, 2))) || (JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) != JAX(TCBM__screeneffect, 3))) || (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) != JAX(TCBM__screeneffect, 4))) || (JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) != JAX(TCBM__screeneffect, 5))) {
+            if ((((((JAX(JNX(TCBM_tcbNow)->_work, 10) != JAX(TCBM__screeneffect, 0)) || (JAX(JNX(TCBM_tcbNow)->_work, 11) != JAX(TCBM__screeneffect, 1))) || (JAX(JNX(TCBM_tcbNow)->_work, 12) != JAX(TCBM__screeneffect, 2))) || (JAX(JNX(TCBM_tcbNow)->_work, 13) != JAX(TCBM__screeneffect, 3))) || (JAX(JNX(TCBM_tcbNow)->_work, 14) != JAX(TCBM__screeneffect, 4))) || (JAX(JNX(TCBM_tcbNow)->_work, 15) != JAX(TCBM__screeneffect, 5))) {
                 /* J25639 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM__screeneffect, 0);
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM__screeneffect, 0);
                 /* J25640 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAX(TCBM__screeneffect, 1);
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(TCBM__screeneffect, 1);
                 /* J25641 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = JAX(TCBM__screeneffect, 2);
+                JAX(JNX(TCBM_tcbNow)->_work, 12) = JAX(TCBM__screeneffect, 2);
                 /* J25642 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = JAX(TCBM__screeneffect, 3);
+                JAX(JNX(TCBM_tcbNow)->_work, 13) = JAX(TCBM__screeneffect, 3);
                 /* J25643 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = JAX(TCBM__screeneffect, 4);
+                JAX(JNX(TCBM_tcbNow)->_work, 14) = JAX(TCBM__screeneffect, 4);
                 /* J25644 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 15, 24) = JAX(TCBM__screeneffect, 5);
+                JAX(JNX(TCBM_tcbNow)->_work, 15) = JAX(TCBM__screeneffect, 5);
                 /* J25645 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 16, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 0), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 0, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 16) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 0), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 0))), var2);
                 /* J25646 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 17, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 1), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 1, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 17) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 1), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 1))), var2);
                 /* J25647 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 18, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 2), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 2, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 18) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 2), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 2))), var2);
                 /* J25648 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 19, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 3), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 3, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 19) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 3), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 3))), var2);
                 /* J25649 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 20, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 4), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 4, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 20) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 4), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 4))), var2);
                 /* J25650 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 21, 24) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 5), 7)) - JAXN(JNX(TCBM_tcbNow)->_work, 5, 24))), var2);
+                JAX(JNX(TCBM_tcbNow)->_work, 21) = JDIV32((((JSHL32(JAX(TCBM__screeneffect, 5), 7)) - JAX(JNX(TCBM_tcbNow)->_work, 5))), var2);
                 /* J25651 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) = var2;
+                JAX(JNX(TCBM_tcbNow)->_work, 22) = var2;
             }
             /* J25654 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) != 0) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 22) != 0) {
                 /* J25655 */
                 var18 = JNX(TCBM_tcbNow)->_work;
                 /* J25656 */
                 var10002 = (JAX(var18, 22)--);
                 /* J25657 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 22, 24) == 0) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 22) == 0) {
                     /* J25658 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 0, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 10, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 0) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 10), 7);
                     /* J25659 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 11, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 11), 7);
                     /* J25660 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 2, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 12, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 2) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 12), 7);
                     /* J25661 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 3, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 13, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 3) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 13), 7);
                     /* J25662 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 4, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 14, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 4) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 14), 7);
                     /* J25663 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 5, 24) = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 15, 24), 7);
+                    JAX(JNX(TCBM_tcbNow)->_work, 5) = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 15), 7);
                     /* J25664 */
                     TCBM_iActionZoomFrame = 0;
                 } else {
                     /* J25666 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25667 */
-                    JAX(var18, 0) += JAXN(JNX(TCBM_tcbNow)->_work, 16, 24);
+                    JAX(var18, 0) += JAX(JNX(TCBM_tcbNow)->_work, 16);
                     /* J25668 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25669 */
-                    JAX(var18, 1) += JAXN(JNX(TCBM_tcbNow)->_work, 17, 24);
+                    JAX(var18, 1) += JAX(JNX(TCBM_tcbNow)->_work, 17);
                     /* J25670 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25671 */
-                    JAX(var18, 2) += JAXN(JNX(TCBM_tcbNow)->_work, 18, 24);
+                    JAX(var18, 2) += JAX(JNX(TCBM_tcbNow)->_work, 18);
                     /* J25672 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25673 */
-                    JAX(var18, 3) += JAXN(JNX(TCBM_tcbNow)->_work, 19, 24);
+                    JAX(var18, 3) += JAX(JNX(TCBM_tcbNow)->_work, 19);
                     /* J25674 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25675 */
-                    JAX(var18, 4) += JAXN(JNX(TCBM_tcbNow)->_work, 20, 24);
+                    JAX(var18, 4) += JAX(JNX(TCBM_tcbNow)->_work, 20);
                     /* J25676 */
                     var18 = JNX(TCBM_tcbNow)->_work;
                     /* J25677 */
-                    JAX(var18, 5) += JAXN(JNX(TCBM_tcbNow)->_work, 21, 24);
+                    JAX(var18, 5) += JAX(JNX(TCBM_tcbNow)->_work, 21);
                 }
             }
             /* J25681 */
-            JAX(TCBM__screenoffect_frame, 0) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 0, 24), 7);
+            JAX(TCBM__screenoffect_frame, 0) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 0), 7);
             /* J25682 */
-            JAX(TCBM__screenoffect_frame, 1) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 1, 24), 7);
+            JAX(TCBM__screenoffect_frame, 1) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 1), 7);
             /* J25683 */
-            JAX(TCBM__screenoffect_frame, 2) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 2, 24), 7);
+            JAX(TCBM__screenoffect_frame, 2) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 2), 7);
             /* J25684 */
-            JAX(TCBM__screenoffect_frame, 3) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 3, 24), 7);
+            JAX(TCBM__screenoffect_frame, 3) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 3), 7);
             /* J25685 */
-            JAX(TCBM__screenoffect_frame, 4) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 7);
+            JAX(TCBM__screenoffect_frame, 4) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 4), 7);
             /* J25686 */
-            JAX(TCBM__screenoffect_frame, 5) = JSHR32(JAXN(JNX(TCBM_tcbNow)->_work, 5, 24), 7);
+            JAX(TCBM__screenoffect_frame, 5) = JSHR32(JAX(JNX(TCBM_tcbNow)->_work, 5), 7);
         }
         /* J25688 */
         break;
@@ -42009,19 +42009,19 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25690 */
         TCBManajer__SetAct(self, var1, 65536, 0);
         /* J25691 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 10, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 10));
         /* J25692 */
-        JAXN(JNX(TCBM_objExec)->Work, 0, 7) = 0;
+        JAX(JNX(TCBM_objExec)->Work, 0) = 0;
         /* J25693 */
-        JAXN(JNX(TCBM_objExec)->Work, 1, 7) = 0;
+        JAX(JNX(TCBM_objExec)->Work, 1) = 0;
         /* J25694 */
-        JAXN(JNX(TCBM_objExec)->Work, 2, 7) = 0;
+        JAX(JNX(TCBM_objExec)->Work, 2) = 0;
         /* J25695 */
-        JAXN(JNX(TCBM_objExec)->Work, 3, 7) = 100;
+        JAX(JNX(TCBM_objExec)->Work, 3) = 100;
         /* J25696 */
-        JAXN(JNX(TCBM_objExec)->Work, 4, 7) = 100;
+        JAX(JNX(TCBM_objExec)->Work, 4) = 100;
         /* J25697 */
-        JAXN(JNX(TCBM_objExec)->Work, 5, 7) = 100;
+        JAX(JNX(TCBM_objExec)->Work, 5) = 100;
         /* J25698 */
         JNX(TCBM_tcbNow)->md = 31;
         /* J25699 */
@@ -42069,25 +42069,25 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 }
             }
             /* J25729 */
-            JAXN(JNX(TCBM_objExec)->Work, 0, 7) = JAX(TCBM__screenoffect_frame, 0);
+            JAX(JNX(TCBM_objExec)->Work, 0) = JAX(TCBM__screenoffect_frame, 0);
             /* J25730 */
-            JAXN(JNX(TCBM_objExec)->Work, 1, 7) = JAX(TCBM__screenoffect_frame, 1);
+            JAX(JNX(TCBM_objExec)->Work, 1) = JAX(TCBM__screenoffect_frame, 1);
             /* J25731 */
-            JAXN(JNX(TCBM_objExec)->Work, 2, 7) = JAX(TCBM__screenoffect_frame, 2);
+            JAX(JNX(TCBM_objExec)->Work, 2) = JAX(TCBM__screenoffect_frame, 2);
             /* J25732 */
-            JAXN(JNX(TCBM_objExec)->Work, 3, 7) = JAX(TCBM__screenoffect_frame, 3);
+            JAX(JNX(TCBM_objExec)->Work, 3) = JAX(TCBM__screenoffect_frame, 3);
             /* J25733 */
-            JAXN(JNX(TCBM_objExec)->Work, 4, 7) = JAX(TCBM__screenoffect_frame, 4);
+            JAX(JNX(TCBM_objExec)->Work, 4) = JAX(TCBM__screenoffect_frame, 4);
             /* J25734 */
-            JAXN(JNX(TCBM_objExec)->Work, 5, 7) = JAX(TCBM__screenoffect_frame, 5);
+            JAX(JNX(TCBM_objExec)->Work, 5) = JAX(TCBM__screenoffect_frame, 5);
             /* J25735 */
-            JAXN(JNX(TCBM_objExec)->Work, 6, 7) = 1;
+            JAX(JNX(TCBM_objExec)->Work, 6) = 1;
         }
         /* J25737 */
         break;
     case 32: ;
         /* J25739 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
         /* J25740 */
         JNX(TCBM_tcbNow)->md = 33;
         /* J25741 */
@@ -42098,9 +42098,9 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25744 */
         var7 = (JNX(TCBM_tcbNow)->prio + 1);
         /* J25745 */
-        int32_t var34 = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        int32_t var34 = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J25746 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J25747 */
         if ((((JAX(TCBM_tcbPlayer, var34) != NULL) && (JAX(TCBM_tcbPlayer, var8) != NULL)) && (JNX(JAX(TCBM_tcbPlayer, var34))->obj != NULL)) && (JNX(JAX(TCBM_tcbPlayer, var8))->obj != NULL)) {
             /* J25748 */
@@ -42142,7 +42142,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 if (var2 < 160) {
                     {
                         /* J25770 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                        JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                         /* J25771 */
                         if (TCBM_iMissionJoyFillter != 0) {
                             /* J25772 */
@@ -42166,7 +42166,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 } else if (var2 < 320) {
                     {
                         /* J25785 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 1;
+                        JAX(JNX(TCBM_tcbNow)->_work, 1) = 1;
                         /* J25786 */
                         var5 = 1;
                         /* J25787 */
@@ -42192,7 +42192,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 } else {
                     {
                         /* J25801 */
-                        JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 2;
+                        JAX(JNX(TCBM_tcbNow)->_work, 1) = 2;
                         /* J25802 */
                         var5 = 2;
                         /* J25803 */
@@ -42210,7 +42210,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                         /* J25811 */
                         if (100 <= JAX(TCBM_Synchro, var34)) {
                             /* J25812 */
-                            JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 3;
+                            JAX(JNX(TCBM_tcbNow)->_work, 1) = 3;
                         } else {
                             /* J25814 */
                             var2 = JAX(TCBM_CPURand, 0);
@@ -42229,7 +42229,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     var2 = JAX(TCBM_CPURand, 0);
                 }
                 /* J25826 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 0;
+                JAX(JNX(TCBM_tcbNow)->_work, 1) = 0;
                 /* J25827 */
                 var24 = var5;
                 /* J25828 */
@@ -42247,13 +42247,13 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             /* J25837 */
             TCBManajer__TKilx(self, var1, var7, var7);
             /* J25838 */
-            if ((((((TCBM_iMarkVisible != 1) && (JNX(JNX(JAX(TCBM_tcbPlayer, var8))->obj)->ano != 28)) && (((TCBM_iEventStatus & 1795)) == 0)) && (JAX(TCBM_Life, 0) > 0)) && (JAX(TCBM_Life, 1) > 0)) && (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) >= 0)) {
+            if ((((((TCBM_iMarkVisible != 1) && (JNX(JNX(JAX(TCBM_tcbPlayer, var8))->obj)->ano != 28)) && (((TCBM_iEventStatus & 1795)) == 0)) && (JAX(TCBM_Life, 0) > 0)) && (JAX(TCBM_Life, 1) > 0)) && (JAX(JNX(TCBM_tcbNow)->_work, 1) >= 0)) {
                 /* J25839 */
-                TCBManajer_CreatePanelSingle(self, var1, var7, 5, (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) + 212), ((var36 - var35) + 2), 0, var31, var27);
+                TCBManajer_CreatePanelSingle(self, var1, var7, 5, (JAX(JNX(TCBM_tcbNow)->_work, 1) + 212), ((var36 - var35) + 2), 0, var31, var27);
                 /* J25840 */
-                if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) > 2) {
+                if (JAX(JNX(TCBM_tcbNow)->_work, 1) > 2) {
                     /* J25841 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) = 2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 1) = 2;
                 }
                 /* J25844 */
                 TCBManajer_CreatePanelSingle(self, var1, var7, 5, (var24 + 132), 302, 0, 240, 280);
@@ -42265,30 +42265,30 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25849 */
         TCBManajer__SetAct(self, var1, 131072, 0);
         /* J25850 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J25851 */
-        JNX(TCBM_objExec)->x = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        JNX(TCBM_objExec)->x = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J25852 */
-        JNX(TCBM_objExec)->y = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JNX(TCBM_objExec)->y = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J25853 */
-        JAXN(JNX(TCBM_objExec)->Work, 0, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(TCBM_objExec)->Work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J25854 */
-        JAXN(JNX(TCBM_objExec)->Work, 1, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+        JAX(JNX(TCBM_objExec)->Work, 1) = JAX(JNX(TCBM_tcbNow)->_work, 4);
         /* J25855 */
-        JAXN(JNX(TCBM_objExec)->Work, 2, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        JAX(JNX(TCBM_objExec)->Work, 2) = JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J25856 */
-        JAXN(JNX(TCBM_objExec)->Work, 3, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+        JAX(JNX(TCBM_objExec)->Work, 3) = JAX(JNX(TCBM_tcbNow)->_work, 6);
         /* J25857 */
-        JAXN(JNX(TCBM_objExec)->Work, 4, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 8, 24);
+        JAX(JNX(TCBM_objExec)->Work, 4) = JAX(JNX(TCBM_tcbNow)->_work, 8);
         /* J25858 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 1) {
             /* J25859 */
             JNX(TCBM_objExec)->iGlobalAlpha = 1;
             /* J25860 */
             JNX(TCBM_tcbNow)->md = 36;
             /* J25861 */
             JNX(TCBM_tcbNow)->lp = 0;
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 2) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 2) {
             /* J25863 */
             JNX(TCBM_objExec)->iGlobalAlpha = 254;
             /* J25864 */
@@ -42309,7 +42309,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25873 */
         ObjReq * var19;
         /* J25874 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 1) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 1) {
             /* J25875 */
             var19 = TCBM_objExec;
             /* J25876 */
@@ -42323,7 +42323,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                 /* J25880 */
                 JNX(TCBM_objExec)->iGlobalAlpha = 255;
             }
-        } else if (JAXN(JNX(TCBM_tcbNow)->_work, 7, 24) == 2) {
+        } else if (JAX(JNX(TCBM_tcbNow)->_work, 7) == 2) {
             /* J25883 */
             var19 = TCBM_objExec;
             /* J25884 */
@@ -42381,7 +42381,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
             }
         }
         /* J25917 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 1, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 1) == 0) {
             /* J25918 */
             JAX(self->padID, 6) = Controller_AddPad(JNX(self->controller), 60, 40, 108, 0, 4, 553648128);
         } else {
@@ -42419,7 +42419,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 38: ;
         /* J25940 */
-        int32_t var13 = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        int32_t var13 = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J25941 */
         int32_t var14 = (1 - var13);
         /* J25942 */
@@ -42427,7 +42427,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J25943 */
         var3 = (JNX(TCBM_tcbNow)->prio + 1);
         /* J25944 */
-        var8 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+        var8 = JAX(JNX(TCBM_tcbNow)->_work, 0);
         /* J25945 */
         JAX(var17, 0) = Controller_GetKey(JNX(self->controller), JAX(self->padID, 0), 2);
         /* J25946 */
@@ -42658,7 +42658,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                                 /* J26081 */
                                                 for (var2 = 0; var2 < JNX(JNX(JAX(TCBM_tcbPlayer, var13))->obj)->iHitNum; ++var2) {
                                                     /* J26082 */
-                                                    if (JAXN(JNX(JNX(JAX(TCBM_tcbPlayer, var13))->obj)->hit, ((var2 * 5) + 0), 50) == 2) {
+                                                    if (JAX(JNX(JNX(JAX(TCBM_tcbPlayer, var13))->obj)->hit, ((var2 * 5) + 0)) == 2) {
                                                         /* J26083 */
                                                         JAX(TCBM__commandButtonTmp2, 2) = 6;
                                                         /* J26084 */
@@ -43043,7 +43043,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                             /* J26322 */
                             var7 = (var2 + 1);
                             /* J26323 */
-                            if (((var4 == 4) && (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != JAX(TCBM_Synchro, TCBM_iPlayerNo))) && (JAX(TCBM_Synchro, TCBM_iPlayerNo) < 100)) {
+                            if (((var4 == 4) && (JAX(JNX(TCBM_tcbNow)->_work, 10) != JAX(TCBM_Synchro, TCBM_iPlayerNo))) && (JAX(TCBM_Synchro, TCBM_iPlayerNo) < 100)) {
                             }
                             /* J26326 */
                             if (JAX(var17, 2) != 0) {
@@ -43124,7 +43124,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                         /* J26372 */
                                         var23 = var21;
                                         /* J26373 */
-                                        if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) == JAX(TCBM_Synchro, TCBM_iPlayerNo)) {
+                                        if (JAX(JNX(TCBM_tcbNow)->_work, 10) == JAX(TCBM_Synchro, TCBM_iPlayerNo)) {
                                             /* J26374 */
                                             goto L16_label693_brk;
                                         }
@@ -43184,7 +43184,7 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                                     /* J26409 */
                                     var22 = var23;
                                     /* J26410 */
-                                    if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) < 100) {
+                                    if (JAX(JNX(TCBM_tcbNow)->_work, 10) < 100) {
                                         /* J26411 */
                                         var22 = var23;
                                         /* J26412 */
@@ -43451,22 +43451,22 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
                     TCBM_iJoyBufCount = 0;
                 }
                 /* J26570 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = JAX(TCBM_Synchro, TCBM_iPlayerNo);
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = JAX(TCBM_Synchro, TCBM_iPlayerNo);
                 /* J26571 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JAX(TCBM_Angry, TCBM_iPlayerNo);
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = JAX(TCBM_Angry, TCBM_iPlayerNo);
             }
         }
         /* J26574 */
         break;
     case 39: ;
         /* J26576 */
-        TCBManajer__SetAct(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24), JAXN(JNX(TCBM_tcbNow)->_work, 1, 24));
+        TCBManajer__SetAct(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 0), JAX(JNX(TCBM_tcbNow)->_work, 1));
         /* J26577 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 2, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 2));
         /* J26578 */
-        TCBManajer_SpriteSet(self, TCBM_objExec, JAXN(JNX(TCBM_tcbNow)->_work, 3, 24));
+        TCBManajer_SpriteSet(self, TCBM_objExec, JAX(JNX(TCBM_tcbNow)->_work, 3));
         /* J26579 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J26580 */
         JNX(TCBM_tcbNow)->md = 40;
         /* J26581 */
@@ -43481,9 +43481,9 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         /* J26586 */
         JNX(TCBM_objExec)->apt = 1;
         /* J26587 */
-        JNX(TCBM_objExec)->x = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 4, 24), 16);
+        JNX(TCBM_objExec)->x = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 4), 16);
         /* J26588 */
-        JNX(TCBM_objExec)->y = JSHL32(JAXN(JNX(TCBM_tcbNow)->_work, 5, 24), 16);
+        JNX(TCBM_objExec)->y = JSHL32(JAX(JNX(TCBM_tcbNow)->_work, 5), 16);
         /* J26589 */
         TCBManajer_SpriteRun(self, TCBM_objExec);
         /* J26590 */
@@ -43494,9 +43494,9 @@ void TCBManajer_Game8(TCBManajer *self, GlobalWork * var1, int32_t var2) {
         break;
     case 41: ;
         /* J26594 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 6, 24) <= JAXN(JNX(TCBM_tcbNow)->_work, 10, 24)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 6) <= JAX(JNX(TCBM_tcbNow)->_work, 10)) {
             /* J26595 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
             /* J26596 */
             TCBManajer_SpriteRun(self, TCBM_objExec);
         } else {
@@ -43634,7 +43634,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26716 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, 24597, 16469, 340, 236, 16);
         /* J26717 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J26718 */
         JNX(TCBM_tcbNow)->md = 62;
         /* J26719 */
@@ -43647,7 +43647,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26723 */
         if (TCBManajer_CheckBack(self, var1, 10000, 10000, JAX(TCBM_TouchesStatus, 0))) {
             /* J26724 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J26725 */
             TCBM_iReqSENo = 0;
             /* J26726 */
@@ -43668,7 +43668,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
                     /* J26735 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J26736 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J26737 */
                     JNX(TCBM_tcbNow)->md = 63;
                     /* J26738 */
@@ -43681,11 +43681,11 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
             }
         }
         /* J26746 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J26747 */
             TCBManajer__TKilx(self, var1, 24596, 24596);
             /* J26748 */
-            TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), 16387, 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), 16387, 0, 0, 0);
         }
         /* J26750 */
         break;
@@ -43696,7 +43696,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 64: ;
         /* J26755 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J26756 */
             TCBManajer__TKilx(self, var1, 8193, 65535);
             /* J26757 */
@@ -43854,7 +43854,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26843 */
         TCBManajer_TextGDTString(self, var1, 0, TCBM_iLanguage, 12, 24597, 16469, 340, 236, 16);
         /* J26844 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = (-1);
+        JAX(JNX(TCBM_tcbNow)->_work, 14) = (-1);
         /* J26845 */
         JNX(TCBM_tcbNow)->md = 74;
         /* J26846 */
@@ -43865,7 +43865,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26849 */
         if (TCBManajer_CheckBack(self, var1, 10000, 10000, JAX(TCBM_TouchesStatus, 0))) {
             /* J26850 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = 0;
+            JAX(JNX(TCBM_tcbNow)->_work, 14) = 0;
             /* J26851 */
             TCBM_iReqSENo = 0;
             /* J26852 */
@@ -43886,7 +43886,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
                     /* J26861 */
                     TCBManajer_PushSE(self, var1, 0);
                     /* J26862 */
-                    JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) = var2;
+                    JAX(JNX(TCBM_tcbNow)->_work, 14) = var2;
                     /* J26863 */
                     JNX(TCBM_tcbNow)->md = 75;
                     /* J26864 */
@@ -43899,11 +43899,11 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
             }
         }
         /* J26872 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) >= 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) >= 0) {
             /* J26873 */
             TCBManajer__TKilx(self, var1, 24596, 24596);
             /* J26874 */
-            TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) + 255), 16387, 0, 0, 0);
+            TCBManajer_CreatePanelSingle(self, var1, 24596, 0, (JAX(JNX(TCBM_tcbNow)->_work, 14) + 255), 16387, 0, 0, 0);
         }
         /* J26876 */
         break;
@@ -43914,7 +43914,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 76: ;
         /* J26881 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 14, 24) == 0) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 14) == 0) {
             /* J26882 */
             TCBManajer__TKilx(self, var1, 8192, 65535);
             /* J26883 */
@@ -44048,7 +44048,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26955 */
         TCBManajer__TKilx(self, var1, 24576, 24676);
         /* J26956 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J26957 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 12, 12288, 0, 0, 0);
         /* J26958 */
@@ -44174,15 +44174,15 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 89: ;
         /* J27028 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) < TCBM_iCharCountSv) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 9) < TCBM_iCharCountSv) {
             /* J27029 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 9, 24);
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = JAX(JNX(TCBM_tcbNow)->_work, 9);
             /* J27030 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = TCBManajer_SmapDataNo(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = TCBManajer_SmapDataNo(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 9));
             /* J27031 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 10);
             /* J27032 */
-            var2 = TCBManajer_SmapDataVersion(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+            var2 = TCBManajer_SmapDataVersion(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 9));
             /* J27033 */
             if ((!TCBManajer_CheckCharctorFiles(self, var1, var3)) || (TCBManajer_GetCharVersion(self, var1, var3) != var2)) {
                 /* J27034 */
@@ -44215,7 +44215,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 91: ;
         /* J27052 */
-        TCBManajer_DL_SetURL(self, var1, TCBManajer_SmapDataURL(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 8, 24)));
+        TCBManajer_DL_SetURL(self, var1, TCBManajer_SmapDataURL(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 8)));
         /* J27053 */
         JNX(TCBM_tcbNow)->md = 92;
         /* J27054 */
@@ -44224,7 +44224,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 92: ;
         /* J27057 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J27058 */
         if ((!TCBM_bResume) && (TCBManajer_DL_GetError(self, var1) == 0)) {
             /* J27059 */
@@ -44247,7 +44247,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
                         JNX(TCBM_tcbNow)->lp = 0;
                     } else {
                         /* J27069 */
-                        TCBManajer_SetCharVersion(self, var1, var2, TCBManajer_SmapDataVersion(self, var1, 0, JAXN(JNX(TCBM_tcbNow)->_work, 8, 24)));
+                        TCBManajer_SetCharVersion(self, var1, var2, TCBManajer_SmapDataVersion(self, var1, 0, JAX(JNX(TCBM_tcbNow)->_work, 8)));
                         /* J27070 */
                         TCBManajer_SetCharDL(self, var1, var2);
                         /* J27071 */
@@ -44288,7 +44288,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J27092 */
         TCBM_iCardCountSv = TCBManajer_SmapDataCount(self, var1, 1);
         /* J27093 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J27094 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 12, 12288, 0, 0, 0);
         /* J27095 */
@@ -44323,15 +44323,15 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 96: ;
         /* J27112 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) < TCBM_iCardCountSv) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 9) < TCBM_iCardCountSv) {
             /* J27113 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 8, 24) = JAXN(JNX(TCBM_tcbNow)->_work, 9, 24);
+            JAX(JNX(TCBM_tcbNow)->_work, 8) = JAX(JNX(TCBM_tcbNow)->_work, 9);
             /* J27114 */
-            JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = TCBManajer_SmapDataNo(self, var1, 1, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+            JAX(JNX(TCBM_tcbNow)->_work, 10) = TCBManajer_SmapDataNo(self, var1, 1, JAX(JNX(TCBM_tcbNow)->_work, 9));
             /* J27115 */
-            var3 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+            var3 = JAX(JNX(TCBM_tcbNow)->_work, 10);
             /* J27116 */
-            var2 = TCBManajer_SmapDataVersion(self, var1, 1, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24));
+            var2 = TCBManajer_SmapDataVersion(self, var1, 1, JAX(JNX(TCBM_tcbNow)->_work, 9));
             /* J27117 */
             if (TCBManajer_GetCardVersion(self, var1, ((var3 * 10) + 1)) != var2) {
                 /* J27118 */
@@ -44399,7 +44399,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 100: ;
         /* J27156 */
-        TCBManajer_DL_SetURL(self, var1, TCBManajer_SmapDataURL(self, var1, 1, JAXN(JNX(TCBM_tcbNow)->_work, 8, 24)));
+        TCBManajer_DL_SetURL(self, var1, TCBManajer_SmapDataURL(self, var1, 1, JAX(JNX(TCBM_tcbNow)->_work, 8)));
         /* J27157 */
         JNX(TCBM_tcbNow)->md = 101;
         /* J27158 */
@@ -44408,7 +44408,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 101: ;
         /* J27161 */
-        var2 = JAXN(JNX(TCBM_tcbNow)->_work, 10, 24);
+        var2 = JAX(JNX(TCBM_tcbNow)->_work, 10);
         /* J27162 */
         if ((!TCBM_bResume) && (TCBManajer_DL_GetError(self, var1) == 0)) {
             /* J27163 */
@@ -44416,7 +44416,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
                 /* J27164 */
                 if (TCBManajer_DL_GetData(self, var1) != NULL) {
                     /* J27165 */
-                    if (!TCBManajer_pack_unpack(self, var1, TCBManajer_DL_GetData(self, var1), TCBManajer_DL_GetSize(self, var1), 1, JAXN(JNX(TCBM_tcbNow)->_work, 8, 24))) {
+                    if (!TCBManajer_pack_unpack(self, var1, TCBManajer_DL_GetData(self, var1), TCBManajer_DL_GetSize(self, var1), 1, JAX(JNX(TCBM_tcbNow)->_work, 8))) {
                         /* J27166 */
                         TCBManajer_DL_ClearData(self, var1);
                         /* J27167 */
@@ -44460,11 +44460,11 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 102: ;
         /* J27191 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J27192 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 12, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 12) = 0;
         /* J27193 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 13, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 13) = 0;
         /* J27194 */
         JNX(TCBM_tcbNow)->md = 103;
         /* J27195 */
@@ -44475,16 +44475,16 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J27198 */
         if (TCBM_LoadingDataMax > 0) {
             /* J27199 */
-            if (JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) != TCBM_LoadingDataPos) {
+            if (JAX(JNX(TCBM_tcbNow)->_work, 10) != TCBM_LoadingDataPos) {
                 /* J27200 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = TCBM_LoadingDataPos;
+                JAX(JNX(TCBM_tcbNow)->_work, 10) = TCBM_LoadingDataPos;
                 /* J27201 */
-                JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) = JDIV32((TCBM_LoadingDataPos * 209), TCBM_LoadingDataMax);
+                JAX(JNX(TCBM_tcbNow)->_work, 11) = JDIV32((TCBM_LoadingDataPos * 209), TCBM_LoadingDataMax);
             }
             /* J27204 */
             TCBManajer__TKilx(self, var1, 28682, 28682);
             /* J27205 */
-            TCBManajer_CreatePanel(self, var1, 28682, 4096, 0, 16404, 0, JSHL32((JAXN(JNX(TCBM_tcbNow)->_work, 11, 24) + 136), 16), 14155776, 0, 0, 0, 0, 0, 0, JSHL32((209 - JAXN(JNX(TCBM_tcbNow)->_work, 11, 24)), 16), 1048576);
+            TCBManajer_CreatePanel(self, var1, 28682, 4096, 0, 16404, 0, JSHL32((JAX(JNX(TCBM_tcbNow)->_work, 11) + 136), 16), 14155776, 0, 0, 0, 0, 0, 0, JSHL32((209 - JAX(JNX(TCBM_tcbNow)->_work, 11)), 16), 1048576);
         }
         /* J27207 */
         break;
@@ -44494,9 +44494,9 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J27210 */
         TCBManajer__TKilx(self, var1, 24576, 24676);
         /* J27211 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J27212 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J27213 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 12, 12288, 0, 0, 0);
         /* J27214 */
@@ -44843,9 +44843,9 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J27431 */
         TCBManajer__TKilx(self, var1, 24576, 24676);
         /* J27432 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 10, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 10) = 0;
         /* J27433 */
-        JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) = 0;
+        JAX(JNX(TCBM_tcbNow)->_work, 9) = 0;
         /* J27434 */
         TCBManajer_CreatePanelSingle(self, var1, 24576, 0, 12, 12288, 0, 0, 0);
         /* J27435 */
@@ -44893,12 +44893,12 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         break;
     case 108: ;
         /* J27460 */
-        if (JAXN(JNX(TCBM_tcbNow)->_work, 9, 24) >= TCBManajer_getNewsCount(self, var1)) {
+        if (JAX(JNX(TCBM_tcbNow)->_work, 9) >= TCBManajer_getNewsCount(self, var1)) {
             /* J27461 */
             JNX(TCBM_tcbNow)->md = 113;
             /* J27462 */
             JNX(TCBM_tcbNow)->lp = 0;
-        } else if (!TCBManajer_checkNewsDate(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24), TCBM_iLanguage)) {
+        } else if (!TCBManajer_checkNewsDate(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 9), TCBM_iLanguage)) {
             /* J27464 */
             var32 = JNX(TCBM_tcbNow)->_work;
             /* J27465 */
@@ -45010,7 +45010,7 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
                 }
                 L14_label549_brk: ;
                 /* J27530 */
-                self->newsURL = NewsData_getWebURL(JNX(JAX(self->newsdata, JAXN(JNX(TCBM_tcbNow)->_work, 9, 24))));
+                self->newsURL = NewsData_getWebURL(JNX(JAX(self->newsdata, JAX(JNX(TCBM_tcbNow)->_work, 9))));
                 /* J27531 */
                 JNX(TCBM_tcbNow)->md = 110;
                 /* J27532 */
@@ -45150,19 +45150,19 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J27614 */
         TCBManajer__SetAct(self, var1, 262144, 0);
         /* J27615 */
-        TCBManajer__SetObj(self, var1, JAXN(JNX(TCBM_tcbNow)->_work, 0, 24));
+        TCBManajer__SetObj(self, var1, JAX(JNX(TCBM_tcbNow)->_work, 0));
         /* J27616 */
-        JNX(TCBM_objExec)->x = JAXN(JNX(TCBM_tcbNow)->_work, 1, 24);
+        JNX(TCBM_objExec)->x = JAX(JNX(TCBM_tcbNow)->_work, 1);
         /* J27617 */
-        JNX(TCBM_objExec)->y = JAXN(JNX(TCBM_tcbNow)->_work, 2, 24);
+        JNX(TCBM_objExec)->y = JAX(JNX(TCBM_tcbNow)->_work, 2);
         /* J27618 */
-        JAXN(JNX(TCBM_objExec)->Work, 0, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 3, 24);
+        JAX(JNX(TCBM_objExec)->Work, 0) = JAX(JNX(TCBM_tcbNow)->_work, 3);
         /* J27619 */
-        JAXN(JNX(TCBM_objExec)->Work, 1, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 4, 24);
+        JAX(JNX(TCBM_objExec)->Work, 1) = JAX(JNX(TCBM_tcbNow)->_work, 4);
         /* J27620 */
-        JAXN(JNX(TCBM_objExec)->Work, 2, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 5, 24);
+        JAX(JNX(TCBM_objExec)->Work, 2) = JAX(JNX(TCBM_tcbNow)->_work, 5);
         /* J27621 */
-        JAXN(JNX(TCBM_objExec)->Work, 3, 7) = JAXN(JNX(TCBM_tcbNow)->_work, 6, 24);
+        JAX(JNX(TCBM_objExec)->Work, 3) = JAX(JNX(TCBM_tcbNow)->_work, 6);
         /* J27622 */
         JNX(TCBM_tcbNow)->md = 120;
         /* J27623 */
@@ -46233,7 +46233,7 @@ ObjReq * TCBManajer_GetNewObj(TCBManajer *self, GlobalWork * var1) {
         /* J28334 */
         for (int32_t var2 = 0; var2 < 13; ++var2) {
             /* J28335 */
-            JAXN(JNX(var3)->lnk, var2, 13) = NULL;
+            JAX(JNX(var3)->lnk, var2) = NULL;
         }
         /* J28338 */
         JNX(var3)->x = 0;
@@ -46700,19 +46700,19 @@ void TCBManajer_ImageDrawSet(TCBManajer *self, GlobalWork * var1, int32_t var2, 
     /* J28633 */
     TCB * var10 = TCBManajer__TaskMake(self, var1, 119, var2);
     /* J28634 */
-    JAXN(JNX(var10)->_work, 0, 24) = var3;
+    JAX(JNX(var10)->_work, 0) = var3;
     /* J28635 */
-    JAXN(JNX(var10)->_work, 1, 24) = var4;
+    JAX(JNX(var10)->_work, 1) = var4;
     /* J28636 */
-    JAXN(JNX(var10)->_work, 2, 24) = var5;
+    JAX(JNX(var10)->_work, 2) = var5;
     /* J28637 */
-    JAXN(JNX(var10)->_work, 3, 24) = var6;
+    JAX(JNX(var10)->_work, 3) = var6;
     /* J28638 */
-    JAXN(JNX(var10)->_work, 4, 24) = var7;
+    JAX(JNX(var10)->_work, 4) = var7;
     /* J28639 */
-    JAXN(JNX(var10)->_work, 5, 24) = var8;
+    JAX(JNX(var10)->_work, 5) = var8;
     /* J28640 */
-    JAXN(JNX(var10)->_work, 6, 24) = var9;
+    JAX(JNX(var10)->_work, 6) = var9;
 }
 
 void TCBManajer_InitAutoCardBuf(TCBManajer *self, GlobalWork * var1, int32_t var2, int32_t var3, int32_t var4) {
@@ -48284,7 +48284,7 @@ bool TCBManajer_MissionText(TCBManajer *self, GlobalWork * var1, int32_t var2) {
 void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
     (void)self;
     /* J29637 */
-    int32_t var9 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var9 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J29638 */
     int32_t var10 = (1 - var9);
     /* J29639 */
@@ -48434,7 +48434,7 @@ void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
     /* J29730 */
     for (var5 = 0; var6 < JNX(TCBM_objExec)->iHitNum; var5 += 5) {
         /* J29731 */
-        if (JAXN(JNX(TCBM_objExec)->hit, (var5 + 0), 50) == 0) {
+        if (JAX(JNX(TCBM_objExec)->hit, (var5 + 0)) == 0) {
             /* J29732 */
             if ((JAX(JAX(TCBM_BulletAction, var9), 0) != 0) && (JAX(TCBM_BulletNum, var9) < 8)) {
                 /* J29733 */
@@ -48452,9 +48452,9 @@ void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
                     /* J29741 */
                     TCB * var15 = TCBManajer__TaskMake(self, var1, 970, (var9 + 13312));
                     /* J29742 */
-                    JAXN(JNX(var15)->_work, 0, 24) = var9;
+                    JAX(JNX(var15)->_work, 0) = var9;
                     /* J29743 */
-                    JAXN(JNX(var15)->_work, 1, 24) = (1 - var9);
+                    JAX(JNX(var15)->_work, 1) = (1 - var9);
                     /* J29744 */
                     if (((JAX(TCBM_SpecialKind, var9) & 32)) != 0) {
                         /* J29745 */
@@ -48470,13 +48470,13 @@ void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
                         /* J29751 */
                         if ((((var12 & 16) ^ (var13 & 16))) != 0) {
                             /* J29752 */
-                            var2 = (JAX(TCBM_PlayerXPos, var9) - (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var5 + 1), 50), 16)));
+                            var2 = (JAX(TCBM_PlayerXPos, var9) - (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var5 + 1)), 16)));
                         } else {
                             /* J29754 */
-                            var2 = (JAX(TCBM_PlayerXPos, var9) + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var5 + 1), 50), 16)));
+                            var2 = (JAX(TCBM_PlayerXPos, var9) + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var5 + 1)), 16)));
                         }
                         /* J29757 */
-                        var17 = (JAX(TCBM_PlayerYPos, var9) + (JSHL32(JAXN(JNX(TCBM_objExec)->hit, (var5 + 2), 50), 16)));
+                        var17 = (JAX(TCBM_PlayerYPos, var9) + (JSHL32(JAX(JNX(TCBM_objExec)->hit, (var5 + 2)), 16)));
                     }
                     /* J29760 */
                     if ((((JNX(TCBM_objExec)->wObjFlag & 16)) == 0) && (var2 < JAX(TCBM_PlayerXPos, var9))) {
@@ -48497,29 +48497,29 @@ void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
                         }
                     }
                     /* J29772 */
-                    JAXN(JNX(var15)->_work, 2, 24) = var18;
+                    JAX(JNX(var15)->_work, 2) = var18;
                     /* J29773 */
-                    JAXN(JNX(var15)->_work, 3, 24) = var17;
+                    JAX(JNX(var15)->_work, 3) = var17;
                     /* J29774 */
-                    JAXN(JNX(var15)->_work, 4, 24) = (JAX(JAX(TCBM_BulletAction, var9), 0) + var8);
+                    JAX(JNX(var15)->_work, 4) = (JAX(JAX(TCBM_BulletAction, var9), 0) + var8);
                     /* J29775 */
-                    JAXN(JNX(var15)->_work, 5, 24) = JAX(JAX(TCBM_BulletAction, var9), 1);
+                    JAX(JNX(var15)->_work, 5) = JAX(JAX(TCBM_BulletAction, var9), 1);
                     /* J29776 */
-                    JAXN(JNX(var15)->_work, 6, 24) = (JNX(TCBM_objExec)->wObjFlag & 16);
+                    JAX(JNX(var15)->_work, 6) = (JNX(TCBM_objExec)->wObjFlag & 16);
                     /* J29777 */
-                    JAXN(JNX(var15)->_work, 7, 24) = 1;
+                    JAX(JNX(var15)->_work, 7) = 1;
                     /* J29778 */
-                    JAXN(JNX(var15)->_work, 8, 24) = 0;
+                    JAX(JNX(var15)->_work, 8) = 0;
                     /* J29779 */
                     if (JAX(JAX(TCBM_BulletAction, var9), 1) == 0) {
                         /* J29780 */
-                        JAXN(JNX(var15)->_work, 9, 24) = 0;
+                        JAX(JNX(var15)->_work, 9) = 0;
                     } else {
                         /* J29782 */
-                        JAXN(JNX(var15)->_work, 9, 24) = 1;
+                        JAX(JNX(var15)->_work, 9) = 1;
                     }
                     /* J29785 */
-                    JAXN(JNX(var15)->_work, 11, 24) = JAX(TCBM_SpecialType, var9);
+                    JAX(JNX(var15)->_work, 11) = JAX(TCBM_SpecialType, var9);
                     /* J29786 */
                     if ((JAX(TCBM_SpecialType, var9) >= 9) && (JAX(TCBM_PlayerAttack, var9) != 0)) {
                         /* J29787 */
@@ -48527,19 +48527,19 @@ void TCBManajer_PlayerTail(TCBManajer *self, GlobalWork * var1) {
                         /* J29788 */
                         var10002 = (JAX(var14, var9)++);
                         /* J29789 */
-                        JAXN(JNX(var15)->_work, 8, 24) = 1;
+                        JAX(JNX(var15)->_work, 8) = 1;
                     } else {
                         /* J29791 */
-                        JAXN(JNX(var15)->_work, 8, 24) = 0;
+                        JAX(JNX(var15)->_work, 8) = 0;
                     }
                     /* J29794 */
-                    JAXN(JNX(var15)->_work, 12, 24) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 38) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 38)))));
+                    JAX(JNX(var15)->_work, 12) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 38) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 38)))));
                     /* J29795 */
-                    JAXN(JNX(var15)->_work, 13, 24) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 40) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 40)))));
+                    JAX(JNX(var15)->_work, 13) = ((int16_t)(((JSHL32(JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, (((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 40) + 1)), 8) & 65280) | JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameData, ((JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataPos, 4) + ((JAX(TCBM_SpecialType, var9) * 2) * JAX(JNX(JAX(self->ChrGameData, (var9 + 3)))->piGameDataXSize, 4))) + 40)))));
                 }
             }
             /* J29799 */
-            JAXN(JNX(TCBM_objExec)->hit, (var5 + 0), 50) = (-1);
+            JAX(JNX(TCBM_objExec)->hit, (var5 + 0)) = (-1);
         }
         /* J29802 */
         ++var6;
@@ -48939,9 +48939,9 @@ void TCBManajer_SetObj(TCBManajer *self, GlobalWork * var1, int32_t var2, ObjReq
         /* J30067 */
         for (var2 = 0; var2 < JNX(var3)->iLinkNum; ++var2) {
             /* J30068 */
-            if (JAXN(JNX(var3)->lnk, var2, 13) != NULL) {
+            if (JAX(JNX(var3)->lnk, var2) != NULL) {
                 /* J30069 */
-                JNX(JAXN(JNX(var3)->lnk, var2, 13))->prio = JNX(var3)->prio;
+                JNX(JAX(JNX(var3)->lnk, var2))->prio = JNX(var3)->prio;
             }
         }
     }
@@ -49830,22 +49830,22 @@ void TCBManajer_SpriteRun(TCBManajer *self, ObjReq * var1) {
             /* J30615 */
             SpriteData_getData(JNX(GameData_getSprite(JNX(JAX(self->ChrGameData, var2)))));
             /* J30616 */
-            if (JAXN(JNX(var1)->iSpriteStatus, 18, 24) == 0) {
+            if (JAX(JNX(var1)->iSpriteStatus, 18) == 0) {
                 /* J30617 */
                 int32_t * var3 = JNX(var1)->iSpriteStatus;
                 /* J30618 */
                 int32_t var10002 = (JAX(var3, 5)++);
                 /* J30619 */
-                if (JAXN(JNX(var1)->iSpriteStatus, 5, 24) >= JAXN(JNX(var1)->iSpriteStatus, 2, 24)) {
+                if (JAX(JNX(var1)->iSpriteStatus, 5) >= JAX(JNX(var1)->iSpriteStatus, 2)) {
                     /* J30620 */
-                    if (JAXN(JNX(var1)->iSpriteStatus, 16, 24) == 0) {
+                    if (JAX(JNX(var1)->iSpriteStatus, 16) == 0) {
                         /* J30621 */
-                        JAXN(JNX(var1)->iSpriteStatus, 18, 24) = 1;
+                        JAX(JNX(var1)->iSpriteStatus, 18) = 1;
                     } else {
                         /* J30623 */
-                        JAXN(JNX(var1)->iSpriteStatus, 5, 24) = 0;
+                        JAX(JNX(var1)->iSpriteStatus, 5) = 0;
                         /* J30624 */
-                        JAXN(JNX(var1)->iSpriteStatus, 20, 24) = JAXN(JNX(var1)->iSpriteStatus, 19, 24);
+                        JAX(JNX(var1)->iSpriteStatus, 20) = JAX(JNX(var1)->iSpriteStatus, 19);
                         /* J30625 */
                         int32_t * var4 = JNX(var1)->iSpriteStatus;
                         /* J30626 */
@@ -49855,7 +49855,7 @@ void TCBManajer_SpriteRun(TCBManajer *self, ObjReq * var1) {
                     /* J30629 */
                     var3 = JNX(var1)->iSpriteStatus;
                     /* J30630 */
-                    JAX(var3, 20) += JAXN(JNX(var1)->iSpriteStatus, 23, 24);
+                    JAX(var3, 20) += JAX(JNX(var1)->iSpriteStatus, 23);
                 }
             }
         }
@@ -49875,39 +49875,39 @@ void TCBManajer_SpriteSet(TCBManajer *self, ObjReq * var1, int32_t var2) {
             /* J30643 */
             int8_t * var4 = SpriteData_getData(JNX(GameData_getSprite(JNX(JAX(self->ChrGameData, var3)))));
             /* J30644 */
-            JAXN(JNX(var1)->iSpriteStatus, 1, 24) = var2;
+            JAX(JNX(var1)->iSpriteStatus, 1) = var2;
             /* J30645 */
-            JAXN(JNX(var1)->iSpriteStatus, 19, 24) = Utility_getPackPos(var4, var2, 0);
+            JAX(JNX(var1)->iSpriteStatus, 19) = Utility_getPackPos(var4, var2, 0);
             /* J30646 */
-            JAXN(JNX(var1)->iSpriteStatus, 21, 24) = ((int16_t)(((JAX(var4, JAXN(JNX(var1)->iSpriteStatus, 19, 24)) & 255) | JSHL32(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 21) = ((int16_t)(((JAX(var4, JAX(JNX(var1)->iSpriteStatus, 19)) & 255) | JSHL32(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 1)) & 255)), 8))));
             /* J30647 */
-            JAXN(JNX(var1)->iSpriteStatus, 3, 24) = ((int16_t)(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 2)) & 255) | JSHL32(((JAX(var4, ((JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 2) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 3) = ((int16_t)(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 2)) & 255) | JSHL32(((JAX(var4, ((JAX(JNX(var1)->iSpriteStatus, 19) + 2) + 1)) & 255)), 8))));
             /* J30648 */
-            JAXN(JNX(var1)->iSpriteStatus, 22, 24) = ((int16_t)(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 4)) & 255) | JSHL32(((JAX(var4, ((JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 4) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 22) = ((int16_t)(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 4)) & 255) | JSHL32(((JAX(var4, ((JAX(JNX(var1)->iSpriteStatus, 19) + 4) + 1)) & 255)), 8))));
             /* J30649 */
-            JAXN(JNX(var1)->iSpriteStatus, 4, 24) = ((int16_t)(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 6)) & 255) | JSHL32(((JAX(var4, ((JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 6) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 4) = ((int16_t)(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 6)) & 255) | JSHL32(((JAX(var4, ((JAX(JNX(var1)->iSpriteStatus, 19) + 6) + 1)) & 255)), 8))));
             /* J30650 */
-            JAXN(JNX(var1)->iSpriteStatus, 2, 24) = ((int16_t)(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 8)) & 255) | JSHL32(((JAX(var4, ((JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 8) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 2) = ((int16_t)(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 8)) & 255) | JSHL32(((JAX(var4, ((JAX(JNX(var1)->iSpriteStatus, 19) + 8) + 1)) & 255)), 8))));
             /* J30651 */
-            JAXN(JNX(var1)->iSpriteStatus, 16, 24) = ((int16_t)(((JAX(var4, (JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 10)) & 255) | JSHL32(((JAX(var4, ((JAXN(JNX(var1)->iSpriteStatus, 19, 24) + 10) + 1)) & 255)), 8))));
+            JAX(JNX(var1)->iSpriteStatus, 16) = ((int16_t)(((JAX(var4, (JAX(JNX(var1)->iSpriteStatus, 19) + 10)) & 255) | JSHL32(((JAX(var4, ((JAX(JNX(var1)->iSpriteStatus, 19) + 10) + 1)) & 255)), 8))));
             /* J30652 */
             int32_t * var5 = JNX(var1)->iSpriteStatus;
             /* J30653 */
             JAX(var5, 19) += 16;
             /* J30654 */
-            JAXN(JNX(var1)->iSpriteStatus, 20, 24) = JAXN(JNX(var1)->iSpriteStatus, 19, 24);
+            JAX(JNX(var1)->iSpriteStatus, 20) = JAX(JNX(var1)->iSpriteStatus, 19);
             /* J30655 */
-            JAXN(JNX(var1)->iSpriteStatus, 18, 24) = 0;
+            JAX(JNX(var1)->iSpriteStatus, 18) = 0;
             /* J30656 */
-            JAXN(JNX(var1)->iSpriteStatus, 17, 24) = 0;
+            JAX(JNX(var1)->iSpriteStatus, 17) = 0;
             /* J30657 */
-            JAXN(JNX(var1)->iSpriteStatus, 5, 24) = 0;
+            JAX(JNX(var1)->iSpriteStatus, 5) = 0;
             /* J30658 */
-            JAXN(JNX(var1)->iSpriteStatus, 23, 24) = (JAXN(JNX(var1)->iSpriteStatus, 21, 24) * JAXN(JNX(var1)->iSpriteStatus, 3, 24));
+            JAX(JNX(var1)->iSpriteStatus, 23) = (JAX(JNX(var1)->iSpriteStatus, 21) * JAX(JNX(var1)->iSpriteStatus, 3));
             /* J30659 */
-            if (JAXN(JNX(var1)->iSpriteStatus, 2, 24) <= 0) {
+            if (JAX(JNX(var1)->iSpriteStatus, 2) <= 0) {
                 /* J30660 */
-                JAXN(JNX(var1)->iSpriteStatus, 18, 24) = 1;
+                JAX(JNX(var1)->iSpriteStatus, 18) = 1;
             }
             /* J30663 */
             TCBManajer_SpriteRun(self, var1);
@@ -49918,7 +49918,7 @@ void TCBManajer_SpriteSet(TCBManajer *self, ObjReq * var1, int32_t var2) {
 void TCBManajer_StartPlayerAttack(TCBManajer *self, GlobalWork * var1) {
     (void)self;
     /* J30670 */
-    int32_t var4 = JAXN(JNX(TCBM_tcbNow)->_work, 0, 24);
+    int32_t var4 = JAX(JNX(TCBM_tcbNow)->_work, 0);
     /* J30671 */
     int32_t var5 = (1 - var4);
     /* J30672 */
@@ -49987,13 +49987,13 @@ void TCBManajer_StartPlayerAttack(TCBManajer *self, GlobalWork * var1) {
         /* J30709 */
         var6 = TCBManajer__TaskMake(self, var1, 965, 13598);
         /* J30710 */
-        JAXN(JNX(var6)->_work, 0, 24) = 8;
+        JAX(JNX(var6)->_work, 0) = 8;
         /* J30711 */
-        JAXN(JNX(var6)->_work, 3, 24) = JAX(TCBM_PlayerXPos, var4);
+        JAX(JNX(var6)->_work, 3) = JAX(TCBM_PlayerXPos, var4);
         /* J30712 */
-        JAXN(JNX(var6)->_work, 4, 24) = JAX(TCBM_PlayerYPos, var4);
+        JAX(JNX(var6)->_work, 4) = JAX(TCBM_PlayerYPos, var4);
         /* J30713 */
-        JAXN(JNX(var6)->_work, 5, 24) = 0;
+        JAX(JNX(var6)->_work, 5) = 0;
     }
     /* J30716 */
     JNX(TCBM_objExec)->ano = 0;
@@ -51053,9 +51053,9 @@ void TCBManajer__ActReq(TCBManajer *self, GlobalWork * global) {
     /* J31697 */
     for (int32_t i = 0; i < 13; ++i) {
         /* J31698 */
-        if (JAXN(JNX(mainObj)->lnk, i, 13) != NULL) {
+        if (JAX(JNX(mainObj)->lnk, i) != NULL) {
             /* J31699 */
-            TCBManajer__ActReqMain(self, global, JAXN(JNX(mainObj)->lnk, i, 13));
+            TCBManajer__ActReqMain(self, global, JAX(JNX(mainObj)->lnk, i));
         }
     }
 }
@@ -51117,7 +51117,7 @@ void TCBManajer__ActReqMain(TCBManajer *self, GlobalWork * global, ObjReq * obj)
         /* J31746 */
         if (JNX(obj)->time > 0) {
             /* J31748 */
-            if (JAXN(JNX(obj)->OptData, 2, 4) != 0) {
+            if (JAX(JNX(obj)->OptData, 2) != 0) {
                 /* J31749 */
                 JNX(obj)->iRotate += JNX(obj)->iRotateAdd;
                 /* J31750 */
@@ -51304,7 +51304,7 @@ void TCBManajer__ActReqMain(TCBManajer *self, GlobalWork * global, ObjReq * obj)
                 /* J31866 */
                 int32_t base = (i * 5);
                 /* J31867 */
-                JAXN(JNX(obj)->hit, base, 50) = (hFlag & 127);
+                JAX(JNX(obj)->hit, base) = (hFlag & 127);
                 /* J31868 */
                 hitMask |= JSHL32(1, ((hFlag & 127)));
                 /* J31870 */
@@ -51312,19 +51312,19 @@ void TCBManajer__ActReqMain(TCBManajer *self, GlobalWork * global, ObjReq * obj)
                     /* J31871 */
                     for (int32_t k = 1; k <= 4; k++) {
                         /* J31872 */
-                        JAXN(JNX(obj)->hit, (base + k), 50) = ((int16_t)((JSHL32(((JAX(dac, (dataPtr + 1)) & 255)), 8) | (JAX(dac, dataPtr) & 255))));
+                        JAX(JNX(obj)->hit, (base + k)) = ((int16_t)((JSHL32(((JAX(dac, (dataPtr + 1)) & 255)), 8) | (JAX(dac, dataPtr) & 255))));
                         /* J31873 */
                         dataPtr += 2;
                     }
                 } else {
                     /* J31876 */
-                    JAXN(JNX(obj)->hit, (base + 1), 50) = JAX(dac, (dataPtr++));
+                    JAX(JNX(obj)->hit, (base + 1)) = JAX(dac, (dataPtr++));
                     /* J31877 */
-                    JAXN(JNX(obj)->hit, (base + 2), 50) = JAX(dac, (dataPtr++));
+                    JAX(JNX(obj)->hit, (base + 2)) = JAX(dac, (dataPtr++));
                     /* J31878 */
-                    JAXN(JNX(obj)->hit, (base + 3), 50) = (JAX(dac, (dataPtr++)) & 255);
+                    JAX(JNX(obj)->hit, (base + 3)) = (JAX(dac, (dataPtr++)) & 255);
                     /* J31879 */
-                    JAXN(JNX(obj)->hit, (base + 4), 50) = (JAX(dac, (dataPtr++)) & 255);
+                    JAX(JNX(obj)->hit, (base + 4)) = (JAX(dac, (dataPtr++)) & 255);
                 }
             }
         } else {
@@ -51347,7 +51347,7 @@ void TCBManajer__ActReqMain(TCBManajer *self, GlobalWork * global, ObjReq * obj)
             /* J31896 */
             for (int32_t i = 0; i < 4; i++) {
                 /* J31897 */
-                JAXN(JNX(obj)->OptData, i, 4) = (JAX(dac, (dataPtr++)) & 255);
+                JAX(JNX(obj)->OptData, i) = (JAX(dac, (dataPtr++)) & 255);
             }
         } else {
             /* J31900 */
@@ -51355,7 +51355,7 @@ void TCBManajer__ActReqMain(TCBManajer *self, GlobalWork * global, ObjReq * obj)
             /* J31901 */
             for (int32_t i = 0; i < 4; i++) {
                 /* J31901 */
-                JAXN(JNX(obj)->OptData, i, 4) = 0;
+                JAX(JNX(obj)->OptData, i) = 0;
             }
         }
         /* J31905 */
@@ -51429,7 +51429,7 @@ void TCBManajer__Hokan(TCBManajer *self, GlobalWork * global, ObjReq * obj, int3
     /* J31949 */
     JNX(obj)->oyAdd = 0;
     /* J31952 */
-    if (((obj != NULL) && (JAXN(JNX(obj)->OptData, 2, 4) != 0)) && (JNX(obj)->time > 0)) {
+    if (((obj != NULL) && (JAX(JNX(obj)->OptData, 2) != 0)) && (JNX(obj)->time > 0)) {
         /* J31955 */
         int32_t targetPat = nextFrameIdx;
         /* J31956 */
@@ -51613,11 +51613,11 @@ void TCBManajer__KillObj(TCBManajer *self, GlobalWork * var1, ObjReq * var2) {
         /* J32074 */
         for (int32_t var3 = 0; var3 < 13; ++var3) {
             /* J32075 */
-            if (JAXN(JNX(var2)->lnk, var3, 13) != NULL) {
+            if (JAX(JNX(var2)->lnk, var3) != NULL) {
                 /* J32076 */
-                TCBManajer__KillObj(self, var1, JAXN(JNX(var2)->lnk, var3, 13));
+                TCBManajer__KillObj(self, var1, JAX(JNX(var2)->lnk, var3));
                 /* J32077 */
-                JAXN(JNX(var2)->lnk, var3, 13) = NULL;
+                JAX(JNX(var2)->lnk, var3) = NULL;
             }
         }
         /* J32081 */
@@ -51642,7 +51642,7 @@ void TCBManajer__LinkAdd(TCBManajer *self, GlobalWork * global, int32_t anoIndex
         /* J32095 */
         ObjReq * child = TCBManajer_GetNewObj(self, global);
         /* J32096 */
-        JAXN(JNX(parent)->lnk, nextSlot, 13) = child;
+        JAX(JNX(parent)->lnk, nextSlot) = child;
         /* J32098 */
         if (child != NULL) {
             /* J32099 */
@@ -51735,11 +51735,11 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
         /* J32172 */
         for (int32_t i = 0; i < 13; ++i) {
             /* J32173 */
-            if (JAXN(JNX(obj)->lnk, i, 13) != NULL) {
+            if (JAX(JNX(obj)->lnk, i) != NULL) {
                 /* J32174 */
-                TCBManajer__KillObj(self, global, JAXN(JNX(obj)->lnk, i, 13));
+                TCBManajer__KillObj(self, global, JAX(JNX(obj)->lnk, i));
                 /* J32175 */
-                JAXN(JNX(obj)->lnk, i, 13) = NULL;
+                JAX(JNX(obj)->lnk, i) = NULL;
             }
         }
         /* J32179 */
@@ -51815,9 +51815,9 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
                         /* J32235 */
                         for (int32_t i = (JNX(obj)->iLinkNum - 1); i >= 0; --i) {
                             /* J32236 */
-                            JAXN(JNX(obj)->lnk, i, 13) = TCBManajer_GetNewObj(self, global);
+                            JAX(JNX(obj)->lnk, i) = TCBManajer_GetNewObj(self, global);
                             /* J32237 */
-                            if (JAXN(JNX(obj)->lnk, i, 13) == NULL) {
+                            if (JAX(JNX(obj)->lnk, i) == NULL) {
                                 /* J32237 */
                                 return;
                             }
@@ -51831,15 +51831,15 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
                             /* J32244 */
                             ptr += 4;
                             /* J32247 */
-                            JAXN(JNX(obj)->LinkData, i, 13) = ((int16_t)((JSHL32(((JAX(dac, (ptr + 1)) & 255)), 8) | (JAX(dac, ptr) & 255))));
+                            JAX(JNX(obj)->LinkData, i) = ((int16_t)((JSHL32(((JAX(dac, (ptr + 1)) & 255)), 8) | (JAX(dac, ptr) & 255))));
                             /* J32248 */
                             ptr += 2;
                             /* J32250 */
-                            int32_t linkAno = (JAXN(JNX(obj)->LinkData, i, 13) & 4095);
+                            int32_t linkAno = (JAX(JNX(obj)->LinkData, i) & 4095);
                             /* J32252 */
                             if (linkAno < totalAnos) {
                                 /* J32253 */
-                                ObjReq * lObj = JAXN(JNX(obj)->lnk, i, 13);
+                                ObjReq * lObj = JAX(JNX(obj)->lnk, i);
                                 /* J32254 */
                                 JNX(lObj)->img = (-1);
                                 /* J32255 */
@@ -51896,7 +51896,7 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
                                     /* J32288 */
                                     JNX(lObj)->wActFlag = 0;
                                     /* J32291 */
-                                    if (((JAXN(JNX(obj)->LinkData, i, 13) & 32768)) != 0) {
+                                    if (((JAX(JNX(obj)->LinkData, i) & 32768)) != 0) {
                                         /* J32292 */
                                         JNX(lObj)->wActFlag |= 32768;
                                         /* J32293 */
@@ -51907,7 +51907,7 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
                                         /* J32296 */
                                         JNX(lObj)->time = 0;
                                         /* J32298 */
-                                        if (((JAXN(JNX(obj)->LinkData, i, 13) & 4096)) == 0) {
+                                        if (((JAX(JNX(obj)->LinkData, i) & 4096)) == 0) {
                                             /* J32299 */
                                             JNX(lObj)->x = JNX(obj)->x;
                                             /* J32300 */
@@ -51915,7 +51915,7 @@ void TCBManajer__SetAct(TCBManajer *self, GlobalWork * global, int32_t actType, 
                                         }
                                     }
                                     /* J32305 */
-                                    if (((JAXN(JNX(obj)->LinkData, i, 13) & 16384)) != 0) {
+                                    if (((JAX(JNX(obj)->LinkData, i) & 16384)) != 0) {
                                         /* J32306 */
                                         JNX(lObj)->wActFlag |= 8192;
                                     }
@@ -51950,9 +51950,9 @@ void TCBManajer__SetObjFlag(TCBManajer *self, GlobalWork * global, ObjReq * targ
         /* J32331 */
         for (int32_t i = 0; i < JNX(target)->iLinkNum; i++) {
             /* J32332 */
-            if (JAXN(JNX(target)->lnk, i, 13) != NULL) {
+            if (JAX(JNX(target)->lnk, i) != NULL) {
                 /* J32333 */
-                JNX(JAXN(JNX(target)->lnk, i, 13))->wObjFlag |= mask;
+                JNX(JAX(JNX(target)->lnk, i))->wObjFlag |= mask;
             }
         }
     } else {
@@ -51961,9 +51961,9 @@ void TCBManajer__SetObjFlag(TCBManajer *self, GlobalWork * global, ObjReq * targ
         /* J32338 */
         for (int32_t i = 0; i < JNX(target)->iLinkNum; i++) {
             /* J32339 */
-            if (JAXN(JNX(target)->lnk, i, 13) != NULL) {
+            if (JAX(JNX(target)->lnk, i) != NULL) {
                 /* J32340 */
-                JNX(JAXN(JNX(target)->lnk, i, 13))->wObjFlag &= (~mask);
+                JNX(JAX(JNX(target)->lnk, i))->wObjFlag &= (~mask);
             }
         }
     }
@@ -51994,11 +51994,11 @@ void TCBManajer__SetXY(TCBManajer *self, GlobalWork * global, int32_t x, int32_t
     /* J32359 */
     for (int32_t i = 0; i < JNX(mainObj)->iLinkNum; i++) {
         /* J32360 */
-        if (JAXN(JNX(mainObj)->lnk, i, 13) != NULL) {
+        if (JAX(JNX(mainObj)->lnk, i) != NULL) {
             /* J32361 */
-            JNX(JAXN(JNX(mainObj)->lnk, i, 13))->x = x;
+            JNX(JAX(JNX(mainObj)->lnk, i))->x = x;
             /* J32362 */
-            JNX(JAXN(JNX(mainObj)->lnk, i, 13))->y = y;
+            JNX(JAX(JNX(mainObj)->lnk, i))->y = y;
         }
     }
 }

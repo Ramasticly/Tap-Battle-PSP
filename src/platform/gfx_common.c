@@ -3,6 +3,7 @@
 #include <string.h>
 
 GfxTex g_tex[GFX_MAX_TEX];
+uint32_t g_gfx_tris, g_gfx_draws;
 int g_bound_tex;
 GfxMat g_proj, g_mv;
 bool g_matrix_dirty = true;

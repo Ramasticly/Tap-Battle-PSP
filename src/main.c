@@ -41,6 +41,7 @@ int main(int argc, char **argv) {
     input_init();
     if (!audio_init()) plat_log("main", "audio_init falhou (seguindo sem som)");
     App_Create();
+    App_Resume();   /* como no Android: onCreate -> onResume (o TCBManajer cria as StringTexture ao ver bResume) */
 
 #ifndef __PSP__
     const char *fe = getenv("TB_FRAMES");

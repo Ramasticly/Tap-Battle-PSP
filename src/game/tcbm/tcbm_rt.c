@@ -2,12 +2,32 @@
 #include "tcbm_rt.h"
 #include "../../platform/plat.h"
 #include <stdio.h>
+#include <string.h>
 
 JTry *j_try_top;
 const char *j_exc_what;
 
+/* Os catch do TCBManajer costumam ser vazios: sem este log uma excecao repetida a cada quadro
+ * (ex.: NPE no DrawExec) some sem deixar rastro. Registra cada motivo na 1a vez e em 2^n. */
+static void log_throw(const char *what) {
+    static struct { char msg[96]; unsigned n; } seen[48];
+    int i, free_i = -1;
+    for (i = 0; i < 48; i++) {
+        if (!seen[i].msg[0]) { if (free_i < 0) free_i = i; continue; }
+        if (!strcmp(seen[i].msg, what)) break;
+    }
+    if (i == 48) {
+        if (free_i < 0) return;
+        i = free_i;
+        snprintf(seen[i].msg, sizeof seen[i].msg, "%s", what);
+    }
+    unsigned n = ++seen[i].n;
+    if ((n & (n - 1)) == 0) LOGI("jexc", "excecao (%ux): %s", n, what);
+}
+
 void jthrow(const char *what) {
     j_exc_what = what;
+    log_throw(what);
     if (!j_try_top) {
         LOGI("jexc", "excecao sem try: %s", what);
         abort();

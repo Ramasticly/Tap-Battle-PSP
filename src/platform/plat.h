@@ -57,8 +57,8 @@ void plat_mutex_lock(PlatMutex *m);
 void plat_mutex_unlock(PlatMutex *m);
 void plat_mutex_destroy(PlatMutex *m);
 
-/* Memoria livre para alocacao, em bytes (PSP: sceKernelTotalFreeMemSize; PC: estimativa do malloc). */
-int64_t plat_free_mem(void);
+/* Heap em uso pelo malloc, em bytes (para acompanhar o consumo do jogo no log). */
+int64_t plat_heap_used(void);
 
 /* Data local (para NewsData.checkDate): ano, mes (1-12), dia. */
 void plat_date(int *year, int *month, int *day);

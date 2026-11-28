@@ -229,7 +229,8 @@ class ConverterTest {
         Report rep = new Report();
         byte[] out = new PacConverter(rep).convert("t", samplePac());
         List<PacCodec.Entry> es = PacCodec.read(out);
-        assertEquals(4, es.size(), "web removido");
+        assertEquals(5, es.size(), "web mantido (indices intactos)");
+        assertEquals(PacCodec.TYPE_WEB, es.get(4).type);
         assertEquals(PacCodec.TYPE_PTX, es.get(0).type);
         assertEquals(TextureEncoder.FMT_CLUT4, es.get(0).data[16]);
         assertEquals(TextureEncoder.FMT_8888, es.get(1).data[16]);
@@ -237,8 +238,32 @@ class ConverterTest {
         List<PacCodec.Entry> spr = PacCodec.read(es.get(3).data);
         assertEquals(PacCodec.TYPE_PTX, spr.get(0).type);
         assertArrayEquals(new byte[]{1, 0, 0, 0}, spr.get(1).data);
-        assertEquals(1, rep.warnings().size(), rep.render());
+        assertTrue(rep.render().contains("1 entradas 'web' mantidas"), rep.render());
         assertFalse(rep.hasErrors());
+    }
+
+    @Test
+    void unknownTypesAreKeptByteIdenticalAndIndicesUnchanged() throws Exception {
+        // como os .pac do mod: png, cnv, plt (texto), e PNGs com tipo vazio
+        byte[] plt = "1\r\ncommon".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+        byte[] extraPng = png(image(8, 8, 3, 9), false);
+        List<PacCodec.Entry> in = List.of(
+                new PacCodec.Entry(PacCodec.TYPE_PNG, png(image(16, 16, 4, 1), false), 11235094),
+                new PacCodec.Entry(PacCodec.TYPE_CNV, new byte[]{1, 2, 3}, 2405506),
+                new PacCodec.Entry(0x706C7400, plt, 9761276),
+                new PacCodec.Entry(0, extraPng, 3359544));
+        Report rep = new Report();
+        List<PacCodec.Entry> out = PacCodec.read(new PacConverter(rep).convert("m", PacCodec.write(in)));
+        assertEquals(4, out.size());
+        assertEquals(PacCodec.TYPE_PTX, out.get(0).type);
+        assertEquals(11235094, out.get(0).reserved);          // campo reservado preservado
+        for (int i = 1; i < 4; i++) {
+            assertEquals(in.get(i).type, out.get(i).type);
+            assertArrayEquals(in.get(i).data, out.get(i).data);
+            assertEquals(in.get(i).reserved, out.get(i).reserved);
+        }
+        String r = rep.render();
+        assertTrue(r.contains("'plt' mantidas") && r.contains("'(vazio)' mantidas"), r);
     }
 
     @Test

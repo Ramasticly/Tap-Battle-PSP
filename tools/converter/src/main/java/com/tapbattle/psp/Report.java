@@ -26,6 +26,10 @@ public final class Report {
 
     public void count(String what) { counts.merge(what, 1, Integer::sum); }
 
+    private final Map<String, Integer> kept = new TreeMap<>();
+    /** Entrada de tipo que o jogo ignora, mantida sem conversao (um aviso agrupado por tipo). */
+    public void kept(String type) { kept.merge(type, 1, Integer::sum); }
+
     public void file(String name, long in, long out) {
         bytesIn += in;
         bytesOut += out;
@@ -47,6 +51,9 @@ public final class Report {
         sb.append(String.format("Total: %d -> %d bytes%n", bytesIn, bytesOut));
         if (!counts.isEmpty()) sb.append("Entradas: ").append(counts).append('\n');
         if (!formats.isEmpty()) sb.append("Formatos de textura: ").append(formats).append('\n');
+        for (Map.Entry<String, Integer> k : kept.entrySet())
+            warnings.add(k.getValue() + " entradas '" + k.getKey() + "' mantidas sem conversao (o jogo ignora este tipo)");
+        kept.clear();
         sb.append("Avisos: ").append(warnings.size()).append('\n');
         for (String w : warnings) sb.append("  AVISO ").append(w).append('\n');
         sb.append("Erros: ").append(errors.size()).append('\n');

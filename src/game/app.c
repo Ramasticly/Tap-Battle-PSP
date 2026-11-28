@@ -14,7 +14,7 @@
 
 /* Estatisticas de desempenho (fase F): a cada STAT_FRAMES quadros uma linha no log. */
 #define STAT_FRAMES 300
-typedef struct { int64_t sum, max; int n; int64_t frame_sum, frame_max, last_end; } Stats;
+typedef struct { int64_t sum, max; int n; int64_t frame_sum, frame_max, last_end; uint32_t tris0, draws0; } Stats;
 
 static struct {
     Stats st;
@@ -85,11 +85,14 @@ void App_Frame(const InputState *in) {
     }
     A.st.last_end = now;
     if (++A.st.n >= STAT_FRAMES) {
-        LOGI("stats", "Run: media %.2f ms, pico %.2f ms | quadro: media %.2f ms, pico %.2f ms | memoria livre %lld KB | md %d",
+        LOGI("stats", "Run: media %.2f ms, pico %.2f ms | quadro: media %.2f ms, pico %.2f ms | desenho: %u lotes, %u tri/quadro | heap em uso %lld KB | md %d",
              A.st.sum / 1000.0 / A.st.n, A.st.max / 1000.0, A.st.frame_sum / 1000.0 / A.st.n, A.st.frame_max / 1000.0,
-             (long long)(plat_free_mem() / 1024), A.tm ? TCBManajer_DebugState(A.tm) : -1);
+             (unsigned)((g_gfx_draws - A.st.draws0) / A.st.n), (unsigned)((g_gfx_tris - A.st.tris0) / A.st.n),
+             (long long)(plat_heap_used() / 1024), A.tm ? TCBManajer_DebugState(A.tm) : -1);
         memset(&A.st, 0, sizeof A.st);
         A.st.last_end = now;
+        A.st.draws0 = g_gfx_draws;
+        A.st.tris0 = g_gfx_tris;
     }
 }
 

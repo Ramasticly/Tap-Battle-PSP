@@ -2,8 +2,22 @@
 #include "structs.h"
 #include <string.h>
 
-void TCB_Init(TCB *t) { memset(t, 0, sizeof *t); }
-void ObjReq_Init(ObjReq *o) { memset(o, 0, sizeof *o); }
+#include "jrt.h"
+
+void TCB_Init(TCB *t) {
+    memset(t, 0, sizeof *t);
+    t->_work = JNEW(int32_t, 24);
+}
+
+void ObjReq_Init(ObjReq *o) {
+    memset(o, 0, sizeof *o);
+    o->LinkData = JNEW(int32_t, 13);
+    o->OptData = JNEW(int32_t, 4);
+    o->Work = JNEW(int32_t, 7);
+    o->hit = JNEW(int32_t, 50);
+    o->iSpriteStatus = JNEW(int32_t, 24);
+    o->lnk = JNEW(ObjReq *, 13);
+}
 
 void GlobalWork_Init(GlobalWork *gw) {
     gw->bBackKey = false;

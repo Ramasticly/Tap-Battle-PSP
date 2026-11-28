@@ -12,7 +12,7 @@ struct TCB {                       /* TCB.java */
     int32_t iHitCount, iHitFlag, iHitStop;
     TCB *ptr;
     int32_t wFlag;
-    int32_t _work[24];
+    int32_t *_work;                  /* array Java (JLEN 24): o jogo guarda referencias a ele */
     bool act;
     int32_t lp, md;
     TCB *mother, *next;
@@ -21,17 +21,17 @@ struct TCB {                       /* TCB.java */
 };
 
 struct ObjReq {                    /* ObjReq.java */
-    int32_t LinkData[13], OptData[4], Work[7];
+    int32_t *LinkData, *OptData, *Work;     /* arrays Java (13, 4, 7) */
     int32_t acttype, ano, apt, bx, by;
-    int32_t hit[50];
+    int32_t *hit;                    /* array Java (50) */
     int32_t iActPrio, iAlpha, iAlphaAdd, iGlobalAlpha, iHitNum, iLinkNum;
     int32_t iOffsetSprXPos, iOffsetSprXSize, iOffsetSprYPos, iOffsetSprYSize;
     int32_t iRotate, iRotateAdd, iSpriteFlag;
-    int32_t iSpriteStatus[24];
+    int32_t *iSpriteStatus;          /* array Java (24) */
     int32_t iTaskPrio, iXAccel, iXSpeed, iXZoom, iXZoomAdd, iXZoomObj;
     int32_t iYAccel, iYSpeed, iYZoom, iYZoomAdd, iYZoomObj;
     int32_t img;
-    ObjReq *lnk[13];
+    ObjReq **lnk;                    /* array Java (13) */
     int32_t mpt;
     ObjReq *next;
     int32_t ox, oxAdd, oxBase, oy, oyAdd, oyBase, pal;
@@ -41,7 +41,9 @@ struct ObjReq {                    /* ObjReq.java */
     int32_t prio, se, time, timeMax, wActFlag, wObjFlag, wOptFlag, x, y, z, zoomxBase, zoomyBase;
 };
 
-void TCB_Init(TCB *t);             /* valores iniciais do construtor Java */
+/* Construtores: zeram os campos e alocam os arrays (como os inicializadores dos campos Java).
+ * Os arrays sao arrays Java (jrt.h, com JLEN): o TCBManajer copia referencias para eles. */
+void TCB_Init(TCB *t);
 void ObjReq_Init(ObjReq *o);
 
 typedef struct smapInit { int unused; } smapInit;   /* stubs.h: SMAP (servico online) */

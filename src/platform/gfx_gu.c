@@ -115,6 +115,8 @@ static void apply_state(void) {
 }
 
 void gfx_draw_triangles(const GfxVertex *v, int n) {
+    g_gfx_tris += (uint32_t)n / 3;
+    g_gfx_draws++;
     if (n < 3) return;
     apply_state();
     GfxVertex *mem = (GfxVertex *)sceGuGetMemory((int)(sizeof(GfxVertex) * n));

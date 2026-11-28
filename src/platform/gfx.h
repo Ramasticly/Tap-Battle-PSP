@@ -65,6 +65,8 @@ int  gfx_tex_height(int id);
 
 /* Desenha triangulos (n multiplo de 3) com a textura ligada (ou cor pura se id 0). */
 void gfx_draw_triangles(const GfxVertex *v, int n);
+/* Estatistica: triangulos e chamadas de desenho desde o inicio (para o log de desempenho). */
+extern uint32_t g_gfx_tris, g_gfx_draws;
 
 /* Apenas no PC: grava o quadro atual em PPM. */
 bool gfx_save_screenshot(const char *path);

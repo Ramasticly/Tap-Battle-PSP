@@ -6,6 +6,7 @@
 #include <pspiofilemgr.h>
 #include <psppower.h>
 #include <pspsysmem.h>
+#include <malloc.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -86,7 +87,12 @@ void plat_mutex_lock(PlatMutex *m) { if (m) sceKernelWaitSema(m->sema, 1, NULL);
 void plat_mutex_unlock(PlatMutex *m) { if (m) sceKernelSignalSema(m->sema, 1); }
 void plat_mutex_destroy(PlatMutex *m) { if (m) { sceKernelDeleteSema(m->sema); free(m); } }
 
-int64_t plat_free_mem(void) { return (int64_t)sceKernelTotalFreeMemSize(); }
+/* O heap do newlib reserva quase toda a RAM no inicio (PSP_HEAP_SIZE_KB(-1024)), entao a memoria
+ * livre do kernel nao diz nada; o mallinfo mostra quanto o jogo realmente usa. */
+int64_t plat_heap_used(void) {
+    struct mallinfo mi = mallinfo();
+    return (int64_t)mi.uordblks;
+}
 
 void plat_date(int *year, int *month, int *day) {
     ScePspDateTime dt;

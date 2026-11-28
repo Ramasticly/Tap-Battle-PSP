@@ -12,7 +12,9 @@ import java.util.List;
  *   <li>wav  -> bytes identicos (o jogo toca do offset 44 como 22050 Hz mono 16 bits); aviso se o
  *       cabecalho disser outra coisa</li>
  *   <li>act/bin/cnv/dac -> bytes identicos</li>
- *   <li>vid/web (Extras) e tipos desconhecidos -> removidos, com aviso</li>
+ *   <li>vid/web (Extras), plt, tipo vazio (paletas do mod) e qualquer tipo desconhecido -> bytes
+ *       identicos: o GameData original ignora esses tipos, e remove-los deslocaria o indice das
+ *       entradas seguintes (o TCBManajer tambem le .pac crus por indice)</li>
  * </ul>
  * Imagens que falham na decodificacao viram uma entrada ptx vazia (0 bytes): o runtime cria
  * textura 0 e mantem o indice, como o GameData original faz quando o PNG nao decodifica.
@@ -67,12 +69,10 @@ public final class PacConverter {
                     out.add(e);
                     report.count(e.typeName());
                     break;
-                case PacCodec.TYPE_VID:
-                case PacCodec.TYPE_WEB:
-                    report.warn(where + ": " + e.typeName() + " (Extras) removido - fora do escopo do port");
-                    break;
                 default:
-                    report.warn(where + ": tipo desconhecido '" + e.typeName() + "' removido");
+                    // vid/web/plt/vazio/desconhecido: mantido como esta (o jogo ignora)
+                    out.add(e);
+                    report.kept(e.typeName().isEmpty() ? "(vazio)" : e.typeName());
                     break;
             }
         }

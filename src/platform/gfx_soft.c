@@ -107,6 +107,8 @@ static void raster(const SV *a, const SV *b, const SV *c, const GfxTex *t) {
 }
 
 void gfx_draw_triangles(const GfxVertex *v, int n) {
+    g_gfx_tris += (uint32_t)n / 3;
+    g_gfx_draws++;
     GfxMat mvp;
     gfx_mat_mul(&mvp, &g_proj, &g_mv);
     const GfxTex *t = g_bound_tex ? &g_tex[g_bound_tex] : NULL;
