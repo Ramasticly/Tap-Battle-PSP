@@ -5,6 +5,7 @@
 #include <psprtc.h>
 #include <pspiofilemgr.h>
 #include <psppower.h>
+#include <pspsysmem.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -59,6 +60,11 @@ int64_t plat_millis(void) {
     sceRtcGetCurrentTick(&t);
     return (int64_t)((t - g_tick0) * 1000ULL / g_tick_res);
 }
+int64_t plat_micros(void) {
+    uint64_t t;
+    sceRtcGetCurrentTick(&t);
+    return (int64_t)((t - g_tick0) * 1000000ULL / g_tick_res);
+}
 void plat_sleep_ms(int ms) { if (ms > 0) sceKernelDelayThread((SceUInt)ms * 1000); }
 int plat_lifecycle_poll(void) {
     int e = g_event;
@@ -79,6 +85,8 @@ PlatMutex *plat_mutex_create(void) {
 void plat_mutex_lock(PlatMutex *m) { if (m) sceKernelWaitSema(m->sema, 1, NULL); }
 void plat_mutex_unlock(PlatMutex *m) { if (m) sceKernelSignalSema(m->sema, 1); }
 void plat_mutex_destroy(PlatMutex *m) { if (m) { sceKernelDeleteSema(m->sema); free(m); } }
+
+int64_t plat_free_mem(void) { return (int64_t)sceKernelTotalFreeMemSize(); }
 
 void plat_date(int *year, int *month, int *day) {
     ScePspDateTime dt;

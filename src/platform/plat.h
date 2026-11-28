@@ -15,6 +15,7 @@ bool plat_running(void);
 
 /* Milissegundos desde o boot (equivalente a System.currentTimeMillis para medir intervalos). */
 int64_t plat_millis(void);
+int64_t plat_micros(void);   /* para medir tempo de quadro */
 void plat_sleep_ms(int ms);
 
 /* Diretorios:
@@ -55,6 +56,9 @@ PlatMutex *plat_mutex_create(void);
 void plat_mutex_lock(PlatMutex *m);
 void plat_mutex_unlock(PlatMutex *m);
 void plat_mutex_destroy(PlatMutex *m);
+
+/* Memoria livre para alocacao, em bytes (PSP: sceKernelTotalFreeMemSize; PC: estimativa do malloc). */
+int64_t plat_free_mem(void);
 
 /* Data local (para NewsData.checkDate): ano, mes (1-12), dia. */
 void plat_date(int *year, int *month, int *day);

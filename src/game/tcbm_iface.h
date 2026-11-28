@@ -17,5 +17,7 @@ void TCBManajer_suspendBGM(TCBManajer *tm);
 void TCBManajer_resumeBGM(TCBManajer *tm, GlobalWork *gw);
 /* Gamepad virtual do jogo (campo "controller"), para os toques sinteticos do PSP. */
 Controller *TCBManajer_GetController(TCBManajer *tm);
+/* Estado para o log de depuracao: o "md" da tarefa atual (tela em que o jogo esta). */
+int TCBManajer_DebugState(TCBManajer *tm);
 
 #endif

@@ -204,6 +204,22 @@ terminar.
 - **Por que o port do colega rodava a 2 fps:** o provável não é a lógica, e sim a camada gráfica que
   emulava GL (vértices na CPU, cópia por draw, conversão de textura) e a falta de liberação de memória.
 
+## Fase E: rodar com os assets reais
+
+- **Boot offline (patch):** o caso 60 do `Game9` iria para a consulta online (82…), e sem rede o
+  original cai no 77 ("erro de rede"), que fecha o jogo com um toque. O patch em
+  `tools/tcbm2c/patches.py` marca `ConfigData[12533] = 1`, salva e vai direto ao título (693).
+  Patches substituem um `case` específico e o tradutor falha se a chave não casar exatamente uma vez.
+- **Roteiro:** `tools/test/run_game.sh <assets do APK> [quadros] [segundos]`.
+  1. converte para `build/psp_assets`;
+  2. roda no PC (ASan + acesso checado) com capturas a cada 120 quadros;
+  3. com `PPSSPP=…`, roda o EBOOT (`CHECKED=1`) com capturas a cada 2 s;
+  4. escreve `build/run_game/resumo.txt` (arquivos ausentes, exceções com a linha, estatísticas).
+- **Estatísticas:** a cada 300 quadros, `log.txt` ganha
+  `stats: Run: media/pico | quadro: media/pico | memoria livre | md` (`md` = tela atual do TCBManajer).
+- **Recompilação:** trocar `CHECKED`/`TCBM` no `make` do PSP recompila tudo
+  (marcador `.flags_psp_*`).
+
 ## Save
 
 O `save.bin` (12.906 bytes) é o `TCBManajer.ConfigData` cru. O padrão fica em `assets/` e é copiado para

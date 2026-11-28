@@ -12,3 +12,4 @@ data/
 __pycache__/
 tools/converter/target/
 psp_package/
+.flags_psp_*

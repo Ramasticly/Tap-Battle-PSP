@@ -26,6 +26,12 @@ Teste no PPSSPP sem janela (ver `docs/PLANO.md`):
 PPSSPP=/caminho/PPSSPPHeadless NAND=/caminho/ppsspp/assets ASSETS=psp_assets tools/psp/run_headless.sh
 ```
 
+Rodar o jogo com os assets do APK no PC e no PPSSPP (capturas, log e resumo em `build/run_game/`):
+
+```sh
+PPSSPP=/caminho/PPSSPPHeadless NAND=/caminho/ppsspp/assets tools/test/run_game.sh "/caminho/assets"
+```
+
 ## Assets
 
 Converta os assets com o conversor Java ([tools/converter](tools/converter/README.md)):

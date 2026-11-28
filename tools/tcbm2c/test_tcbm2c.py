@@ -26,7 +26,7 @@ def translate(body, fields=''):
         open(path, 'w').write(src)
         tr = tcbm2c.Translator(path, os.path.join(d, 'nada'))
         out = os.path.join(d, 'out')
-        ok = tr.write(out)
+        ok = tr.write(out, check_patches=False)
         if not ok:
             return None, tr.errors
         code = open(os.path.join(out, 'tcbm_gen.c')).read()
@@ -91,6 +91,18 @@ class T(unittest.TestCase):
 
     def test_string_concat_e_api(self):
         self.has('String s = "se_" + Utility.InttoString(2, a);', 'JStr_concat("se_", Utility_InttoString(2, a))')
+
+    def test_patch_substitui_so_o_case(self):
+        old = dict(tcbm2c.patches.PATCHES)
+        tcbm2c.patches.PATCHES.clear()
+        tcbm2c.patches.PATCHES[('f', 2)] = ('teste', 'b = 99;\nbreak;')
+        try:
+            c = self.has('switch (a) { case 1: b = 1; break; case 2: b = 2; break; case 3: b = 3; break; }',
+                         'case 1: ; b = 1; break;', 'case 2: ; /* PATCH', 'b = 99; break;', 'case 3: ; b = 3;')
+            self.assertNotIn('b = 2;', c)
+        finally:
+            tcbm2c.patches.PATCHES.clear()
+            tcbm2c.patches.PATCHES.update(old)
 
     def test_construcao_desconhecida_falha(self):
         c, errs = translate('Object o = new java.util.Random();')

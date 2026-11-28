@@ -10,8 +10,14 @@
 #include "../platform/gfx.h"
 #include "../platform/plat.h"
 #include <stdlib.h>
+#include <string.h>
+
+/* Estatisticas de desempenho (fase F): a cada STAT_FRAMES quadros uma linha no log. */
+#define STAT_FRAMES 300
+typedef struct { int64_t sum, max; int n; int64_t frame_sum, frame_max, last_end; } Stats;
 
 static struct {
+    Stats st;
     GlobalWork gw;
     TCBManajer *tm;
     PspInput pin;
@@ -61,10 +67,30 @@ void App_Frame(const InputState *in) {
         A.gw.iPauseWait--;
         G2D_clear();
     } else if (!A.gw.bRenderStop && !Logue_deuerro) {
+        int64_t t0 = plat_micros();
         TCBManajer_Run(A.tm, &A.gw);
+        int64_t dt = plat_micros() - t0;
+        A.st.sum += dt;
+        if (dt > A.st.max) A.st.max = dt;
         PspInput_DrawCursor(&A.pin, &A.gw);
     }
     gfx_end_frame();
+
+    /* tempo total do quadro (inclui a espera do vblank no PSP) */
+    int64_t now = plat_micros();
+    if (A.st.last_end) {
+        int64_t ft = now - A.st.last_end;
+        A.st.frame_sum += ft;
+        if (ft > A.st.frame_max) A.st.frame_max = ft;
+    }
+    A.st.last_end = now;
+    if (++A.st.n >= STAT_FRAMES) {
+        LOGI("stats", "Run: media %.2f ms, pico %.2f ms | quadro: media %.2f ms, pico %.2f ms | memoria livre %lld KB | md %d",
+             A.st.sum / 1000.0 / A.st.n, A.st.max / 1000.0, A.st.frame_sum / 1000.0 / A.st.n, A.st.frame_max / 1000.0,
+             (long long)(plat_free_mem() / 1024), A.tm ? TCBManajer_DebugState(A.tm) : -1);
+        memset(&A.st, 0, sizeof A.st);
+        A.st.last_end = now;
+    }
 }
 
 bool App_Finished(void) { return A.finished; }

@@ -229,3 +229,5 @@ void TCBManajer_resumeBGM(TCBManajer *tm, GlobalWork *gw) {
     (void)gw;
     if (!tm->viewer) SoundEffect_playBgm("bgm_00", tm->volume, true);
 }
+
+int TCBManajer_DebugState(TCBManajer *tm) { return tm->viewer ? -2 : -3; }

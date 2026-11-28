@@ -43616,31 +43616,11 @@ void TCBManajer_Game9(TCBManajer *self, GlobalWork * volatile var1, int32_t vola
         /* J26693 */
         break;
     case 60: ;
-        /* J26695 */
-        if (JAX(TCBM_ConfigData, 12533) == 0) {
-            /* J26696 */
-            JNX(TCBM_tcbNow)->md = 61;
-            /* J26697 */
-            JNX(TCBM_tcbNow)->lp = 0;
-        } else {
-            /* J26699 */
-            JNX(TCBM_tcbNow)->md = 82;
-            /* J26700 */
-            JNX(TCBM_tcbNow)->lp = 0;
-        }
-        /* J26703 */
-        var34 = TCBManajer_GetString(self, var1, 0, 7, 29);
-        /* J26704 */
-        if (var34 == NULL) {
-            /* J26705 */
-            JNX(TCBM_tcbNow)->md = 77;
-            /* J26706 */
-            JNX(TCBM_tcbNow)->lp = 0;
-        } else {
-            /* J26708 */
-            TCBM_resk = JStr_concat(TCBM_resk, var34);
-        }
-        /* J26710 */
+        /* PATCH (tools/tcbm2c/patches.py): boot offline: pula download/consulta online e vai ao titulo */
+        TCBM_ConfigData[12533] = 1;
+        TCBManajer__FILESave(self, var1);
+        TCBM_tcbNow->md = 693;
+        TCBM_tcbNow->lp = 0;
         break;
     case 61: ;
         /* J26712 */

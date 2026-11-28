@@ -46,6 +46,11 @@ int main(int argc, char **argv) {
     const char *fe = getenv("TB_FRAMES");
     int max_frames = fe ? atoi(fe) : 1;
     const char *shot = getenv("TB_SHOT");
+    /* TB_SHOT_EVERY=N: grava shot_<quadro>.ppm a cada N quadros (pasta TB_SHOT_DIR, padrao TB_DATA) */
+    const char *se = getenv("TB_SHOT_EVERY");
+    int shot_every = se ? atoi(se) : 0;
+    const char *shot_dir = getenv("TB_SHOT_DIR");
+    if (!shot_dir) shot_dir = plat_data_dir();
 #endif
     int shot_frame = read_shot_frame();
     InputState in;
@@ -60,6 +65,11 @@ int main(int argc, char **argv) {
         App_Frame(&in);
         if (frame == shot_frame) plat_debug_screenshot();
 #ifndef __PSP__
+        if (shot_every > 0 && frame % shot_every == 0) {
+            char fn[64];
+            snprintf(fn, sizeof fn, "shot_%05d.ppm", frame);
+            gfx_save_screenshot(plat_path(shot_dir, fn));
+        }
         if (frame + 1 >= max_frames) {
             if (shot) gfx_save_screenshot(shot);
             break;

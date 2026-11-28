@@ -60,3 +60,10 @@ include $(PSPSDK)/lib/build.mak
 
 # Regenerar PARAM.SFO sempre: um PARAM.SFO antigo na pasta mantinha o MEMSIZE errado.
 .PHONY: PARAM.SFO
+
+# Trocar CHECKED (ou TCBM) recompila tudo: cada configuracao tem seu arquivo-marcador.
+FLAGS_STAMP = .flags_psp_$(CHECKED)_$(TCBM)
+$(OBJS): $(FLAGS_STAMP)
+$(FLAGS_STAMP):
+	rm -f .flags_psp_*
+	touch $@

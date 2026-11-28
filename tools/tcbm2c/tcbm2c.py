@@ -26,6 +26,7 @@ from javalang.tokenizer import Operator
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import api_map  # noqa: E402
+import patches  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -293,6 +294,7 @@ class Translator:
                 if fn.endswith('.c'):
                     self.overrides[fn[:-2]] = open(os.path.join(overrides_dir, fn), encoding='utf-8').read()
         self.report = {'sleep': [], 'alloc': [], 'try': 0, 'concat': []}
+        self.patch_hits = {}
 
     # ---- erros ----
     def err(self, node, msg):
@@ -950,12 +952,22 @@ class Translator:
             labels = cs.case or []
             if not labels:
                 out.append(ind + 'default: ;')
+            patch = None
             for lab in labels:
                 if isinstance(lab, str) and lab == 'default':
                     out.append(ind + 'default: ;')
                     continue
                 v, _ = self.expr(lab)
                 out.append(ind + 'case %s: ;' % v)
+                key = (self.cur_method.split('.')[-1], int(v) if re.fullmatch(r'-?\d+', v) else v)
+                if key in patches.PATCHES:
+                    patch = key
+            if patch is not None:
+                why, code = patches.PATCHES[patch]
+                self.patch_hits[patch] = self.patch_hits.get(patch, 0) + 1
+                out.append(ind + '    /* PATCH (tools/tcbm2c/patches.py): %s */' % why)
+                out.extend(ind + '    ' + l for l in code.split('\n'))
+                continue
             for x in cs.statements:
                 self.stmt(x, out, ind + '    ')
         self.pop_scope()
@@ -1100,8 +1112,13 @@ class Translator:
         lines.append('};')
         return '\n'.join(lines)
 
-    def write(self, outdir):
+    def write(self, outdir, check_patches=True):
         classes, protos, funcs, clinit = self.generate()
+        if check_patches:
+            for key in patches.PATCHES:
+                n = self.patch_hits.get(key, 0)
+                if n != 1:
+                    self.errors.append('patch %s casou %d vezes (precisa ser exatamente 1)' % (key, n))
         if self.errors:
             return False
         os.makedirs(outdir, exist_ok=True)

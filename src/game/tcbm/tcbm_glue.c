@@ -15,3 +15,8 @@ TCBManajer *TCBManajer_New(void) {
 }
 
 Controller *TCBManajer_GetController(TCBManajer *tm) { return tm ? tm->controller : NULL; }
+
+int TCBManajer_DebugState(TCBManajer *tm) {
+    (void)tm;
+    return TCBM_tcbNow ? TCBM_tcbNow->md : -1;
+}

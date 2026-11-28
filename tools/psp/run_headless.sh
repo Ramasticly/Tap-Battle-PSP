@@ -8,6 +8,7 @@
 #   OUT      pasta de saida (padrao build/ppsspp); recebe o cartao de memoria, capturas e log.txt
 #   SHOTS    lista "segundos:arquivo,..." para --screenshot-at (padrao 2:shot.png)
 #   RUN_SECONDS tempo emulado (padrao 4)
+#   SHOT_EVERY  captura a cada N segundos emulados (alternativa a SHOTS; arquivos shot_<s>.png em OUT)
 # Opcoes extras vao direto para o PPSSPP (ex.: --press=2.5:0x4000:0.2 aperta X).
 set -e
 : "${PPSSPP:?defina PPSSPP=/caminho/PPSSPPHeadless}"
@@ -20,6 +21,13 @@ rm -rf "$GAME/data"
 mkdir -p "$GAME/assets"
 cp "$ROOT/EBOOT.PBP" "$GAME/"
 [ -n "$ASSETS" ] && cp -r "$ASSETS"/. "$GAME/assets/"
+if [ -z "$SHOTS" ] && [ -n "$SHOT_EVERY" ]; then
+  t=$SHOT_EVERY
+  while [ "$(echo "$t <= $SECONDS_RUN" | bc)" = 1 ]; do
+    SHOTS="${SHOTS:+$SHOTS,}$t:$OUT/shot_$t.png"
+    t=$(echo "$t + $SHOT_EVERY" | bc)
+  done
+fi
 SHOTS=${SHOTS:-2:$OUT/shot.png}
 set -- --memstick="$MS" --timeout-emulated="$SECONDS_RUN" --screenshot-at="$SHOTS" "$@"
 [ -n "$NAND" ] && set -- --nand="$NAND" "$@"
