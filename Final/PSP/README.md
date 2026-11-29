@@ -10,7 +10,7 @@
 
 1. Converta os assets (veja o `README.md` da pasta `Final`), por exemplo:
    ```
-   Conversor\converter.bat "C:\apk\assets" "C:\temp\tapbattle_assets"
+   Conversor\converter.bat        (pergunta a pasta do APK e o destino)
    ```
 2. Copie a pasta `PSP` daqui para a raiz do Memory Stick (junta com a `PSP` que já existe). Fica:
    ```

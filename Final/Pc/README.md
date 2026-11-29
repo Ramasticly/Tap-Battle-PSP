@@ -18,8 +18,10 @@ data/                save e log (criada sozinha)
 ```
 
 1. **Assets:** converta direto para a pasta `assets` ao lado do executável.
-   - Windows: `..\Conversor\converter.bat "C:\apk\assets" "windows\assets"`
-   - Linux: `../Conversor/converter.sh ~/apk/assets linux/assets`
+   - Windows: dois cliques em `..\Conversor\converter.bat`. Ele pergunta a pasta do APK e o
+     destino; responda `...\windows\assets`.
+   - Linux: `../Conversor/converter.sh` (pergunta as pastas) ou
+     `../Conversor/converter.sh ~/apk/assets linux/assets`.
 2. **Fonte:** copie `jpn0.pgf` para `font/`. Tem duas fontes possíveis:
    - de uma PSP: `flash0:/font/jpn0.pgf`;
    - do PPSSPP: `assets/flash0/font/jpn0.pgf` na pasta de instalação do PPSSPP.

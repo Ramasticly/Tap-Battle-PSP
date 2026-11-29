@@ -14,11 +14,20 @@ Na quantização CLUT8 (padrão) o algoritmo é o mesmo, mas as cores escolhidas
 ## Termux (Android)
 
 ```sh
-pkg install python python-numpy python-pillow ffmpeg
-termux-setup-storage            # libera o acesso a /sdcard
-cd /sdcard/Download/Conversor   # onde estiver o tb_converter.py
-python tb_converter.py /sdcard/TapBattle/assets /sdcard/TapBattle/convertido
+pkg install python python-numpy python-pillow ffmpeg   # uma vez
+termux-setup-storage                                   # uma vez: libera o acesso a /storage/emulated/0
+python /storage/emulated/0/Download/Conversor/tb_converter.py
 ```
+
+Sem argumentos, o script pergunta, nesta ordem:
+1. a pasta de origem;
+2. a de destino (padrão: a pasta `assets` do jogo, quando a origem é `.../assets/assets`);
+3. a qualidade (1 = CLUT8, 2 = 8888);
+4. o arquivo do relatório;
+5. a confirmação.
+
+Enter aceita o valor entre colchetes. Destino igual à origem é recusado, para não sobrescrever os
+originais.
 
 - **numpy** é obrigatório.
 - **Pillow** é opcional: decodifica PNG mais rápido. Sem ele, um decodificador próprio dá o mesmo
@@ -26,7 +35,7 @@ python tb_converter.py /sdcard/TapBattle/assets /sdcard/TapBattle/convertido
 - **ffmpeg** é opcional: converte os efeitos `se_NN.ogg` para WAV, como o Java. Sem ele o `.ogg` é
   copiado e o jogo decodifica sozinho ao carregar, só um pouco mais devagar.
 
-Depois copie o conteúdo de `convertido/` para:
+Se o destino não for a pasta do jogo, copie o conteúdo dele para:
 - PSP: `PSP/GAME/TapBattle/assets/`;
 - PC: `assets/` ao lado do executável.
 
@@ -34,10 +43,15 @@ Depois copie o conteúdo de `convertido/` para:
 
 ```sh
 pip install numpy pillow
-python tb_converter.py "C:\apk\assets" "C:\saida"
+python tb_converter.py                                   # pergunta as pastas
+python tb_converter.py "C:\apk\assets" "C:\saida"        # ou direto, sem perguntas
 ```
 
-## Opções
+## Opções (linha de comando)
+
+Com argumentos o script não pergunta nada (útil em scripts):
+`python tb_converter.py <origem> <destino> [opções]`. Os colchetes indicam o que é opcional; não se
+digitam.
 
 | Opção | |
 |---|---|

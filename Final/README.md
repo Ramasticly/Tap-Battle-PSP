@@ -20,9 +20,13 @@ Final/
 2. **Pegue a pasta `assets` do jogo:** abra o APK como zip (7-Zip, WinRAR...) e extraia a pasta
    `assets/`. Ela tem os `.pac`, `bgm_XX.ogg`, `se_XX.ogg`, `save.bin`, `mk.bin`, `loading.png`...
    Pastas de pack extraídas pelo Compiler também servem: o conversor compila e empacota.
-3. **Converta** para a pasta `assets` do destino:
-   - Windows: `Conversor\converter.bat "C:\caminho\do\apk\assets" "Pc\windows\assets"`
-   - Linux: `Conversor/converter.sh ~/apk/assets Pc/linux/assets`
+3. **Converta** para a pasta `assets` do destino. Rode o script **sem nada**: ele pergunta a pasta
+   de origem e a de destino. No Windows dá para dar dois cliques no `converter.bat`.
+   - Windows: `Conversor\converter.bat`
+   - Linux: `Conversor/converter.sh`
+
+   Quem preferir pode passar tudo direto:
+   `converter.bat "C:\caminho\do\apk\assets" "Pc\windows\assets"`.
    - PSP: converta para uma pasta qualquer e copie para `PSP/GAME/TapBattle/assets` no Memory Stick
      (veja PSP/README.md).
 
@@ -32,14 +36,35 @@ Final/
 
 ## Converter no celular (Termux)
 
+Uma vez só:
+
 ```sh
 pkg install python python-numpy python-pillow ffmpeg
 termux-setup-storage
-python /sdcard/Download/Conversor/tb_converter.py /sdcard/TapBattle/assets /sdcard/TapBattle/convertido
 ```
 
-O resultado é o mesmo do conversor Java. Depois copie a pasta `convertido` para o Memory Stick do
-PSP (ou para o PC) como `assets`, como no passo 3. O `ffmpeg` e o Pillow são opcionais (veja
+Depois, para converter, basta isto. O script pergunta o resto:
+
+```sh
+python /storage/emulated/0/Download/Conversor/tb_converter.py
+```
+
+```
+Pasta com os assets originais (do APK): /storage/emulated/0/PSP/GAME/TapBattle/assets/assets
+Pasta de destino [/storage/emulated/0/PSP/GAME/TapBattle/assets]:          <- Enter aceita
+Qualidade das texturas: 1 = CLUT8, recomendado para PSP | 2 = 8888, sem perda [1]:
+Arquivo do relatorio [.../assets/relatorio_conversao.txt]:
+Converter agora? (S/n) [S]:
+```
+
+- Os valores entre colchetes são o padrão: Enter aceita.
+- Se a origem for `.../assets/assets` (os originais dentro da pasta do jogo), o destino padrão já é
+  a pasta `assets` do jogo.
+- O script recusa destino igual à origem, para não sobrescrever os originais.
+- Depois de conferir que o jogo roda, a subpasta `assets/assets` com os originais pode ser apagada:
+  o jogo a ignora, mas ela ocupa espaço.
+
+O resultado é o mesmo do conversor Java. O `ffmpeg` e o Pillow são opcionais (veja
 `tools/converter_py/README.md`). Pastas de pack extraídas do Compiler só o conversor Java compila;
 o Python usa os `.pac`.
 

@@ -76,6 +76,18 @@ public final class PspConverter {
         int sources = (in != null ? 1 : 0) + (pack != null ? 1 : 0) + (pac != null ? 1 : 0);
         if (outDir == null || sources != 1) { usage(); System.exit(2); return; }
 
+        String src = in != null ? in : pack;
+        if (src != null) {
+            try {
+                if (new File(src).getCanonicalFile().equals(new File(outDir).getCanonicalFile())) {
+                    System.err.println("ERRO: o destino nao pode ser a propria pasta de origem (os originais seriam sobrescritos).");
+                    System.exit(2);
+                    return;
+                }
+            } catch (IOException e) {
+                // segue: o erro real (pasta inexistente etc.) aparece na conversao
+            }
+        }
         PspConverter c = new PspConverter(new File(outDir));
         c.preferPac = preferPac;
         c.report.setVerbose(verbose);

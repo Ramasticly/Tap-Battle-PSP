@@ -190,11 +190,39 @@ def test_quantize():
     check(pal[0] == 0, "cor 0 transparente exata no indice 0")
 
 
+def test_interactive_and_guard():
+    import builtins
+    d = tempfile.mkdtemp()
+    try:
+        src = os.path.join(d, "TapBattle", "assets", "assets")
+        os.makedirs(src)
+        a = np.full((8, 8, 4), 200, np.uint8)
+        T.pac_write  # noqa
+        open(os.path.join(src, "x.pac"), "wb").write(T.pac_write([[T.TYPE_PNG, pil_png(__import__("PIL.Image", fromlist=["Image"]).fromarray(a, "RGBA")), 0]]))
+        answers = iter(["/nao/existe", " '" + src + "' ", "", "9", "2", "", "s"])
+        saved = builtins.input
+        builtins.input = lambda prompt="": next(answers)
+        try:
+            code = T.main([])
+        finally:
+            builtins.input = saved
+        dest = os.path.dirname(src)
+        check(code == 0, "interativo termina com 0")
+        check(os.path.isfile(os.path.join(dest, "x.pac")), "interativo: destino padrao = pasta de cima de assets/assets")
+        check(T.pac_read(open(os.path.join(dest, "x.pac"), "rb").read())[0][0] == T.TYPE_PTX, "interativo converteu")
+        before = open(os.path.join(src, "x.pac"), "rb").read()
+        check(T.main([src, src + "/"]) == 2, "mesma pasta -> codigo 2")
+        check(open(os.path.join(src, "x.pac"), "rb").read() == before, "mesma pasta: original intacto")
+    finally:
+        shutil.rmtree(d)
+
+
 if __name__ == "__main__":
     jar = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "converter", "target", "tb-converter.jar")
     imgs = gen_images()
     test_decoder_vs_pillow(imgs)
     test_java_equivalence(imgs, jar)
     test_quantize()
+    test_interactive_and_guard()
     print("%d falha(s)" % fails if fails else "OK: todos os testes do conversor Python passaram")
     sys.exit(1 if fails else 0)

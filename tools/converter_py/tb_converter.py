@@ -5,6 +5,8 @@ Mesmo resultado do conversor Java (tools/converter): .pac com png -> ptx (PTX1/P
 bordas transparentes, CLUT4/CLUT8 exatas ou CLUT8 quantizado), o resto dos .pac byte a byte.
 
 Uso:
+    python tb_converter.py          (sem nada: o script pergunta as pastas e as opcoes)
+  ou, direto na linha de comando (os colchetes sao opcionais, nao se digitam):
     python tb_converter.py <pasta assets do APK> <pasta destino> [--tex clut8|8888] [--report r.txt]
     python tb_converter.py --pac arquivo.pac <pasta destino>
 
@@ -747,8 +749,105 @@ class Converter:
                 self.report.warnings.append(n + ": ignorado (tipo nao usado pelo port)")
 
 
+def same_dir(a, b):
+    return os.path.realpath(a) == os.path.realpath(b)
+
+
+def run(inp, out, quantize_on=True, report=None, verbose=False, pac=None):
+    """Converte e grava o relatorio. Retorna o codigo de saida (0 ok, 1 erros, 2 uso)."""
+    if inp and same_dir(inp, out):
+        print("ERRO: o destino nao pode ser a propria pasta de origem (os originais seriam sobrescritos).")
+        print("      Use outra pasta, por exemplo a pasta acima: " + os.path.dirname(os.path.realpath(inp)))
+        return 2
+    os.makedirs(out, exist_ok=True)
+    c = Converter(out, quantize_on, verbose)
+    if pac:
+        c.convert_pac_file(pac)
+    else:
+        c.convert_dir(inp)
+    text = c.report.render()
+    rp = report or os.path.join(out, "relatorio_conversao.txt")
+    with open(rp, "w", encoding="utf-8") as f:
+        f.write(text)
+    print(text[text.find("Total:"):])
+    print("Relatorio completo em: " + rp)
+    return 1 if c.report.errors else 0
+
+
+def clean_path(s):
+    """Caminho digitado/colado: tira espacos e aspas das pontas, expande ~."""
+    s = s.strip().strip('"').strip("'").strip()
+    return os.path.expanduser(s) if s else s
+
+
+def ask(prompt, default=None):
+    full = prompt + (" [%s]" % default if default else "") + ": "
+    v = input(full).strip()
+    return v if v else (default or "")
+
+
+def default_out(inp):
+    r = os.path.realpath(inp)
+    parent = os.path.dirname(r)
+    # layout assets/assets (originais dentro da pasta do jogo): converte para a pasta de cima
+    if os.path.basename(r).lower() == "assets" and os.path.basename(parent).lower() == "assets":
+        return parent
+    return r.rstrip("/\\") + "_convertido"
+
+
+def interactive():
+    print("== Conversor Tap Battle (assets do APK -> PSP/PC) ==")
+    print("Enter aceita o valor entre colchetes. Ctrl+C cancela.\n")
+    while True:
+        inp = clean_path(ask("Pasta com os assets originais (do APK)"))
+        if not inp:
+            continue
+        if not os.path.isdir(inp):
+            print("  pasta nao encontrada: " + inp)
+            continue
+        if not any(n.lower().endswith(".pac") for n in os.listdir(inp)):
+            print("  essa pasta nao tem nenhum arquivo .pac; confira o caminho")
+            continue
+        break
+    while True:
+        out = clean_path(ask("Pasta de destino", default_out(inp)))
+        if same_dir(inp, out):
+            print("  o destino nao pode ser a propria pasta de origem (sobrescreveria os originais)")
+            continue
+        break
+    while True:
+        q = ask("Qualidade das texturas: 1 = CLUT8, recomendado para PSP | 2 = 8888, sem perda (4x mais memoria)", "1")
+        if q in ("1", "2"):
+            break
+        print("  responda 1 ou 2")
+    rp = clean_path(ask("Arquivo do relatorio", os.path.join(out, "relatorio_conversao.txt")))
+    print("\nOrigem:  " + inp + "\nDestino: " + out + "\nTexturas: " + ("CLUT8" if q == "1" else "8888"))
+    if ask("Converter agora? (S/n)", "S").lower() not in ("s", "sim", "y", "yes"):
+        print("cancelado")
+        return 0
+    print()
+    code = run(inp, out, q == "1", rp)
+    if code == 0:
+        print("\nPronto. Copie o conteudo do destino para a pasta assets do jogo (se ja nao for ela).")
+    return code
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Conversor de assets Tap Battle -> port PSP/PC (Python).")
+    args = sys.argv[1:] if argv is None else argv
+    if not args:   # sem argumentos: pergunta tudo no terminal
+        try:
+            code = interactive()
+        except (KeyboardInterrupt, EOFError):
+            print("\ncancelado")
+            return 1
+        try:
+            if sys.stdin.isatty():
+                input("\nAperte Enter para sair.")
+        except (KeyboardInterrupt, EOFError):
+            pass
+        return code
+    ap = argparse.ArgumentParser(description="Conversor de assets Tap Battle -> port PSP/PC (Python). "
+                                             "Sem argumentos, pergunta tudo no terminal.")
     ap.add_argument("entrada", nargs="?", help="pasta assets do APK (ou use --pac)")
     ap.add_argument("saida", nargs="?", help="pasta destino")
     ap.add_argument("--in", dest="inp", help="pasta assets (mesmo que o 1o argumento)")
@@ -758,25 +857,13 @@ def main(argv=None):
                     help="imagens com mais de 256 cores: CLUT8 quantizado (padrao) ou 8888 sem perda")
     ap.add_argument("--report", help="grava o relatorio neste arquivo (padrao: <destino>/relatorio_conversao.txt)")
     ap.add_argument("--verbose", action="store_true")
-    a = ap.parse_args(argv)
+    a = ap.parse_args(args)
     out = a.out or (a.saida if a.pac is None else a.entrada)
     inp = a.inp or (a.entrada if a.pac is None else None)
     if not out or (not inp and not a.pac):
         ap.print_help()
         return 2
-    os.makedirs(out, exist_ok=True)
-    c = Converter(out, a.tex == "clut8", a.verbose)
-    if a.pac:
-        c.convert_pac_file(a.pac)
-    else:
-        c.convert_dir(inp)
-    text = c.report.render()
-    rp = a.report or os.path.join(out, "relatorio_conversao.txt")
-    with open(rp, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(text[text.find("Total:"):])
-    print("Relatorio completo em: " + rp)
-    return 1 if c.report.errors else 0
+    return run(inp, out, a.tex == "clut8", a.report, a.verbose, a.pac)
 
 
 if __name__ == "__main__":
