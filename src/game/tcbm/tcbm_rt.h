@@ -26,17 +26,23 @@
  * JAX/JAXN/JNX: checados so com TCBM_CHECKED_ALL (depuracao no PC); no PSP viram acesso direto. */
 /* As mensagens levam a linha do tcbm_gen.c; cada comando gerado tem a linha do Java em comentario. */
 void jthrow_at(const char *what, int line) __attribute__((noreturn));
+void jthrow_idx(int32_t i, int32_t len, int line) __attribute__((noreturn));
 static inline int32_t jchk_idx(const void *a, int32_t i, int32_t len, int line) {
     if (!a) jthrow_at("NullPointerException (array)", line);
-    if ((uint32_t)i >= (uint32_t)len) jthrow_at("ArrayIndexOutOfBoundsException", line);
+    if ((uint32_t)i >= (uint32_t)len) jthrow_idx(i, len, line);
     return i;
 }
 static inline void *jchk_nn(const void *p, int line) {
     if (!p) jthrow_at("NullPointerException", line);
     return (void *)p;
 }
-#define JAT(a, i) ((a)[jchk_idx((a), (i), JLEN(a), __LINE__)])
-#define JATN(a, i, n) ((a)[jchk_idx((a), (i), (n), __LINE__)])
+/* 'a' e 'i' sao avaliados UMA vez (statement expression do GCC): no Java, em
+ * TaskMake(...)._work[0] = x a chamada acontece uma vez so. Uma macro que repetia 'a' chamava
+ * _TaskMake tres vezes e criava tarefas fantasmas (bug visto na batalha, tarefa 936). */
+#define JAT(a, i) (*({ __typeof__(&(a)[0]) _ja = (a); int32_t _ji = (i); \
+                       &_ja[jchk_idx(_ja, _ji, JLEN(_ja), __LINE__)]; }))
+#define JATN(a, i, n) (*({ __typeof__(&(a)[0]) _ja = (a); int32_t _ji = (i); \
+                           &_ja[jchk_idx(_ja, _ji, (n), __LINE__)]; }))
 #define JNN(p) ((__typeof__(p))jchk_nn((p), __LINE__))
 #ifdef TCBM_CHECKED_ALL
 #define JAX(a, i) JAT(a, i)

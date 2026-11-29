@@ -36,7 +36,7 @@ int main(void) {
 
     /* loading.png -> loading.ptx */
     int8_t *ld = Utility_readDataRaw("loading.png");
-    CHECK(ld && JLEN(ld) > 32 && memcmp(ld, "PTX1", 4) == 0);
+    CHECK(ld && JLEN(ld) > 32 && memcmp(ld, "PTX", 3) == 0);
     if (ld) {
         int id = Texture_loadEncoded((const uint8_t *)ld, JLEN(ld), true);
         CHECK(id != 0 && gfx_tex_width(id) == 200 && gfx_tex_height(id) == 120);
@@ -91,6 +91,18 @@ int main(void) {
         CHECK(u && strcmp(u, "ABC") == 0);
         free(u);
         CHECK(JStr_fromBytes(abc, 0, 5, "EUC-JP") == NULL);
+        /* desvio proposital: UTF-8 valido pedido como Shift_JIS (charf do mod) sai como UTF-8 */
+        const char *utf = "\xe6\x9c\xac\xe6\xb0\x97\xe3\x81\xa7\xe3\x81\x93\xe3\x81\x84\xe3\x82\x88";
+        int8_t pad[24] = {0};
+        memcpy(pad, utf, strlen(utf));
+        u = JStr_fromBytes(pad, 0, (int32_t)strlen(utf), "Shift_JIS");
+        CHECK(u && strcmp(u, utf) == 0);
+        free(u);
+        /* Shift_JIS de verdade continua Shift_JIS: "ab" + 0x82A0 (hiragana a) */
+        int8_t sj[] = { 'a', 'b', (int8_t)0x82, (int8_t)0xA0 };
+        u = JStr_fromBytes(sj, 0, 4, "Shift_JIS");
+        CHECK(u && strcmp(u, "ab\xe3\x81\x82") == 0);
+        free(u);
     }
 
     printf(fails ? "%d falha(s)\n" : "OK: todos os testes passaram\n", fails);

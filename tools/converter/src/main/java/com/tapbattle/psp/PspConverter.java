@@ -23,6 +23,7 @@ import java.util.Locale;
  *
  * <pre>
  * java -jar tb-converter.jar --in &lt;pasta de assets&gt; --out &lt;pasta PSP&gt; [--report r.txt] [--prefer-pac] [--verbose]
+ *     [--tex clut8|8888]
  * java -jar tb-converter.jar --pack &lt;pasta de um pack extraido&gt; --out &lt;pasta PSP&gt;
  * java -jar tb-converter.jar --pac &lt;arquivo.pac&gt; --out &lt;pasta PSP&gt;
  * </pre>
@@ -60,6 +61,14 @@ public final class PspConverter {
                 case "--report": reportPath = arg(args, ++i); break;
                 case "--prefer-pac": preferPac = true; break;
                 case "--verbose": verbose = true; break;
+                case "--tex": {
+                    String t = arg(args, ++i);
+                    if (!"clut8".equals(t) && !"8888".equals(t)) {
+                        System.err.println("--tex deve ser clut8 ou 8888"); usage(); System.exit(2); return;
+                    }
+                    TextureEncoder.setQuantize("clut8".equals(t));
+                    break;
+                }
                 case "-h": case "--help": usage(); System.exit(0); return;
                 default: System.err.println("argumento desconhecido: " + a); usage(); System.exit(2); return;
             }
@@ -98,6 +107,7 @@ public final class PspConverter {
     private static void usage() {
         System.err.println("Uso:\n"
                 + "  java -jar tb-converter.jar --in <pasta de assets> --out <pasta PSP> [--report r.txt] [--prefer-pac] [--verbose]\n"
+                + "      [--tex clut8|8888]  imagens com mais de 256 cores: CLUT8 quantizado (padrao) ou 8888\n"
                 + "  java -jar tb-converter.jar --pack <pasta de um pack extraido> --out <pasta PSP>\n"
                 + "  java -jar tb-converter.jar --pac <arquivo.pac> --out <pasta PSP>");
     }

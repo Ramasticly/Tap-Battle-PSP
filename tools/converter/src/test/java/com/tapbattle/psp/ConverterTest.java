@@ -67,7 +67,7 @@ class ConverterTest {
         int bits = fmt == 0 ? 32 : fmt == 1 ? 8 : 4;
         int row = pw * bits / 8, xb = x * bits / 8;
         int off = swz != 0 ? (y / 8) * row * 8 + (xb / 16) * 128 + (y % 8) * 16 + (xb % 16) : y * row + xb;
-        off += TextureEncoder.HEADER;
+        off += ptx[3] == '2' ? TextureEncoder.HEADER2 : TextureEncoder.HEADER;
         int b = ptx[off] & 0xFF;
         switch (fmt) {
             case 1: return PacCodec.s32(ptx, clutOff + b * 4);
@@ -132,6 +132,8 @@ class ConverterTest {
     void formatChoiceIsLosslessAndTexelsMatch() {
         int[][] cases = {{20, 12, 10}, {33, 17, 200}, {50, 40, 2000}};   // w, h, cores
         int[] expectFmt = {TextureEncoder.FMT_CLUT4, TextureEncoder.FMT_CLUT8, TextureEncoder.FMT_8888};
+        TextureEncoder.setQuantize(false);   // o caso de 2000 cores so e sem perda em 8888
+        try {
         for (int k = 0; k < cases.length; k++) {
             BufferedImage img = image(cases[k][0], cases[k][1], cases[k][2], k);
             byte[] rgba = rgbaOf(img);
@@ -141,12 +143,82 @@ class ConverterTest {
             else assertEquals(expectFmt[k], r.fmt);
             for (int y = 0; y < r.sh; y++)
                 for (int x = 0; x < r.sw; x++)
-                    assertEquals(abgr(pm, y * r.w + x), texel(r.blob, x, y), "caso " + k + " (" + x + "," + y + ")");
+                    assertEquals(abgr(pm, (y + r.cy) * r.w + x + r.cx), texel(r.blob, x, y), "caso " + k + " (" + x + "," + y + ")");
             // preenchimento transparente
             if (r.pw > r.sw) assertEquals(0, texel(r.blob, r.sw, 0));
             if (r.ph > r.sh) assertEquals(0, texel(r.blob, 0, r.sh));
             assertEquals(0, r.blob.length % 16, "blob alinhado");
+            assertTrue(r.lossless());
         }
+        } finally {
+            TextureEncoder.setQuantize(true);
+        }
+    }
+
+    @Test
+    void transparentBordersAreCroppedWithMargin() {
+        // 64x48 transparente com um bloco opaco em (20..29, 10..14)
+        int w = 64, h = 48;
+        byte[] rgba = new byte[w * h * 4];
+        for (int y = 10; y < 15; y++)
+            for (int x = 20; x < 30; x++) {
+                int p = (y * w + x) * 4;
+                rgba[p] = (byte) (x * 7); rgba[p + 1] = (byte) (y * 9); rgba[p + 2] = 77; rgba[p + 3] = (byte) 255;
+            }
+        TextureEncoder.Result r = TextureEncoder.encode(w, h, rgba);
+        assertTrue(r.cropped());
+        assertEquals('2', r.blob[3]);
+        assertEquals(19, r.cx); assertEquals(9, r.cy);       // 1 px de margem
+        assertEquals(12, r.cw); assertEquals(7, r.ch);
+        assertEquals(r.cw, r.sw); assertEquals(r.ch, r.sh);
+        assertEquals(19, PacCodec.u16(r.blob, 32)); assertEquals(9, PacCodec.u16(r.blob, 34));
+        assertEquals(12, PacCodec.u16(r.blob, 36)); assertEquals(7, PacCodec.u16(r.blob, 38));
+        // margem transparente e conteudo no lugar certo
+        assertEquals(0, texel(r.blob, 0, 0));
+        assertEquals(0, texel(r.blob, r.sw - 1, r.sh - 1));
+        assertEquals(abgr(TextureEncoder.premultiply(rgba), 10 * w + 20), texel(r.blob, 1, 1));
+        assertEquals(abgr(TextureEncoder.premultiply(rgba), 14 * w + 29), texel(r.blob, 10, 5));
+        // encostado na borda: sem margem daquele lado; imagem toda opaca: sem recorte (PTX1)
+        byte[] full = new byte[8 * 8 * 4];
+        Arrays.fill(full, (byte) 255);
+        TextureEncoder.Result f = TextureEncoder.encode(8, 8, full);
+        assertFalse(f.cropped());
+        assertEquals('1', f.blob[3]);
+        // toda transparente: 1x1
+        TextureEncoder.Result e = TextureEncoder.encode(32, 32, new byte[32 * 32 * 4]);
+        assertEquals(1, e.cw); assertEquals(1, e.ch);
+        assertEquals(0, texel(e.blob, 0, 0));
+    }
+
+    @Test
+    void manyColorsAreQuantizedToClut8WithLowError() {
+        // degrade suave RGBA com borda semi-transparente: > 256 cores
+        int w = 128, h = 128;
+        byte[] rgba = new byte[w * h * 4];
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                int p = (y * w + x) * 4;
+                rgba[p] = (byte) (x * 2); rgba[p + 1] = (byte) (y * 2); rgba[p + 2] = (byte) ((x + y) & 255);
+                rgba[p + 3] = (byte) (x < 8 ? x * 32 : 255);
+            }
+        TextureEncoder.Result r = TextureEncoder.encode(w, h, rgba);
+        assertEquals(TextureEncoder.FMT_CLUT8, r.fmt);
+        assertFalse(r.lossless());
+        assertTrue(r.psnr > 32, "PSNR " + r.psnr);
+        assertTrue(r.colors <= 256);
+        // a cor 0 (transparente) existe na paleta e o preenchimento usa ela
+        assertEquals(0, texel(r.blob, r.sw, 0) | (r.pw > r.sw ? 0 : 0));
+        // erro por texel limitado
+        byte[] pm = TextureEncoder.premultiply(rgba);
+        int worst = 0;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                int a = abgr(pm, y * w + x), b = texel(r.blob, x, y);
+                for (int q = 0; q < 4; q++) worst = Math.max(worst, Math.abs(((a >>> (8 * q)) & 255) - ((b >>> (8 * q)) & 255)));
+            }
+        assertTrue(worst < 40, "pior erro por canal " + worst);
+        // texel opaco continua opaco
+        assertEquals(255, texel(r.blob, 100, 100) >>> 24);
     }
 
     @Test
@@ -233,7 +305,7 @@ class ConverterTest {
         assertEquals(PacCodec.TYPE_WEB, es.get(4).type);
         assertEquals(PacCodec.TYPE_PTX, es.get(0).type);
         assertEquals(TextureEncoder.FMT_CLUT4, es.get(0).data[16]);
-        assertEquals(TextureEncoder.FMT_8888, es.get(1).data[16]);
+        assertEquals(TextureEncoder.FMT_CLUT8, es.get(1).data[16]);   // 5000 cores: quantizada (padrao)
         assertEquals(PacCodec.TYPE_WAV, es.get(2).type);
         List<PacCodec.Entry> spr = PacCodec.read(es.get(3).data);
         assertEquals(PacCodec.TYPE_PTX, spr.get(0).type);

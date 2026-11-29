@@ -22,7 +22,10 @@ static inline void *jarr_new(size_t elem, int32_t n) {
 }
 static inline void jarr_free(void *p) { if (p) free((JArrHdr *)p - 1); }
 #define JNEW(T, n) ((T *)jarr_new(sizeof(T), (int32_t)(n)))
-#define JLEN(p) ((p) ? ((const JArrHdr *)(p))[-1].len : 0)
+/* Funcao (nao macro): o argumento pode ter efeito colateral (ex.: JLEN(GetData())) e deve ser
+ * avaliado uma vez so, como no Java. */
+static inline int32_t jarr_len(const void *p) { return p ? ((const JArrHdr *)p)[-1].len : 0; }
+#define JLEN(p) jarr_len(p)
 /* Libera e zera (equivale a "x = null" quando x era o unico dono). */
 #define JFREE(p) do { jarr_free(p); (p) = NULL; } while (0)
 

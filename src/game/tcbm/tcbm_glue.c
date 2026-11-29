@@ -29,3 +29,4 @@ int TCBManajer_DebugState(TCBManajer *tm) {
          TCBM_bDrawLoading, tm ? (int)tm->iObjNum : -1, buf);
     return TCBM_tcbHead && TCBM_tcbHead->next ? TCBM_tcbHead->next->md : -1;
 }
+

@@ -48,7 +48,7 @@ void gfx_blend(int src, int dst);
 
 /* Texturas: ids inteiros como no GL (0 = nenhuma). */
 int  gfx_tex_create_rgba(int w, int h, const uint8_t *rgba, bool linear);
-/* Formatos de textura prontos (PTX1, gerados pelo conversor de assets). */
+/* Formatos de textura prontos (PTX1/PTX2, gerados pelo conversor de assets). */
 #define GFX_FMT_8888  0
 #define GFX_FMT_CLUT8 1
 #define GFX_FMT_CLUT4 2
@@ -56,6 +56,11 @@ int  gfx_tex_create_rgba(int w, int h, const uint8_t *rgba, bool linear);
  * sw/sh = tamanho armazenado, pw/ph = buffer (potencia de 2). clut = paleta ABGR (ou NULL). */
 int  gfx_tex_create_raw(int w, int h, int sw, int sh, int pw, int ph, int fmt, bool swizzled,
                         const void *pixels, size_t size, const uint32_t *clut, int clut_colors, bool linear);
+/* Textura que guarda so uma area (cx,cy,cw,ch) da imagem original w x h (PTX2): ajusta escala e
+ * deslocamento de UV para o jogo continuar usando UV relativo a imagem inteira. */
+void gfx_tex_set_crop(int id, int cx, int cy, int cw, int ch);
+/* Bytes de textura em uso (pixels + paletas), para o log. */
+size_t gfx_tex_bytes(void);
 void gfx_tex_delete(int id);
 void gfx_tex_bind(int id);           /* 0 = sem textura */
 /* Atualiza todos os pixels de uma textura ja criada com o mesmo tamanho (texSubImage2D). */

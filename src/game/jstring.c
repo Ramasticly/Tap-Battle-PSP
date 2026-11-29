@@ -3,6 +3,7 @@
 #include "../platform/plat.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include <strings.h>
 
 extern const uint16_t g_sjis_single[256];
@@ -81,11 +82,42 @@ static char *from_utf8(const uint8_t *p, int32_t n) {
     return out;
 }
 
+/* UTF-8 estrito (sem sobrelongos/surrogates) e com pelo menos 2 sequencias multibyte (uma so
+ * aparece por acaso em Shift_JIS curto, ex.: DF 93). */
+static bool looks_utf8(const uint8_t *p, int32_t n) {
+    int multi = 0;
+    for (int32_t i = 0; i < n;) {
+        uint8_t b = p[i];
+        if (b < 0x80) { i++; continue; }
+        int need;
+        uint8_t lo = 0x80, hi = 0xBF;
+        if (b >= 0xC2 && b <= 0xDF) need = 1;
+        else if (b >= 0xE0 && b <= 0xEF) { need = 2; if (b == 0xE0) lo = 0xA0; if (b == 0xED) hi = 0x9F; }
+        else if (b >= 0xF0 && b <= 0xF4) { need = 3; if (b == 0xF0) lo = 0x90; if (b == 0xF4) hi = 0x8F; }
+        else return false;
+        for (int k = 1; k <= need; k++) {
+            if (i + k >= n) return false;
+            uint8_t c = p[i + k];
+            if (c < (k == 1 ? lo : 0x80) || c > (k == 1 ? hi : 0xBF)) return false;
+        }
+        multi++;
+        i += need + 1;
+    }
+    return multi >= 2;
+}
+
 char *JStr_fromBytes(const int8_t *b, int32_t off, int32_t len, const char *charset) {
     if (!b || off < 0 || len < 0) return NULL;
     const uint8_t *p = (const uint8_t *)b + off;
     if (!charset) charset = "utf-8";
-    if (strcasecmp(charset, "Shift_JIS") == 0) return from_sjis(p, len);
+    if (strcasecmp(charset, "Shift_JIS") == 0) {
+        /* Desvio do Java, de proposito: os .pac gerados pelo Compiler do mod gravam o texto dos
+         * personagens (charf) em UTF-8, mas o codigo decodifica como Shift_JIS e sairia ilegivel.
+         * Texto japones em Shift_JIS quase nunca forma UTF-8 valido; entao, se os bytes sao UTF-8
+         * valido com algum caractere nao-ASCII, decodifica como UTF-8. */
+        if (looks_utf8(p, len)) return from_utf8(p, len);
+        return from_sjis(p, len);
+    }
     if (strcasecmp(charset, "utf-8") == 0) return from_utf8(p, len);
     LOGI("JStr", "charset nao suportado: %s", charset);
     return NULL;

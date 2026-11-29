@@ -58,27 +58,36 @@ Dentro dos `.pac`:
 | `spr` | Mesmo mini-`.pac`, com `png` → `ptx` |
 | `wav` | **Bytes idênticos.** O jogo toca do byte 44 em diante como 22050 Hz, mono, 16 bits, ignorando o cabeçalho. O relatório avisa quando o cabeçalho diz outra coisa. |
 | `act` `bin` `cnv` `dac` | Bytes idênticos |
-| `vid` `web` (Extras) e tipos desconhecidos | Removidos, com aviso (fora do escopo) |
+| `vid` `web` (Extras) e tipos desconhecidos (vazio, `plt`) | **Bytes idênticos**: o jogo os ignora, e manter a entrada preserva o índice das seguintes. Um aviso agrupado por tipo |
 
-## Formato `ptx` (PTX1)
+## Formato `ptx` (PTX1 / PTX2)
 
-Little-endian, cabeçalho de 32 bytes:
+Little-endian, cabeçalho de 32 bytes (PTX1) ou 40 bytes (PTX2, com recorte):
 
 | Offset | Tamanho | Campo |
 |---|---|---|
-| 0 | 4 | `"PTX1"` |
+| 0 | 4 | `"PTX1"` ou `"PTX2"` |
 | 4 | 2+2 | `w`, `h`: tamanho original (o jogo calcula UV com ele) |
-| 8 | 2+2 | `sw`, `sh`: tamanho armazenado (≤ 512; menor que o original se a imagem foi reduzida) |
+| 8 | 2+2 | `sw`, `sh`: tamanho armazenado da área recortada (≤ 512; menor se foi reduzida) |
 | 12 | 2+2 | `pw`, `ph`: buffer em potência de 2 |
 | 16 | 1 | formato: `0` = ABGR8888, `1` = CLUT8, `2` = CLUT4 |
 | 17 | 1 | swizzle (`1` = blocos de 16 bytes × 8 linhas, layout rápido do GU) |
 | 20 | 4 | tamanho dos pixels |
 | 24 | 4 | offset da paleta (ABGR8888, alinhada em 16) |
 | 28 | 4 | número de cores da paleta (256, 16 ou 0) |
-| 32 | … | pixels; depois a paleta |
+| 32 | 2+2 | só PTX2: `cx`, `cy` = canto da área recortada, em pixels da imagem original |
+| 36 | 2+2 | só PTX2: `cw`, `ch` = tamanho da área recortada, em pixels da imagem original |
+| 32 / 40 | … | pixels; depois a paleta |
 
-- A paleta só é usada quando a imagem tem ≤ 16 ou ≤ 256 cores RGBA **exatas**, ou seja, sem perda.
-  Fora isso, 8888.
+- **Recorte:** só a caixa dos pixels com alfa > 0 é guardada, com 1 px transparente de margem onde
+  não encosta na borda. O runtime corrige o UV (`gfx_tex_set_crop`: escala + deslocamento), então o
+  jogo continua usando UV relativo à imagem inteira. Imagem sem borda transparente sai como PTX1.
+- **Paleta:** ≤ 16 / ≤ 256 cores RGBA exatas → CLUT4 / CLUT8 sem perda. Acima disso (padrão
+  `--tex clut8`), CLUT8 com paleta otimizada (median-cut + k-means sobre RGBA premultiplicado, sem
+  dithering, cor transparente sempre exata). O relatório mostra o PSNR médio e mínimo e avisa abaixo
+  de 32 dB. `--tex 8888` mantém 8888 (sem perda, 4x maior).
+- Por que: cada `png` do PAC é comprimido (deflate), mas a GPU precisa da textura descomprimida.
+  Em 8888 um personagem (`char01`) ocupava 16,6 MB e não cabia no PSP. Com recorte + CLUT8, 4,3 MB.
 - Imagens acima de 512 px são reduzidas por média de caixa (o PSP não aceita textura maior). Como o UV
   do jogo é relativo ao tamanho original, nada muda no código do jogo.
 - O PNG é decodificado por `PngDecoder` (não pelo ImageIO), com o mesmo resultado do stb_image do runtime:

@@ -5,14 +5,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Converte uma imagem (PNG) no formato de textura PSP "PTX1", pronto para o GU.
+ * Converte uma imagem (PNG) no formato de textura PSP "PTX1"/"PTX2", pronto para o GU.
  *
  * <pre>
  * off  tam  campo
- *   0   4   "PTX1"
+ *   0   4   "PTX1" ou "PTX2" (PTX2 = com recorte, campos 32..39)
  *   4   2   w   largura original (o jogo calcula UV com ela)
  *   6   2   h   altura original
- *   8   2   sw  largura armazenada (<= 512; menor que w se foi reduzida)
+ *   8   2   sw  largura armazenada (da area recortada; <= 512, menor se foi reduzida)
  *  10   2   sh  altura armazenada
  *  12   2   pw  largura do buffer (potencia de 2)
  *  14   2   ph  altura do buffer (potencia de 2)
@@ -22,34 +22,57 @@ import java.util.Map;
  *  20   4   tamanho dos dados de pixel
  *  24   4   offset da paleta a partir do inicio do bloco (0 = sem paleta)
  *  28   4   numero de cores da paleta (256 ou 16)
- *  32   ..  pixels; depois a paleta, alinhada em 16 bytes
+ *  -- so PTX2 --
+ *  32   2+2 cx, cy: canto da area recortada, em pixels da imagem original
+ *  36   2+2 cw, ch: tamanho da area recortada, em pixels da imagem original
+ *  32/40 ..  pixels; depois a paleta, alinhada em 16 bytes
  * </pre>
  *
  * Regras:
- * - Reducao acima de 512 px por media de caixa, identica a gfx_common.c:fill_pixels.
- * - Paleta apenas quando a imagem tem <= 16 / <= 256 cores RGBA EXATAS (sem perda nenhuma).
- * - Areas de preenchimento (fora de sw x sh) ficam transparentes (pixel 0 / indice 0 = cor 0x00000000).
+ * - Recorte: so a caixa dos pixels com alfa > 0 e armazenada, com 1 px transparente de margem quando
+ *   a caixa nao encosta na borda (o CLAMP/bilinear do GU le essa margem fora da area). O runtime
+ *   corrige o UV (escala + deslocamento), entao o jogo continua usando a imagem original.
+ * - Reducao acima de 512 px (da area recortada) por media de caixa.
+ * - Paleta exata quando a imagem tem <= 16 / <= 256 cores RGBA (sem perda). Acima disso, com
+ *   quantizacao ligada (padrao), CLUT8 com paleta otimizada (median-cut + k-means, sem dithering);
+ *   desligada, 8888. A cor 0x00000000 (transparente) fica sempre exata na paleta.
+ * - Areas de preenchimento (fora de sw x sh) ficam transparentes (pixel 0 / indice da cor 0).
  */
 public final class TextureEncoder {
     private TextureEncoder() {}
 
     public static final int MAX = 512;
     public static final int FMT_8888 = 0, FMT_CLUT8 = 1, FMT_CLUT4 = 2;
-    public static final int HEADER = 32;
+    public static final int HEADER = 32, HEADER2 = 40;
+
+    private static boolean quantize = true;
+    /** true (padrao): imagens com mais de 256 cores viram CLUT8 quantizado; false: 8888. */
+    public static void setQuantize(boolean q) { quantize = q; }
 
     public static final class Result {
         public final byte[] blob;
         public final int w, h, sw, sh, pw, ph, fmt, colors;
+        public final int cx, cy, cw, ch;
+        /** Erro da quantizacao em dB (PSNR sobre RGBA premultiplicado); infinito = sem perda. */
+        public final double psnr;
 
-        Result(byte[] blob, int w, int h, int sw, int sh, int pw, int ph, int fmt, int colors) {
+        Result(byte[] blob, int w, int h, int sw, int sh, int pw, int ph, int fmt, int colors,
+               int cx, int cy, int cw, int ch, double psnr) {
             this.blob = blob; this.w = w; this.h = h; this.sw = sw; this.sh = sh;
             this.pw = pw; this.ph = ph; this.fmt = fmt; this.colors = colors;
+            this.cx = cx; this.cy = cy; this.cw = cw; this.ch = ch; this.psnr = psnr;
         }
+
+        public boolean cropped() { return cx != 0 || cy != 0 || cw != w || ch != h; }
+        public boolean reduced() { return sw != cw || sh != ch; }
+        public boolean lossless() { return Double.isInfinite(psnr); }
 
         public String describe() {
             String f = fmt == FMT_8888 ? "8888" : fmt == FMT_CLUT8 ? "CLUT8" : "CLUT4";
             String s = w + "x" + h + " " + f + (colors > 0 ? " (" + colors + " cores)" : "");
-            if (sw != w || sh != h) s += " reduzida para " + sw + "x" + sh;
+            if (cropped()) s += " recorte " + cw + "x" + ch + "+" + cx + "+" + cy;
+            if (reduced()) s += " reduzida para " + sw + "x" + sh;
+            if (!lossless()) s += String.format(" quantizada %.1f dB", psnr);
             return s;
         }
     }
@@ -59,14 +82,40 @@ public final class TextureEncoder {
         return encode(img.w, img.h, img.rgba);
     }
 
+    /** Caixa {x, y, w, h} dos pixels com alfa > 0, com 1 px de margem onde nao encosta na borda. */
+    static int[] cropBox(int w, int h, byte[] rgba) {
+        int x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                if (rgba[(y * w + x) * 4 + 3] != 0) {
+                    if (x < x0) x0 = x;
+                    if (x > x1) x1 = x;
+                    if (y < y0) y0 = y;
+                    if (y > y1) y1 = y;
+                }
+        if (x1 < 0) return new int[] {0, 0, 1, 1};          // toda transparente
+        x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1);
+        x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
+        return new int[] {x0, y0, x1 - x0 + 1, y1 - y0 + 1};
+    }
+
+    static byte[] sub(int w, byte[] rgba, int cx, int cy, int cw, int ch) {
+        byte[] o = new byte[cw * ch * 4];
+        for (int y = 0; y < ch; y++) System.arraycopy(rgba, ((cy + y) * w + cx) * 4, o, y * cw * 4, cw * 4);
+        return o;
+    }
+
     /**
      * rgba: R,G,B,A por pixel, alfa "reto" (como sai do PNG). A textura gerada e PREMULTIPLICADA,
      * como no Android (BitmapFactory -> Bitmap premultiplicado -> GLUtils.texImage2D): o jogo
      * depende disso (drawMode 3 = GL_ONE, GL_ONE_MINUS_SRC_ALPHA).
      */
     public static Result encode(int w, int h, byte[] rgba) {
-        int sw = Math.min(w, MAX), sh = Math.min(h, MAX);
-        int[] abgr = downscale(w, h, premultiply(rgba), sw, sh);
+        int[] box = cropBox(w, h, rgba);
+        int cx = box[0], cy = box[1], cw = box[2], ch = box[3];
+        byte[] area = (cx == 0 && cy == 0 && cw == w && ch == h) ? rgba : sub(w, rgba, cx, cy, cw, ch);
+        int sw = Math.min(cw, MAX), sh = Math.min(ch, MAX);
+        int[] abgr = downscale(cw, ch, premultiply(area), sw, sh);
 
         // Paleta exata?
         Map<Integer, Integer> pal = new HashMap<>();
@@ -76,6 +125,16 @@ public final class TextureEncoder {
                 if (pal.size() >= 256) { fits = false; break; }
                 pal.put(c, pal.size());
             }
+        }
+        double psnr = Double.POSITIVE_INFINITY;
+        int[] indexOf = null;                       // quantizada: indice de cada pixel
+        if (!fits && quantize) {
+            Quantizer.Result q = Quantizer.quantize(abgr, 256);
+            pal.clear();
+            for (int i = 0; i < q.palette.length; i++) pal.put(q.palette[i], i);
+            indexOf = q.index;
+            psnr = q.psnr;
+            fits = true;
         }
         int fmt = !fits ? FMT_8888 : pal.size() <= 16 ? FMT_CLUT4 : FMT_CLUT8;
 
@@ -89,7 +148,7 @@ public final class TextureEncoder {
                 minW = 16;
                 pw = pow2(Math.max(sw, minW));
             } else if (pal.size() == 256) {
-                fmt = FMT_8888;
+                fmt = FMT_8888;                     // so acontece com paleta exata (a quantizada tem o 0)
                 minW = 4;
                 pw = pow2(Math.max(sw, minW));
             }
@@ -111,7 +170,7 @@ public final class TextureEncoder {
                     linear[o + 2] = (byte) (c >> 16);
                     linear[o + 3] = (byte) (c >>> 24);
                 } else {
-                    int idx = in ? pal.get(c) : padIndex;
+                    int idx = !in ? padIndex : indexOf != null ? indexOf[y * sw + x] : pal.get(c);
                     if (fmt == FMT_CLUT8) {
                         linear[y * rowBytes + x] = (byte) idx;
                     } else {
@@ -125,17 +184,23 @@ public final class TextureEncoder {
         }
         byte[] pixels = swizzle(linear, rowBytes, ph);
 
+        boolean cropped = cx != 0 || cy != 0 || cw != w || ch != h;
+        int header = cropped ? HEADER2 : HEADER;
         int colors = fmt == FMT_8888 ? 0 : (fmt == FMT_CLUT8 ? 256 : 16);
-        ByteArrayOutputStream o = new ByteArrayOutputStream(HEADER + pixels.length + colors * 4 + 16);
-        o.write('P'); o.write('T'); o.write('X'); o.write('1');
+        ByteArrayOutputStream o = new ByteArrayOutputStream(header + pixels.length + colors * 4 + 16);
+        o.write('P'); o.write('T'); o.write('X'); o.write(cropped ? '2' : '1');
         PacCodec.le16(o, w); PacCodec.le16(o, h);
         PacCodec.le16(o, sw); PacCodec.le16(o, sh);
         PacCodec.le16(o, pw); PacCodec.le16(o, ph);
         o.write(fmt); o.write(1); PacCodec.le16(o, 0);
         PacCodec.le32(o, pixels.length);
-        int clutOff = colors > 0 ? align16(HEADER + pixels.length) : 0;
+        int clutOff = colors > 0 ? align16(header + pixels.length) : 0;
         PacCodec.le32(o, clutOff);
         PacCodec.le32(o, colors);
+        if (cropped) {
+            PacCodec.le16(o, cx); PacCodec.le16(o, cy);
+            PacCodec.le16(o, cw); PacCodec.le16(o, ch);
+        }
         o.write(pixels, 0, pixels.length);
         if (colors > 0) {
             while (o.size() < clutOff) o.write(0);
@@ -143,7 +208,8 @@ public final class TextureEncoder {
             for (Map.Entry<Integer, Integer> e : pal.entrySet()) table[e.getValue()] = e.getKey();
             for (int c : table) PacCodec.le32(o, c);
         }
-        return new Result(o.toByteArray(), w, h, sw, sh, pw, ph, fmt, fmt == FMT_8888 ? 0 : pal.size());
+        return new Result(o.toByteArray(), w, h, sw, sh, pw, ph, fmt, fmt == FMT_8888 ? 0 : pal.size(),
+                          cx, cy, cw, ch, psnr);
     }
 
     /** c * a / 255 arredondado, igual ao SkMulDiv255Round do Skia (Bitmap premultiplicado). */

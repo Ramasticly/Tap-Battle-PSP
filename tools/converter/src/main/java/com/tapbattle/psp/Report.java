@@ -40,9 +40,23 @@ public final class Report {
         count("textura");
         String f = r.fmt == TextureEncoder.FMT_8888 ? "8888" : r.fmt == TextureEncoder.FMT_CLUT8 ? "CLUT8" : "CLUT4";
         formats.merge(f, 1, Integer::sum);
-        if (r.sw != r.w || r.sh != r.h) warn(label + ": " + r.describe());
+        if (r.reduced()) warn(label + ": " + r.describe());
+        texIn += (long) r.w * r.h * 4;
+        texOut += r.blob.length;
+        if (!r.lossless()) {
+            quantized++;
+            psnrSum += r.psnr;
+            psnrMin = Math.min(psnrMin, r.psnr);
+            if (r.psnr < PSNR_WARN) warn(label + ": quantizacao com perda visivel provavel (" + r.describe() + ")");
+        }
         if (verbose) lines.add("  " + label + ": " + r.describe() + ", " + pngBytes + " -> " + r.blob.length + " bytes");
     }
+
+    /** Abaixo disto (dB) a perda da quantizacao costuma ser visivel. */
+    static final double PSNR_WARN = 32.0;
+    private long texIn, texOut;
+    private int quantized;
+    private double psnrSum, psnrMin = Double.POSITIVE_INFINITY;
 
     public String render() {
         StringBuilder sb = new StringBuilder();
@@ -51,6 +65,11 @@ public final class Report {
         sb.append(String.format("Total: %d -> %d bytes%n", bytesIn, bytesOut));
         if (!counts.isEmpty()) sb.append("Entradas: ").append(counts).append('\n');
         if (!formats.isEmpty()) sb.append("Formatos de textura: ").append(formats).append('\n');
+        if (texIn > 0)
+            sb.append(String.format("Memoria de textura: %d KB (RGBA sem recorte seria %d KB)%n", texOut / 1024, texIn / 1024));
+        if (quantized > 0)
+            sb.append(String.format("Quantizadas: %d textura(s), PSNR medio %.1f dB, minimo %.1f dB%n",
+                                    quantized, psnrSum / quantized, psnrMin));
         for (Map.Entry<String, Integer> k : kept.entrySet())
             warnings.add(k.getValue() + " entradas '" + k.getKey() + "' mantidas sem conversao (o jogo ignora este tipo)");
         kept.clear();

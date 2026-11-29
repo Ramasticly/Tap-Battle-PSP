@@ -105,7 +105,7 @@ static void apply_state(void) {
             sceGuTexFilter(t->linear ? GU_LINEAR : GU_NEAREST, t->linear ? GU_LINEAR : GU_NEAREST);
             sceGuTexWrap(GU_CLAMP, GU_CLAMP);
             sceGuTexScale(t->us, t->vs);
-            sceGuTexOffset(0.f, 0.f);
+            sceGuTexOffset(t->uo, t->vo);
             sceGuTexFlush();
         } else {
             sceGuDisable(GU_TEXTURE_2D);

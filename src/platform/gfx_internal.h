@@ -13,7 +13,8 @@ typedef struct GfxTex {
     int w, h;            /* tamanho original (o que o jogo enxerga) */
     int sw, sh;          /* tamanho armazenado (pode ser reduzido para <= 512) */
     int pw, ph;          /* potencia de 2 >= sw/sh */
-    float us, vs;        /* escala de UV: sw/pw, sh/ph */
+    float us, vs;        /* escala de UV: sw/pw, sh/ph (com recorte: w*k/pw, k = sw/cw) */
+    float uo, vo;        /* deslocamento de UV (recorte): u_buffer = u*us + uo */
     int fmt;             /* GFX_FMT_* */
     bool swizzled;       /* layout de blocos 16 bytes x 8 linhas do GU */
     void *pixels;        /* pw*ph texels no formato fmt, alinhado em 16 bytes */

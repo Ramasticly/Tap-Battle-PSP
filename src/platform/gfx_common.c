@@ -184,6 +184,24 @@ uint32_t gfx_tex_texel(const GfxTex *t, int x, int y) {
     }
 }
 
+void gfx_tex_set_crop(int id, int cx, int cy, int cw, int ch) {
+    if (id <= 0 || id >= GFX_MAX_TEX || !g_tex[id].used || cw <= 0 || ch <= 0) return;
+    GfxTex *t = &g_tex[id];
+    float kx = (float)t->sw / cw, ky = (float)t->sh / ch;
+    t->us = t->w * kx / t->pw;
+    t->vs = t->h * ky / t->ph;
+    t->uo = -cx * kx / t->pw;
+    t->vo = -cy * ky / t->ph;
+    gfx_backend_tex_changed(t);
+}
+
+size_t gfx_tex_bytes(void) {
+    size_t n = 0;
+    for (int id = 1; id < GFX_MAX_TEX; id++)
+        if (g_tex[id].used) n += g_tex[id].size + (size_t)g_tex[id].clut_colors * 4;
+    return n;
+}
+
 void gfx_tex_delete(int id) {
     if (id <= 0 || id >= GFX_MAX_TEX || !g_tex[id].used) return;
     gfx_backend_free(g_tex[id].pixels);

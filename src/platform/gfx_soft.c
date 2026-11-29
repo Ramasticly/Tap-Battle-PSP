@@ -33,7 +33,7 @@ static void unpack(uint32_t c, float o[4]) {
 }
 
 static void sample(const GfxTex *t, float u, float v, float o[4]) {
-    /* u,v ja escalados para [0, us] x [0, vs] em relacao a pw x ph */
+    /* u,v ja em coordenadas do buffer (u*us + uo), normalizadas por pw x ph */
     float fx = u * t->pw - 0.5f, fy = v * t->ph - 0.5f;
     if (!t->linear) {
         int x = (int)floorf(u * t->pw), y = (int)floorf(v * t->ph);
@@ -98,8 +98,8 @@ static void raster(const SV *a, const SV *b, const SV *c, const GfxTex *t) {
             for (int k = 0; k < 4; k++) col[k] = a->c[k] * w0 + b->c[k] * w1 + c->c[k] * w2;
             if (t) {
                 float tx[4];
-                sample(t, (a->u * w0 + b->u * w1 + c->u * w2) * t->us,
-                          (a->v * w0 + b->v * w1 + c->v * w2) * t->vs, tx);
+                sample(t, (a->u * w0 + b->u * w1 + c->u * w2) * t->us + t->uo,
+                          (a->v * w0 + b->v * w1 + c->v * w2) * t->vs + t->vo, tx);
                 for (int k = 0; k < 4; k++) col[k] *= tx[k];
             }
             plot(x, y, col);

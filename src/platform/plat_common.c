@@ -22,7 +22,12 @@ uint8_t *plat_read_file_part(const char *path, int32_t offset, int32_t size, int
     if (size < 0 || offset + (long)size > len) size = (int32_t)(len - offset);
     if (offset < 0 || size < 0) { fclose(f); return NULL; }
     uint8_t *buf = (uint8_t *)malloc(size > 0 ? (size_t)size : 1);
-    if (!buf) { fclose(f); return NULL; }
+    if (!buf) {
+        plat_log("plat", "sem memoria para ler %s (%ld bytes, heap em uso %lld KB)", path, (long)size,
+                 (long long)(plat_heap_used() / 1024));
+        fclose(f);
+        return NULL;
+    }
     fseek(f, offset, SEEK_SET);
     size_t got = size > 0 ? fread(buf, 1, (size_t)size, f) : 0;
     fclose(f);

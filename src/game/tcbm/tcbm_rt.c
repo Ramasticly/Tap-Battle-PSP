@@ -63,6 +63,14 @@ void jthrow_at(const char *what, int line) {
     jthrow(msg);
 }
 
+void jthrow_idx(int32_t i, int32_t len, int line) {
+    /* indice e tamanho no texto, como o Java ("Index 5 out of bounds for length 2") */
+    static char msg[160];
+    snprintf(msg, sizeof msg, "ArrayIndexOutOfBoundsException (indice %d, tamanho %d) em tcbm_gen.c:%d",
+             (int)i, (int)len, line);
+    jthrow(msg);
+}
+
 int8_t *JCHK_NULL_IO(int8_t *p) {
     if (!p) jthrow("IOException (arquivo ausente)");
     return p;
