@@ -9,6 +9,7 @@
 #   SHOTS    lista "segundos:arquivo,..." para --screenshot-at (padrao 2:shot.png)
 #   RUN_SECONDS tempo emulado (padrao 4)
 #   SHOT_EVERY  captura a cada N segundos emulados (alternativa a SHOTS; arquivos shot_<s>.png em OUT)
+#   INPUT    roteiro "quadro:botoes[@x,y],..." gravado em testinput.txt (src/platform/input_script.h)
 # Opcoes extras vao direto para o PPSSPP (ex.: --press=2.5:0x4000:0.2 aperta X).
 set -e
 : "${PPSSPP:?defina PPSSPP=/caminho/PPSSPPHeadless}"
@@ -21,6 +22,8 @@ rm -rf "$GAME/data"
 mkdir -p "$GAME/assets"
 cp "$ROOT/EBOOT.PBP" "$GAME/"
 [ -n "$ASSETS" ] && cp -r "$ASSETS"/. "$GAME/assets/"
+rm -f "$GAME/testinput.txt"
+[ -n "$INPUT" ] && printf '%s\n' "$INPUT" > "$GAME/testinput.txt"
 if [ -z "$SHOTS" ] && [ -n "$SHOT_EVERY" ]; then
   t=$SHOT_EVERY
   while [ "$(echo "$t <= $SECONDS_RUN" | bc)" = 1 ]; do

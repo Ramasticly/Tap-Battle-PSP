@@ -2,6 +2,7 @@
 #include "utility.h"
 #include "jrt.h"
 #include "../platform/plat.h"
+#include "asset_alias.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -21,19 +22,20 @@ static bool ends_with(const char *s, const char *suf) {
     return n >= m && strcmp(s + n - m, suf) == 0;
 }
 
-/* Caminho do asset; "x.png" -> "x.ptx" se existir (saida do conversor). */
-static const char *asset_path(const char *name) {
-    if (ends_with(name, ".png")) {
-        char alt[128];
-        size_t n = strlen(name);
-        if (n < sizeof alt) {
-            memcpy(alt, name, n - 4);
-            memcpy(alt + n - 4, ".ptx", 5);
-            const char *p = plat_path(plat_assets_dir(), alt);
-            if (plat_file_exists(p)) return p;
-        }
+/* "x.png" -> "x.ptx" se existir (saida do conversor); senao o proprio nome. */
+static const char *asset_name(const char *name, char *alt, size_t cap) {
+    size_t n = strlen(name);
+    if (ends_with(name, ".png") && n < cap) {
+        memcpy(alt, name, n - 4);
+        memcpy(alt + n - 4, ".ptx", 5);
+        if (asset_available(alt)) return alt;
     }
-    return plat_path(plat_assets_dir(), name);
+    return name;
+}
+
+static const char *asset_path(const char *name) {
+    char alt[128];
+    return asset_resolve(asset_name(name, alt, sizeof alt));
 }
 
 static int8_t *read_asset(const char *name) {
@@ -79,7 +81,10 @@ bool Utility_writeDataFileAt(const char *name, const int8_t *w, int32_t dataOffs
     return plat_write_file_at(plat_path(plat_data_dir(), name), (const uint8_t *)w + dataOffset, dataLength, outOffset);
 }
 
-bool Utility_checkFile(const char *name) { return plat_file_exists(asset_path(name)); }
+bool Utility_checkFile(const char *name) {
+    char alt[128];
+    return asset_available(asset_name(name, alt, sizeof alt));
+}
 
 bool Utility_deleteFile(const char *name) { return plat_delete_file(plat_path(plat_data_dir(), name)); }
 

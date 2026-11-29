@@ -45,7 +45,8 @@ static int dir_y(uint32_t b) { return (b & IN_DOWN ? 1 : 0) - (b & IN_UP ? 1 : 0
 void PspInput_Update(PspInput *p, const InputState *in, GlobalWork *gw, Controller *c) {
     KeyData *k = &gw->keyData;
 
-    /* Cursor no analogico */
+    /* Cursor no analogico (roteiro de teste pode posiciona-lo direto) */
+    if (in->warp) { p->fx = in->wx; p->fy = in->wy; }
     p->fx += in->lx / 128.0f * CURSOR_SPEED;
     p->fy += in->ly / 128.0f * CURSOR_SPEED;
     if (p->fx < 0) p->fx = 0;

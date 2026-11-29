@@ -64,6 +64,7 @@ int main(int argc, char **argv) {
         }
         input_poll(&in);
         App_Frame(&in);
+        plat_frame_tick();
         if (frame == shot_frame) plat_debug_screenshot();
 #ifndef __PSP__
         if (shot_every > 0 && frame % shot_every == 0) {

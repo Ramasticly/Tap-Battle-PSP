@@ -4,7 +4,7 @@
 CC ?= gcc
 OUT = build/host
 CFLAGS = -O1 -g -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing \
-	-Isrc -Ithird_party
+	-Isrc -Ithird_party -MMD -MP
 SANITIZE ?= -fsanitize=address,undefined
 # TCBM=gen (padrao): TCBManajer traduzido; TCBM=stub: cena de teste provisoria.
 # CHECKED=1 (padrao no PC): todo acesso a array/objeto do codigo gerado e checado (TCBM_CHECKED_ALL).
@@ -22,7 +22,7 @@ endif
 SRC = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c $(TCBM_SRC) \
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/platform/input_script.c src/game/asset_alias.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c $(TCBM_SRC) \
 	src/platform/plat_host.c src/platform/gfx_soft.c src/platform/input_host.c src/platform/audio_host.c
 OBJ = $(patsubst src/%.c,$(OUT)/%.o,$(SRC))
 
@@ -52,6 +52,8 @@ all: $(OUT)/tapbattle_host $(OUT)/test_runtime $(OUT)/test_input $(OUT)/test_tex
 $(OUT)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(SANITIZE) -c $< -o $@
+
+-include $(wildcard $(OUT)/*.d $(OUT)/*/*.d $(OUT)/*/*/*.d)
 
 clean:
 	rm -rf $(OUT)

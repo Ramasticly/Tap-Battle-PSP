@@ -4,6 +4,7 @@
 #include "game/controller.h"
 #include "game/psp_input.h"
 #include "game/structs.h"
+#include "platform/input_script.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -106,6 +107,26 @@ int main(void) {
     /* --- START = tecla voltar --- */
     frame(IN_START);
     CHECK(gw.bBackKey);
+
+    /* --- roteiro de entrada: "quadro:botoes[@x,y]" --- */
+    reset();
+    input_script_set("3:4000@123,45, 5:0,7:2000");
+    InputState si = {0};
+    CHECK(!input_script_apply(&si, 2) && si.buttons == 0 && !si.warp);
+    CHECK(input_script_apply(&si, 3) && si.buttons == 0x4000 && si.warp && si.wx == 123 && si.wy == 45);
+    si.warp = false;
+    CHECK(!input_script_apply(&si, 4) && si.buttons == 0x4000);   /* mantem ate a proxima entrada */
+    CHECK(input_script_apply(&si, 5) && si.buttons == 0 && !si.warp);
+    CHECK(input_script_apply(&si, 7) && si.buttons == 0x2000);
+    /* warp leva o toque do X ao ponto pedido */
+    in.warp = true; in.wx = 123; in.wy = 45;
+    frame(IN_CROSS);
+    in.warp = false;
+    CHECK(pin.cx == 123 && pin.cy == 45);
+    CHECK(gw.keyData.X[0] == 123 && gw.keyData.Y[0] == 45);
+    frame(0);
+    input_script_set(NULL);
+    CHECK(!input_script_active());
 
     printf(fails ? "%d falha(s)\n" : "OK: todos os testes de entrada passaram\n", fails);
     return fails ? 1 : 0;

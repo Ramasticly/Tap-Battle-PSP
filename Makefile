@@ -20,14 +20,15 @@ endif
 SRC_COMMON = src/main.c \
 	src/platform/plat_common.c src/platform/gfx_common.c \
 	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
-	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c $(TCBM_SRC)
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/platform/input_script.c src/game/asset_alias.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c $(TCBM_SRC)
 SRC_PSP = src/platform/plat_psp.c src/platform/gfx_gu.c src/platform/input_psp.c src/platform/audio_psp.c
 
 OBJS = $(SRC_COMMON:.c=.o) $(SRC_PSP:.c=.o)
 
 INCDIR = src third_party
 # -fwrapv: overflow de int definido (igual ao Java). -fno-strict-aliasing: leitura de buffers.
-CFLAGS = -O2 -G0 -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing $(CHECKED_FLAGS)
+CFLAGS = -O2 -G0 -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing $(CHECKED_FLAGS) \
+	-MMD -MP   # dependencias de cabecalho (.d): mudar um .h recompila quem o inclui
 LIBS = -lpspgum -lpspgu -lpsprtc -lpspaudio -lpsppower -lm
 
 EXTRA_TARGETS = EBOOT.PBP
@@ -64,6 +65,8 @@ include $(PSPSDK)/lib/build.mak
 # Trocar CHECKED (ou TCBM) recompila tudo: cada configuracao tem seu arquivo-marcador.
 FLAGS_STAMP = .flags_psp_$(CHECKED)_$(TCBM)
 $(OBJS): $(FLAGS_STAMP)
+-include $(OBJS:.o=.d)
+
 $(FLAGS_STAMP):
 	rm -f .flags_psp_*
 	touch $@

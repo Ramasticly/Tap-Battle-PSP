@@ -3,6 +3,7 @@
 #include "jrt.h"
 #include "../platform/audio.h"
 #include "../platform/plat.h"
+#include "asset_alias.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,7 +61,7 @@ static bool load_pcm(const char *name, Pcm *out) {
     char fn[96];
     int32_t n;
     snprintf(fn, sizeof fn, "%s.wav", name);
-    uint8_t *b = plat_read_file(plat_path(plat_assets_dir(), fn), &n);
+    uint8_t *b = plat_read_file(asset_resolve(fn), &n);
     if (b) {
         bool ok = parse_wav(b, n, out);
         free(b);
@@ -68,7 +69,7 @@ static bool load_pcm(const char *name, Pcm *out) {
         return ok;
     }
     snprintf(fn, sizeof fn, "%s.ogg", name);
-    b = plat_read_file(plat_path(plat_assets_dir(), fn), &n);
+    b = plat_read_file(asset_resolve(fn), &n);
     if (!b) return false;
     short *pcm = NULL;
     int ch = 0, rate = 0;
@@ -163,7 +164,7 @@ void SoundEffect_stopAudio(void) {
 void SoundEffect_playBgm(const char *name, float volume, bool loop) {
     char fn[96];
     snprintf(fn, sizeof fn, "%s.ogg", name);
-    audio_bgm_play(plat_path(plat_assets_dir(), fn), volume, loop);
+    audio_bgm_play(asset_resolve(fn), volume, loop);
 }
 
 void SoundEffect_stopBgm(void) { audio_bgm_stop(); }

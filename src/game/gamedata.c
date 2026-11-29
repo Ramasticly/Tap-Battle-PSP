@@ -3,6 +3,7 @@
 #include "jrt.h"
 #include "texture.h"
 #include "../platform/plat.h"
+#include "asset_alias.h"
 #include "../platform/gfx.h"
 #include <stdio.h>
 
@@ -81,7 +82,7 @@ bool GameData_InitFile(GameData *g, GlobalWork *gw, const char *name, int cnvTyp
     char fn[96];
     snprintf(fn, sizeof fn, "%s.pac", name);
     int32_t len;
-    uint8_t *buf = plat_read_file(plat_path(plat_assets_dir(), fn), &len);
+    uint8_t *buf = plat_read_file(asset_resolve(fn), &len);
     if (!buf) { LOGI("GameData", "arquivo ausente: %s", fn); return false; }
     bool ok = GameData_InitBytes(g, gw, buf, len, cnvType, loadFilter);
     free(buf);

@@ -3,6 +3,7 @@
 #ifndef INPUT_H
 #define INPUT_H
 #include <stdint.h>
+#include <stdbool.h>
 
 /* Mesmos bits do PSP (pspctrl.h) para facilitar. */
 #define IN_SELECT   0x000001
@@ -23,6 +24,8 @@ typedef struct InputState {
     uint32_t pressed;     /* apertados neste quadro */
     uint32_t released;    /* soltos neste quadro */
     int lx, ly;           /* analogico, -128..127 (0 = centro, com zona morta aplicada) */
+    bool warp;            /* so testes (input_script): por o cursor em (wx, wy) neste quadro */
+    int16_t wx, wy;
 } InputState;
 
 void input_init(void);

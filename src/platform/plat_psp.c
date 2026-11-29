@@ -61,6 +61,7 @@ int64_t plat_millis(void) {
     sceRtcGetCurrentTick(&t);
     return (int64_t)((t - g_tick0) * 1000ULL / g_tick_res);
 }
+void plat_frame_tick(void) {}
 int64_t plat_micros(void) {
     uint64_t t;
     sceRtcGetCurrentTick(&t);
@@ -104,3 +105,17 @@ const char *plat_base_dir(void) { return g_base; }
 const char *plat_assets_dir(void) { return g_assets; }
 const char *plat_data_dir(void) { return g_data; }
 #endif
+
+int plat_list_dir(const char *dir, void (*cb)(const char *name, void *ud), void *ud) {
+    SceUID d = sceIoDopen(dir);
+    if (d < 0) return -1;
+    SceIoDirent e;
+    int n = 0;
+    memset(&e, 0, sizeof e);
+    while (sceIoDread(d, &e) > 0) {
+        if (FIO_S_ISREG(e.d_stat.st_mode)) { cb(e.d_name, ud); n++; }
+        memset(&e, 0, sizeof e);
+    }
+    sceIoDclose(d);
+    return n;
+}

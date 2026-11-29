@@ -17,6 +17,7 @@ bool plat_running(void);
 int64_t plat_millis(void);
 int64_t plat_micros(void);   /* para medir tempo de quadro */
 void plat_sleep_ms(int ms);
+void plat_frame_tick(void);   /* fim de quadro: no PC com TB_FIXED_CLOCK=1 avanca o relogio 1/60 s */
 
 /* Diretorios:
  *   assets -> dados somente leitura (equivale a context.getAssets())
@@ -34,6 +35,8 @@ bool plat_write_file(const char *path, const uint8_t *data, int32_t size);
 /* Escreve 'size' bytes em 'offset' sem truncar (RandomAccessFile "rw"). */
 bool plat_write_file_at(const char *path, const uint8_t *data, int32_t size, int32_t offset);
 bool plat_file_exists(const char *path);
+/* Chama cb para cada arquivo comum de 'dir'. Devolve quantos, ou -1 se nao conseguiu abrir. */
+int plat_list_dir(const char *dir, void (*cb)(const char *name, void *ud), void *ud);
 bool plat_delete_file(const char *path);
 
 /* Monta "<dir>/<name>" num buffer estatico rotativo. */
