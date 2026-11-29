@@ -13,6 +13,7 @@ cd "$ROOT"
 (cd tools/converter && mvn -q -DskipTests package)
 mkdir -p Final/Conversor
 cp tools/converter/target/tb-converter.jar Final/Conversor/
+cp tools/converter_py/tb_converter.py Final/Conversor/      # versao Python (Termux / celular)
 
 # 2. PSP. CHECKED=1: todo acesso a array/objeto do codigo traduzido e checado, como no Java. Os
 # try/catch do jogo (o Run inteiro, o Draw) dependem disso: sem checagem, um NullPointerException

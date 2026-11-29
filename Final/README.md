@@ -6,6 +6,7 @@ Executáveis prontos para jogar. Os arquivos do jogo (assets) **não vêm junto*
 ```
 Final/
 ├── Conversor/   tb-converter.jar + converter.bat (Windows) / converter.sh (Linux/macOS)
+│                tb_converter.py: a mesma conversao em Python, para o celular (Termux)
 ├── PSP/         EBOOT.PBP já na estrutura do Memory Stick  → veja PSP/README.md
 └── Pc/
     ├── windows/ TapBattle.exe                               → veja Pc/README.md
@@ -15,6 +16,7 @@ Final/
 ## Passo a passo comum
 
 1. **Instale o Java 17 ou mais novo** (só para converter; ex.: <https://adoptium.net>).
+   **No celular:** use a versão Python com o Termux (veja "Converter no celular" abaixo).
 2. **Pegue a pasta `assets` do jogo:** abra o APK como zip (7-Zip, WinRAR...) e extraia a pasta
    `assets/`. Ela tem os `.pac`, `bgm_XX.ogg`, `se_XX.ogg`, `save.bin`, `mk.bin`, `loading.png`...
    Pastas de pack extraídas pelo Compiler também servem: o conversor compila e empacota.
@@ -27,6 +29,19 @@ Final/
    No fim sai `relatorio_conversao.txt` na pasta de destino. "Erros: 0" é o esperado; avisos de
    tipos mantidos sem conversão são normais.
 4. Siga o README da plataforma.
+
+## Converter no celular (Termux)
+
+```sh
+pkg install python python-numpy python-pillow ffmpeg
+termux-setup-storage
+python /sdcard/Download/Conversor/tb_converter.py /sdcard/TapBattle/assets /sdcard/TapBattle/convertido
+```
+
+O resultado é o mesmo do conversor Java. Depois copie a pasta `convertido` para o Memory Stick do
+PSP (ou para o PC) como `assets`, como no passo 3. O `ffmpeg` e o Pillow são opcionais (veja
+`tools/converter_py/README.md`). Pastas de pack extraídas do Compiler só o conversor Java compila;
+o Python usa os `.pac`.
 
 ## O que funciona
 
