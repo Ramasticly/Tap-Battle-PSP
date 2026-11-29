@@ -37,6 +37,7 @@ bool App_Create(void) {
     const char *font_path = "flash0:/font/jpn0.pgf";
 #else
     const char *font_path = getenv("TB_FONT");
+    if (!font_path) font_path = plat_path(plat_base_dir(), "font/jpn0.pgf");   /* PC: ao lado do executavel */
 #endif
     A.font = font_path ? pgf_load(font_path) : NULL;
     LOGI("app", "fonte %s: %s", font_path ? font_path : "(nenhuma)", A.font ? "ok" : "falhou");

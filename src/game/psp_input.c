@@ -9,7 +9,33 @@
 #define SWIPE_FRAMES 5
 #define SWIPE_STEP 16          /* 5 x 16 = 80 px: passa do limite de 50 px do gesto (tipo 3) */
 
-static const uint32_t k_face[5] = { IN_CIRCLE, IN_SQUARE, IN_TRIANGLE, IN_LTRIGGER, IN_RTRIGGER };
+static const uint32_t k_face[PSPIN_BUTTONS] = { IN_CIRCLE, IN_SQUARE, IN_TRIANGLE, IN_LTRIGGER, IN_RTRIGGER, IN_CROSS };
+
+/* Tela de luta (tem stick): cada botao virtual recebe o botao do PSP pelo codigo de tecla do AddPad
+ * (TCBManajer, linha Java 25901+), na posicao dos rotulos da tela (A embaixo = X, B = O...). */
+static const struct { int32_t code; uint32_t in; } k_battle[] = {
+    { 16640, IN_CROSS },          /* A: ataque */
+    { 4194304, IN_CIRCLE },       /* B */
+    { 2097152, IN_SQUARE },       /* X */
+    { 1048576, IN_TRIANGLE },     /* Y */
+    { 8388608, IN_RTRIGGER },     /* botao de cima, a direita */
+    { 553648128, IN_LTRIGGER },   /* retrato (IRA) */
+};
+
+/* Botao do PSP de um botao virtual: luta -> tabela por codigo (o que sobrar segue k_face sem
+ * repetir); fora da luta -> ordem de criacao em k_face. */
+static uint32_t pick_button(const ButtonObject *b, bool battle, uint32_t taken, int *next) {
+    if (battle) {
+        for (size_t i = 0; i < sizeof k_battle / sizeof k_battle[0]; i++)
+            if (k_battle[i].code == b->KeyCode[0] && !(taken & k_battle[i].in)) return k_battle[i].in;
+    }
+    while (*next < PSPIN_BUTTONS) {
+        uint32_t m = k_face[(*next)++];
+        if (!battle && m == IN_CROSS) continue;     /* fora da luta o X e o toque do cursor */
+        if (!(taken & m)) return m;
+    }
+    return 0;
+}
 
 void PspInput_Init(PspInput *p) {
     memset(p, 0, sizeof *p);
@@ -55,21 +81,35 @@ void PspInput_Update(PspInput *p, const InputState *in, GlobalWork *gw, Controll
     if (p->fy > AREA_H - 1) p->fy = AREA_H - 1;
     p->cx = (int)p->fx;
     p->cy = (int)p->fy;
-    touch(k, &p->cursor_down, (in->buttons & IN_CROSS) != 0, p->cx, p->cy, PSPIN_ID_CURSOR);
-
-    /* Botoes de face/ombro -> botoes virtuais na ordem de criacao */
     int n = c ? Controller_GetCount(c) : 0, slot = 0;
-    bool used[5] = { false };
-    for (int i = 0; i < n && slot < 5; i++) {
+    bool battle = false;            /* tela de luta: tem stick virtual */
+    for (int i = 0; i < n; i++) {
+        int t = c->gamePad.buttonObj[i].Type;
+        if (t == 1 || t == 2) battle = true;
+    }
+    p->battle = battle;
+    /* toque do cursor: X fora da luta; na luta o X e o ataque A, entao o toque passa para SELECT */
+    uint32_t tap = battle ? IN_SELECT : IN_CROSS;
+    touch(k, &p->cursor_down, (in->buttons & (tap | IN_TAP)) != 0, p->cx, p->cy, PSPIN_ID_CURSOR);
+
+    /* Botoes de face/ombro -> botoes virtuais */
+    bool used[PSPIN_BUTTONS] = { false };
+    uint32_t taken = 0;
+    int next = 0;
+    for (int i = 0; i < n && slot < PSPIN_BUTTONS; i++) {
         const ButtonObject *b = &c->gamePad.buttonObj[i];
         if (!is_button_type(b->Type)) continue;
+        uint32_t m = pick_button(b, battle, taken, &next);
+        if (!m) continue;
+        taken |= m;
         int x, y;
         button_center(b, &x, &y);
-        touch(k, &p->button_down[slot], (in->buttons & k_face[slot]) != 0, x, y, PSPIN_ID_BUTTON + slot);
+        touch(k, &p->button_down[slot], (in->buttons & m) != 0, x, y, PSPIN_ID_BUTTON + slot);
+        p->button_map[slot] = m;
         used[slot] = true;
         slot++;
     }
-    for (int s = 0; s < 5; s++)   /* botao virtual sumiu: solta o toque */
+    for (int s = 0; s < PSPIN_BUTTONS; s++)   /* botao virtual sumiu: solta o toque */
         if (!used[s]) touch(k, &p->button_down[s], false, 0, 0, PSPIN_ID_BUTTON + s);
 
     /* Direcional: stick (tipo 1/2) ou gesto (tipo 3) */

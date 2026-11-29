@@ -15,6 +15,7 @@ static int g_cur_src = -1, g_cur_dst = -1;
 
 void *gfx_backend_alloc(size_t size) { return memalign(16, size); }
 void gfx_backend_free(void *p) { free(p); }
+void gfx_backend_tex_deleted(GfxTex *t) { if (g_cur_tex >= 0 && &g_tex[g_cur_tex] == t) g_cur_tex = -1; }
 void gfx_backend_tex_changed(GfxTex *t) {
     sceKernelDcacheWritebackRange(t->pixels, (unsigned)t->size);
     if (t->clut) sceKernelDcacheWritebackRange(t->clut, (unsigned)t->clut_colors * 4);

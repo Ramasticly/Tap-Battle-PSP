@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 /* Inicializa a plataforma. Retorna false em falha fatal. */
 bool plat_init(void);
@@ -38,6 +39,8 @@ bool plat_file_exists(const char *path);
 /* Chama cb para cada arquivo comum de 'dir'. Devolve quantos, ou -1 se nao conseguiu abrir. */
 int plat_list_dir(const char *dir, void (*cb)(const char *name, void *ud), void *ud);
 bool plat_delete_file(const char *path);
+/* fopen com caminho UTF-8 (no Windows converte para UTF-16: pastas com acento, ex. C:\\Users\\Joao). */
+FILE *plat_fopen(const char *path, const char *mode);
 
 /* Monta "<dir>/<name>" num buffer estatico rotativo. */
 const char *plat_path(const char *dir, const char *name);

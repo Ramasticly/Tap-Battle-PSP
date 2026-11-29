@@ -18,6 +18,9 @@
 #define IN_CIRCLE   0x002000
 #define IN_CROSS    0x004000
 #define IN_SQUARE   0x008000
+/* Fora do PSP: toque do cursor em qualquer tela (clique do mouse no PC). No PSP o toque e X fora da
+ * luta e SELECT na luta (psp_input.c). */
+#define IN_TAP      0x100000
 
 typedef struct InputState {
     uint32_t buttons;     /* pressionados agora */

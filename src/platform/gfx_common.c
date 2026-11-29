@@ -204,6 +204,7 @@ size_t gfx_tex_bytes(void) {
 
 void gfx_tex_delete(int id) {
     if (id <= 0 || id >= GFX_MAX_TEX || !g_tex[id].used) return;
+    gfx_backend_tex_deleted(&g_tex[id]);
     gfx_backend_free(g_tex[id].pixels);
     gfx_backend_free(g_tex[id].clut);
     memset(&g_tex[id], 0, sizeof g_tex[id]);

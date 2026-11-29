@@ -41,5 +41,6 @@ void gfx_mat_mul(GfxMat *out, const GfxMat *a, const GfxMat *b);
 void gfx_backend_tex_changed(GfxTex *t);   /* pixels mudaram (flush de cache no PSP) */
 void *gfx_backend_alloc(size_t size);      /* memoria para pixels (alinhada) */
 void gfx_backend_free(void *p);
+void gfx_backend_tex_deleted(GfxTex *t); /* antes de liberar (o backend SDL solta a textura da GPU) */
 
 #endif

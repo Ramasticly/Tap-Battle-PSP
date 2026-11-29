@@ -12,6 +12,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef TB_SDL
+#include <SDL3/SDL_main.h>   /* PC jogavel: no Windows vira WinMain */
+#endif
 #ifdef __PSP__
 #include <pspkernel.h>
 PSP_MODULE_INFO("TapBattle", PSP_MODULE_USER, 0, 1);
@@ -45,7 +48,11 @@ int main(int argc, char **argv) {
 
 #ifndef __PSP__
     const char *fe = getenv("TB_FRAMES");
+#ifdef TB_SDL
+    int max_frames = fe ? atoi(fe) : 0;   /* jogavel: roda ate fechar a janela */
+#else
     int max_frames = fe ? atoi(fe) : 1;
+#endif
     const char *shot = getenv("TB_SHOT");
     /* TB_SHOT_EVERY=N: grava shot_<quadro>.ppm a cada N quadros (pasta TB_SHOT_DIR, padrao TB_DATA) */
     const char *se = getenv("TB_SHOT_EVERY");
@@ -72,7 +79,7 @@ int main(int argc, char **argv) {
             snprintf(fn, sizeof fn, "shot_%05d.ppm", frame);
             gfx_save_screenshot(plat_path(shot_dir, fn));
         }
-        if (frame + 1 >= max_frames) {
+        if (max_frames > 0 && frame + 1 >= max_frames) {
             if (shot) gfx_save_screenshot(shot);
             break;
         }

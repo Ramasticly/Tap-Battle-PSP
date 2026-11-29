@@ -41,20 +41,40 @@ int main(void) {
     int stick = Controller_AddPad(&ctl, 90, 237, 230, 0, 1, 0);
     int b1 = Controller_AddPad(&ctl, 430, 268, 48, 0, 4, 16640);
     int b2 = Controller_AddPad(&ctl, 340, 268, 48, 0, 4, 1048576);
-    frame(IN_CIRCLE);
+    /* tela com stick = luta: mapa pelo codigo do AddPad (A = X, Y = Triangulo) */
+    frame(IN_CROSS);
+    CHECK(pin.battle);
     CHECK(Controller_GetKey(&ctl, b1, 0) == 16640);      /* acabou de apertar */
     CHECK(Controller_GetKey(&ctl, b1, 2) == 16640);      /* segurando */
     CHECK(Controller_GetKey(&ctl, b2, 2) == 0);
-    frame(IN_CIRCLE);
+    frame(IN_CROSS);
     CHECK(Controller_GetKey(&ctl, b1, 0) == 0);
     CHECK(Controller_GetKey(&ctl, b1, 2) == 16640);
     CHECK(Controller_GetKeepFrame(&ctl, b1) == 2);
     frame(0);
     CHECK(Controller_GetKey(&ctl, b1, 1) == 16640);      /* soltou */
     CHECK(Controller_GetKey(&ctl, b1, 2) == 0);
-    frame(IN_SQUARE);
-    CHECK(Controller_GetKey(&ctl, b2, 0) == 1048576);    /* segundo botao virtual = Quadrado */
+    frame(IN_TRIANGLE);
+    CHECK(Controller_GetKey(&ctl, b2, 0) == 1048576);    /* Y = Triangulo */
     frame(0);
+    {   /* luta completa (linha Java 25901+): B = O, X = Quadrado, botao de cima = R, retrato = L */
+        int b3 = Controller_AddPad(&ctl, 380, 218, 48, 0, 4, 2097152);
+        int b4 = Controller_AddPad(&ctl, 440, 188, 48, 0, 4, 4194304);
+        int b5 = Controller_AddPad(&ctl, 440, 128, 48, 0, 4, 8388608);
+        int b6 = Controller_AddPad(&ctl, 60, 40, 108, 0, 4, 553648128);
+        frame(IN_SQUARE);   CHECK(Controller_GetKey(&ctl, b3, 0) == 2097152);   frame(0);
+        frame(IN_CIRCLE);   CHECK(Controller_GetKey(&ctl, b4, 0) == 4194304);   frame(0);
+        frame(IN_RTRIGGER); CHECK(Controller_GetKey(&ctl, b5, 0) == 8388608);   frame(0);
+        frame(IN_LTRIGGER); CHECK(Controller_GetKey(&ctl, b6, 0) == 553648128); frame(0);
+        /* fora da luta (sem stick): ordem de criacao, O primeiro, X fica com o cursor */
+        reset();
+        int m1 = Controller_AddPad(&ctl, -50, 20, 120, 320, 5, 16640);
+        int m2 = Controller_AddPad(&ctl, 430, 20, 120, 320, 5, 16640);
+        frame(IN_CIRCLE);   CHECK(!pin.battle); CHECK(Controller_GetKey(&ctl, m1, 2) == 16640); frame(0);
+        frame(IN_SQUARE);   CHECK(Controller_GetKey(&ctl, m2, 2) == 16640); frame(0);
+        reset();
+        stick = Controller_AddPad(&ctl, 90, 237, 230, 0, 1, 0);
+    }
 
     /* --- stick tipo 1: bits 1=cima 2=baixo 4=esquerda 8=direita --- */
     frame(IN_LEFT);

@@ -111,7 +111,9 @@ void audio_stop_all_se(void) {
 bool audio_bgm_play(const char *path, float volume, bool loop) {
     if (!A.inited) return false;
     int err = 0;
-    stb_vorbis *v = stb_vorbis_open_filename(path, &err, NULL);
+    FILE *fh = plat_fopen(path, "rb");                       /* caminho UTF-8 tambem no Windows */
+    stb_vorbis *v = fh ? stb_vorbis_open_file(fh, 1, &err, NULL) : NULL;   /* 1: fecha o FILE junto */
+    if (fh && !v) fclose(fh);
     if (!v) { LOGI("audio", "trilha nao abriu: %s (erro %d)", path, err); }
     lock();
     if (A.vorb) stb_vorbis_close(A.vorb);

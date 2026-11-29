@@ -1,0 +1,54 @@
+# Build do PC JOGAVEL (janela, teclado/controle/mouse, som) sobre SDL3 estatico.
+#   tools/pc/build_sdl3.sh <fonte SDL3> all     (uma vez: gera build/sdl3-linux e build/sdl3-windows)
+#   make -f Makefile.pc PLATFORM=linux          -> build/pc-linux/tapbattle
+#   make -f Makefile.pc PLATFORM=windows        -> build/pc-windows/TapBattle.exe (MinGW-w64)
+# Diferente do Makefile.host (testes: sem janela, ASan, acesso checado), este e o build de jogar:
+# -O2, sem ASan, com o acesso a arrays checado no codigo gerado (CHECKED=1): os try/catch do jogo
+# dependem disso (ver tools/final/montar_final.sh).
+PLATFORM ?= linux
+CHECKED ?= 1
+OUT = build/pc-$(PLATFORM)
+SDL = build/sdl3-$(PLATFORM)
+
+ifeq ($(PLATFORM),windows)
+CC = x86_64-w64-mingw32-gcc
+BIN = $(OUT)/TapBattle.exe
+SYSLIBS = -lm -lkernel32 -luser32 -lgdi32 -lwinmm -limm32 -lole32 -loleaut32 -lversion -luuid \
+	-ladvapi32 -lsetupapi -lshell32 -ldinput8
+LDFLAGS = -static -mwindows
+else
+CC = gcc
+BIN = $(OUT)/tapbattle
+SYSLIBS = -lm -ldl -lpthread
+LDFLAGS = -static-libgcc
+endif
+
+CFLAGS = -O2 -Wall -Wextra -Wno-unused-parameter -std=gnu99 -fwrapv -fno-strict-aliasing \
+	-Isrc -Ithird_party -I$(SDL)/include -DTB_SDL -MMD -MP
+ifeq ($(CHECKED),1)
+CFLAGS += -DTCBM_CHECKED_ALL
+endif
+
+SRC = src/main.c \
+	src/platform/plat_common.c src/platform/gfx_common.c \
+	src/game/graphics2d.c src/game/keydata.c src/game/gametimer.c src/game/structs.c \
+	src/game/gamedata.c src/game/texture.c src/game/glrender.c src/game/utility.c src/game/jstring.c src/game/sjis_table.c src/game/controller.c src/game/psp_input.c src/game/pgf.c src/game/stringtexture.c src/game/soundeffect.c src/platform/audio_mix.c src/platform/input_script.c src/game/asset_alias.c src/game/stubs.c src/game/androidgltexture.c src/game/app.c \
+	src/game/tcbm/tcbm_gen.c src/game/tcbm/tcbm_rt.c src/game/tcbm/tcbm_glue.c \
+	src/platform/plat_sdl.c src/platform/gfx_sdl.c src/platform/input_sdl.c src/platform/audio_sdl.c
+OBJ = $(patsubst src/%.c,$(OUT)/%.o,$(SRC))
+
+$(BIN): $(OBJ) $(SDL)/lib/libSDL3.a
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJ) $(SDL)/lib/libSDL3.a $(SYSLIBS)
+
+$(OUT)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(SDL)/lib/libSDL3.a:
+	@echo "falta o SDL3 de $(PLATFORM): rode tools/pc/build_sdl3.sh <fonte SDL3> $(PLATFORM)"; false
+
+-include $(wildcard $(OUT)/*.d $(OUT)/*/*.d $(OUT)/*/*/*.d)
+
+clean:
+	rm -rf $(OUT)
+.PHONY: clean

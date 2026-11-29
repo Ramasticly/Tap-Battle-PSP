@@ -14,3 +14,5 @@ tools/converter/target/
 psp_package/
 .flags_psp_*
 *.d
+# Final/: executaveis prontos sao versionados de proposito (o resto do repo ignora binarios)
+!Final/PSP/PSP/GAME/TapBattle/EBOOT.PBP

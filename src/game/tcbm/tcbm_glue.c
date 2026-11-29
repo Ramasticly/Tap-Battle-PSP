@@ -27,6 +27,18 @@ int TCBManajer_DebugState(TCBManajer *tm) {
     buf[n] = 0;
     LOGI("tcbm", "bDrawSkip=%d bDrawLoading=%d iObjNum=%d tarefas(prio:md):%s", TCBM_bDrawSkip,
          TCBM_bDrawLoading, tm ? (int)tm->iObjNum : -1, buf);
+    /* botoes virtuais ativos (para conferir o mapeamento dos botoes do PSP) */
+    Controller *c = tm ? tm->controller : NULL;
+    int nb = c ? Controller_GetCount(c) : 0;
+    if (nb > 0) {
+        n = 0;
+        for (int i = 0; i < nb && n < (int)sizeof buf - 40; i++) {
+            const ButtonObject *b = &c->gamePad.buttonObj[i];
+            n += snprintf(buf + n, sizeof buf - (size_t)n, " [t%d %d,%d %dx%d]", (int)b->Type, (int)b->Pos[0],
+                          (int)b->Pos[1], (int)b->Range[0], (int)b->Range[1]);
+        }
+        LOGI("tcbm", "botoes virtuais:%s", buf);
+    }
     return TCBM_tcbHead && TCBM_tcbHead->next ? TCBM_tcbHead->next->md : -1;
 }
 

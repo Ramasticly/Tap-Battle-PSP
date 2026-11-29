@@ -11,7 +11,8 @@ TCBM_SRC = src/game/tcbm/tcbm_gen.c src/game/tcbm/tcbm_rt.c src/game/tcbm/tcbm_g
 endif
 
 # CHECKED=1: depuracao - todo acesso a array/objeto do codigo gerado e checado e vira excecao
-# "Java" (log com a linha), em vez de acesso invalido a memoria. Padrao 0 (desempenho).
+# "Java" (log com a linha), em vez de acesso invalido a memoria. Padrao 0 (desempenho); os
+# executaveis de Final/ usam 1, porque os try/catch do jogo dependem das checagens.
 CHECKED ?= 0
 ifeq ($(CHECKED),1)
 CHECKED_FLAGS = -DTCBM_CHECKED_ALL

@@ -12,6 +12,7 @@ static uint32_t g_fb[GFX_SCREEN_W * GFX_SCREEN_H];   /* ABGR */
 
 void *gfx_backend_alloc(size_t size) { return malloc(size); }
 void gfx_backend_free(void *p) { free(p); }
+void gfx_backend_tex_deleted(GfxTex *t) { (void)t; }
 void gfx_backend_tex_changed(GfxTex *t) { (void)t; }
 
 bool gfx_init(void) { memset(g_fb, 0, sizeof g_fb); return true; }
